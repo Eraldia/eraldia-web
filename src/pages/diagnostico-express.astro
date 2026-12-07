@@ -275,7 +275,7 @@ const checkIcon =
     document.getElementById('diag-h-recom').value = level + ' — ' + action;
   }
 
-  // Prefija rutas internas con la base del despliegue (GitHub Pages usa subcarpeta)
+  // Prefija rutas internas con la base del despliegue (por si se sirve en subcarpeta)
   function prefix(path) {
     var base = (root.getAttribute('data-base') || '').replace(/\/$/, '');
     if (path.charAt(0) !== '/') return path;

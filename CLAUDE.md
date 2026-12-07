@@ -154,8 +154,8 @@ npm run preview   # previsualizar el build
 
 Producción: `eraldia.com` en el Cloudflare Worker `eraldia-web`
 (`wrangler.jsonc`), que Cloudflare construye y despliega en cada push a `main`.
-Los leads van a D1 (`/api/lead`). Sigue activa una copia en GitHub Pages
-(subcarpeta `/eraldia-web/`, con `ASTRO_SITE`/`ASTRO_BASE` en el workflow).
+Los leads van a D1 (`/api/lead`). La copia en GitHub Pages se retiró en
+diciembre de 2026.
 
 ### TODOs de configuración (en `src/consts.ts`)
 

@@ -1,6 +1,5 @@
-// Base del despliegue: '/' en producción (eraldia.com) y '/eraldia-web' en
-// GitHub Pages (el repo se sirve en una subcarpeta). Ver ASTRO_BASE en
-// .github/workflows/deploy.yml y astro.config.mjs.
+// Base del despliegue: '/' en producción (eraldia.com). Se puede cambiar con
+// ASTRO_BASE (ver astro.config.mjs).
 export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
 
 /** Prefija una ruta interna absoluta con la base del despliegue. */

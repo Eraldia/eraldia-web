@@ -16,7 +16,6 @@ on:
 permissions:
   contents: write
   issues: write
-  actions: write
 
 concurrency:
   group: publish-content
@@ -44,7 +43,7 @@ jobs:
           SKIP_LINKEDIN: "1"
           LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
           LINKEDIN_AUTHOR_URN: ${{ secrets.LINKEDIN_AUTHOR_URN }}
-          SITE_URL: "https://sailwave-ai.github.io/eraldia-web"
+          SITE_URL: "https://eraldia.com"
         run: node tools/publish-next.mjs
 
       - name: Commit and push
@@ -55,14 +54,6 @@ jobs:
           git add src/content/blog content-queue
           git commit -m "Publicar: ${{ steps.publish.outputs.slug }}"
           git push
-
-      # Los push hechos con GITHUB_TOKEN no disparan otros workflows,
-      # así que lanzamos el deploy explícitamente.
-      - name: Trigger deploy
-        if: steps.publish.outputs.published == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh workflow run deploy.yml --repo "${{ github.repository }}" --ref main
 
       - name: Ensure labels exist
         if: steps.publish.outputs.published == 'true' || steps.publish.outputs.queue_empty == 'true'

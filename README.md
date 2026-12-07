@@ -67,7 +67,3 @@ En `src/consts.ts`:
 Producción: **https://eraldia.com**, servido por el Cloudflare Worker `eraldia-web` (ver
 `wrangler.jsonc`). Cloudflare lo construye y despliega solo en cada push a `main`: lo que está en
 una rama no llega a producción hasta que se fusiona.
-
-Queda además una copia en GitHub Pages (**https://sailwave-ai.github.io/eraldia-web/**), que
-GitHub Actions despliega en cada push a `main`. El workflow define `ASTRO_SITE` y `ASTRO_BASE`
-para que enlaces y assets funcionen en esa subcarpeta; en local y en producción la base es `/`.

@@ -3,9 +3,9 @@ import sitemap from '@astrojs/sitemap';
 
 import cloudflare from "@astrojs/cloudflare";
 
-// Site y base configurables por entorno: GitHub Pages sirve el repo renombrado
-// (eraldia-web) en una subcarpeta, así que el workflow define ASTRO_SITE y
-// ASTRO_BASE. En local y en Cloudflare Pages (eraldia.com) aplican los defaults.
+// Site y base configurables por entorno (ASTRO_SITE y ASTRO_BASE), por si el
+// sitio se sirve en una subcarpeta. En local y en producción (eraldia.com)
+// aplican los defaults.
 const site = process.env.ASTRO_SITE ?? 'https://eraldia.com';
 const base = process.env.ASTRO_BASE ?? '/';
 const prefix = base.replace(/\/$/, '');

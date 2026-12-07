@@ -20,7 +20,7 @@
 ## Technical Constraints
 
 - **Stack:** Zola (Rust SSG) + SCSS + zero JavaScript (unless strictly necessary)
-- **Deployment:** GitHub Pages via GitHub Actions
+- **Deployment:** Cloudflare Worker `eraldia-web`, built and deployed by Cloudflare on every push to `main`
 - **Images:** JPEG/WebP at max 1600px width, lazy-loaded below the fold
 - **CSS Architecture:** BEM naming, modular SCSS partials, design tokens in `_variables.scss`
 - **No external dependencies:** No CDN libraries, no tracking scripts in templates
