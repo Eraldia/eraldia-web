@@ -274,5 +274,10 @@ const currentYear = new Date().getFullYear();
     </footer>
 
   </div>
+
+  {/* Cloudflare Web Analytics (sin cookies), solo en producción en eraldia.com */}
+  {Astro.site?.hostname === 'eraldia.com' && !import.meta.env.DEV && (
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "40204cf5a1294e819d1a878c2c044133"}'></script>
+  )}
 </body>
 </html>

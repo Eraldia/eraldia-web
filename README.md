@@ -58,11 +58,16 @@ En `src/consts.ts`:
 - `CONTACT_EMAIL` — cambiar a `hola@eraldia.com` cuando el correo del dominio esté activo.
 - `LINKEDIN_URL` — URL del perfil de LinkedIn para el footer.
 
-En `wrangler.jsonc`:
-- `d1_databases[0].database_id` — pegar el ID real de la base D1 (ver sección anterior).
+- `TURNSTILE_SITE_KEY` — clave pública del widget de Cloudflare Turnstile (antispam de los
+  formularios). La secreta va en el Worker: `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+  El antispam solo se exige cuando están las dos.
 
 ## Despliegue
 
-Mientras no haya dominio propio: GitHub Actions despliega a GitHub Pages en cada push a `main`, en **https://sailwave-ai.github.io/eraldia-web/** (subcarpeta, porque el repo se llama `eraldia-web`). El workflow define `ASTRO_SITE` y `ASTRO_BASE` para que enlaces y assets funcionen en esa subcarpeta; en local y en producción la base es `/`.
+Producción: **https://eraldia.com**, servido por el Cloudflare Worker `eraldia-web` (ver
+`wrangler.jsonc`). Cloudflare lo construye y despliega solo en cada push a `main`: lo que está en
+una rama no llega a producción hasta que se fusiona.
 
-El plan de producción es Cloudflare Pages con el dominio `eraldia.com` — pasos en [`docs/PUBLICACION.md`](docs/PUBLICACION.md).
+Queda además una copia en GitHub Pages (**https://sailwave-ai.github.io/eraldia-web/**), que
+GitHub Actions despliega en cada push a `main`. El workflow define `ASTRO_SITE` y `ASTRO_BASE`
+para que enlaces y assets funcionen en esa subcarpeta; en local y en producción la base es `/`.

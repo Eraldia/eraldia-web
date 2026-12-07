@@ -7,7 +7,7 @@
 - Concepto central: el sistema operativo de IA (AI OS) de una empresa es el conjunto de decisiones, reglas y capacidades que hace que la IA funcione en toda la organización y no solo en pilotos: estrategia y gobierno, datos y conocimiento, procesos y automatización, y personas y adopción.
 - Modelo: propuestas cerradas por escrito (no por horas), fases con final definido, herramientas contratadas a nombre del cliente. Quien diseña la estrategia es quien la ejecuta: sin equipos júnior detrás.
 - Escalera principal: conversación estratégica gratuita (30 min) → diagnóstico de madurez en IA → diseño del sistema operativo de IA → acompañamiento estratégico mensual (dirección de IA externa, sin permanencia).
-- Precio: sin tarifas públicas en la línea estratégica; propuesta cerrada tras la conversación inicial. La línea pyme mantiene precios cerrados publicados en sus páginas.
+- Precio: sin tarifas públicas. El importe se acuerda en cada propuesta, según el alcance, y queda cerrado por escrito antes de empezar.
 
 ## Zonas de actividad
 

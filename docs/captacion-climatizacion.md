@@ -80,7 +80,12 @@ hola@eraldia.com
 
 ## Envío automático al desplegar a Cloudflare
 
-El envío está enganchado al deploy mediante el hook `postdeploy` de
+> **Retirado en diciembre de 2026.** El deploy ya no envía correos (se quitó el
+> hook `postdeploy` de `package.json`) y la prospección en frío está en pausa:
+> la LSSI exige consentimiento previo y las pymes ya no son el público objetivo.
+> Lo que sigue queda como referencia histórica.
+
+El envío estaba enganchado al deploy mediante el hook `postdeploy` de
 `package.json`. Al ejecutar `npm run deploy` (build + `wrangler deploy`), después
 se ejecuta `node tools/send-outreach.mjs --send`.
 

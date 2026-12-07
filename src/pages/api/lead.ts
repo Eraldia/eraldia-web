@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { url } from '../../utils';
-import { LEAD_NOTIFY_TO, LEAD_NOTIFY_FROM } from '../../consts';
+import { LEAD_NOTIFY_TO, LEAD_NOTIFY_FROM, TURNSTILE_SITE_KEY } from '../../consts';
 
 // Endpoint dinámico: no se prerenderiza, se ejecuta en el Worker de Cloudflare.
 export const prerender = false;
@@ -19,7 +19,10 @@ const FIELDS = [
 ] as const;
 
 type Field = (typeof FIELDS)[number];
-type LeadData = Partial<Record<Field, string>> & { _gotcha?: string };
+type LeadData = Partial<Record<Field, string>> & {
+  _gotcha?: string;
+  'cf-turnstile-response'?: string;
+};
 type Lead = Record<Field, string | null>;
 
 function clean(value: unknown): string | null {
@@ -50,6 +53,25 @@ export const POST: APIRoute = async ({ request, locals }) => {
   // Honeypot anti-spam: si viene relleno, fingimos éxito y descartamos.
   if (clean(data._gotcha)) {
     return reply(wantsJson, 200, { ok: true });
+  }
+
+  // Antispam con Cloudflare Turnstile: solo se exige cuando el widget está
+  // configurado (clave pública en consts y secreta en el Worker).
+  const turnstileSecret = locals.runtime?.env?.TURNSTILE_SECRET_KEY;
+  if (TURNSTILE_SITE_KEY && turnstileSecret) {
+    const human = await turnstileOk(
+      turnstileSecret,
+      clean(data['cf-turnstile-response']),
+      request.headers.get('cf-connecting-ip'),
+    );
+    if (!human) {
+      return reply(wantsJson, 403, {
+        ok: false,
+        error: 'No se pudo verificar el envío. Recarga la página e inténtalo de nuevo.',
+      });
+    }
+  } else if (!import.meta.env.DEV) {
+    console.warn('[api/lead] Turnstile sin configurar: formulario sin antispam.');
   }
 
   const email = clean(data.email);
@@ -200,6 +222,21 @@ async function notifyByEmail(apiKey: string, lead: Lead): Promise<void> {
   if (!res.ok) {
     throw new Error(`Resend respondió ${res.status}: ${await res.text()}`);
   }
+}
+
+// Comprueba con Cloudflare que el token de Turnstile del formulario es válido.
+async function turnstileOk(secret: string, token: string | null, ip: string | null): Promise<boolean> {
+  if (!token) return false;
+  const body = new FormData();
+  body.append('secret', secret);
+  body.append('response', token);
+  if (ip) body.append('remoteip', ip);
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    body,
+  });
+  const result = (await res.json()) as { success?: boolean };
+  return result.success === true;
 }
 
 function reply(json: boolean, status: number, body: Record<string, unknown>): Response {

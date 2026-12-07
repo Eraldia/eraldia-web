@@ -1,0 +1,16 @@
+---
+// Widget de Cloudflare Turnstile (antispam) para los formularios de leads.
+// Añade al formulario el campo oculto `cf-turnstile-response`, que /api/lead
+// verifica. En `astro dev` usa la clave pública de pruebas de Cloudflare, que
+// siempre valida. Sin clave configurada no se pinta nada.
+import { TURNSTILE_SITE_KEY } from '../consts';
+
+const siteKey = import.meta.env.DEV ? '1x00000000000000000000AA' : TURNSTILE_SITE_KEY;
+---
+
+{siteKey && (
+  <>
+    <div class="cf-turnstile" data-sitekey={siteKey} data-language="es" style="margin-bottom: 1rem;"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}

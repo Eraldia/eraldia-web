@@ -1,6 +1,7 @@
 ---
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Turnstile from '../components/Turnstile.astro';
 import { CONTACT_EMAIL } from '../consts';
 
 const title = 'Playbook de IA agéntica para pymes';
@@ -429,6 +430,7 @@ const faqSchema = {
               </select>
             </div>
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            <Turnstile />
             <button type="submit" class="btn btn--primary btn--full btn--lg">Acceder al kit</button>
             <p class="pb-capture__note">Al enviar aceptas que use estos datos solo para responderte. Nada de spam.</p>
             <p class="pb-capture__feedback" id="kit-feedback" role="status" aria-live="polite" hidden></p>
@@ -529,6 +531,7 @@ const faqSchema = {
           feedback.hidden = false;
         }
         if (btn) { btn.disabled = false; btn.textContent = 'Acceder al kit'; }
+        if (window.turnstile) window.turnstile.reset();
       });
   });
 })();

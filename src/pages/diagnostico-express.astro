@@ -1,6 +1,7 @@
 ---
 import { url, BASE } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Turnstile from '../components/Turnstile.astro';
 
 const checkIcon =
   '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
@@ -125,6 +126,7 @@ const checkIcon =
             <input type="hidden" name="metodo" id="diag-h-metodo">
             <input type="hidden" name="recomendacion" id="diag-h-recom">
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+            <Turnstile />
             <button type="submit" class="btn btn--outline btn--full">Enviarme el mini-plan</button>
             <p class="diag__note">Al enviar aceptas que use estos datos solo para responderte.</p>
             <p class="contact-form__feedback" id="diag-feedback" role="status" aria-live="polite" hidden></p>
@@ -312,6 +314,7 @@ const checkIcon =
             feedback.hidden = false;
           }
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enviarme el mini-plan'; }
+          if (window.turnstile) window.turnstile.reset();
         });
     });
   }

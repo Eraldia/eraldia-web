@@ -1,7 +1,7 @@
 # Eraldia — Modelo de negocio
 
 > Consultoría de estrategia de IA para empresas españolas, operada por una sola persona (autónomo).
-> Última revisión: julio 2026.
+> Última revisión: diciembre 2026.
 
 ## 0. Pivote estratégico (julio 2026)
 
@@ -31,9 +31,17 @@ la experiencia de Gorka ayudando a empresas a prepararse para la era de la IA:
   El embudo: contenido/LinkedIn → conversación estratégica gratuita →
   diagnóstico de madurez → diseño del AI OS → acompañamiento.
 - **La oferta pyme no desaparece: pasa a línea secundaria.** Las secciones
-  siguientes de este documento (ICP de 3–50 empleados, escalera con precios,
+  siguientes de este documento (ICP de 3–50 empleados, escalera de servicios,
   verticales de asesorías/abogados) describen esa línea, accesible desde
   `/para-pymes/` y visible pero no dominante en la web.
+- **Fase 0 (diciembre 2026): precios negociados en cada propuesta.** Ninguna
+  línea tiene tarifas ni rangos: el importe se acuerda en cada propuesta según
+  el alcance y queda cerrado por escrito antes de empezar. Las cifras de las
+  secciones 3 y 4 son la hipótesis de partida de 2026, solo como referencia
+  interna: no se publican. En la misma fase se retiró la calculadora de
+  prorrata del IVA, se pausó la prospección en frío por email, se añadió
+  antispam (Cloudflare Turnstile) a los formularios y se activó la analítica
+  de Cloudflare Web Analytics.
 
 ## 1. La marca
 
@@ -64,7 +72,7 @@ Regla práctica: di que sí a cualquier pyme con un proceso claro que duela, per
 
 ## 3. Servicios (escalera de valor)
 
-| Escalón | Servicio | Precio orientativo | Plazo | Objetivo |
+| Escalón | Servicio | Precio orientativo (hipótesis 2026, interno) | Plazo | Objetivo |
 |---|---|---|---|---|
 | 0 | Llamada de diagnóstico | Gratis (30 min) | — | Generar confianza y cualificar |
 | 1 | **Diagnóstico de IA y automatización** | desde 490 € (fijo) | 2 semanas | Entrar con riesgo bajo; el importe se descuenta del proyecto |
@@ -73,7 +81,7 @@ Regla práctica: di que sí a cualquier pyme con un proceso claro que duela, per
 
 Principios del modelo:
 
-- **Precio cerrado, nunca por horas.** Vendes resultado, no tiempo; y como autónomo te protege de proyectos que se eternizan (el alcance se firma por escrito).
+- **Precio cerrado en cada propuesta, nunca por horas.** Vendes resultado, no tiempo; y como autónomo te protege de proyectos que se eternizan (el alcance se firma por escrito).
 - **Herramientas a nombre del cliente** (Make/n8n/Zapier, APIs de Claude/GPT). Elimina la objeción "¿y si desapareces?" y te diferencia de las agencias que retienen al cliente como rehén.
 - **El diagnóstico es el producto de entrada, no la llamada.** La llamada gratuita cualifica; el diagnóstico de pago filtra a los curiosos y ya te paga las horas de análisis.
 - **El retainer es la meta.** Con 6–8 acompañamientos a ~500 €/mes tienes una base de 3.000–4.000 €/mes que cubre gastos antes de vender ningún proyecto.

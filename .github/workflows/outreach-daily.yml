@@ -8,12 +8,13 @@ name: Prospección diaria (envío)
 # Requisitos:
 #   - Secreto del repo: RESEND_API_KEY (Settings → Secrets and variables → Actions).
 #   - El dominio eraldia.com verificado en Resend.
-# Nota: los workflows 'schedule' SOLO se disparan desde la rama por defecto
-# (main), así que esto empieza a funcionar cuando se mergee a main.
+#
+# EN PAUSA desde diciembre de 2026 (fase 0 del reposicionamiento): sin envío
+# programado. La prospección en frío a pymes queda retirada —la LSSI exige
+# consentimiento previo y ese público ya no es el objetivo—. Solo se puede
+# lanzar a mano.
 
 on:
-  schedule:
-    - cron: '11 8 * * *' # 08:11 UTC cada día
   workflow_dispatch:
     inputs:
       max_per_campaign:

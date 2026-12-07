@@ -7,7 +7,8 @@
 # guarda igual pero no se envía el aviso por email.
 RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
 
-# Contraseña de acceso a la herramienta interna de prorrata de IVA
-# (/herramientas/prorrata-iva/). En dev, si se deja sin definir, el acceso queda
-# abierto para poder probar el flujo. En producción es obligatoria.
-PRORRATA_PASS=cambia-esta-contrasena
+# Clave secreta de Cloudflare Turnstile (antispam de los formularios). Este es
+# el secreto de pruebas de Cloudflare, que siempre valida: sirve en local junto
+# a la clave pública de pruebas que usa la web en `astro dev`. En producción va
+# la clave real con `npx wrangler secret put TURNSTILE_SECRET_KEY`.
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

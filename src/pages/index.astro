@@ -1,6 +1,7 @@
 ---
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Turnstile from '../components/Turnstile.astro';
 import { SITE_TITLE, SITE_DESCRIPTION, TAGLINE, CONTACT_EMAIL } from '../consts';
 ---
 
@@ -278,6 +279,7 @@ import { SITE_TITLE, SITE_DESCRIPTION, TAGLINE, CONTACT_EMAIL } from '../consts'
       </div>
       {/* Honeypot anti-spam */}
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <Turnstile />
       <button type="submit" class="btn btn--primary btn--lg contact-form__submit">Enviar y reservar mi llamada gratuita</button>
       <p class="contact-form__note">Al enviar aceptas que use estos datos solo para responderte. Nada de newsletters sorpresa.</p>
       <p class="contact-form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
@@ -323,6 +325,7 @@ import { SITE_TITLE, SITE_DESCRIPTION, TAGLINE, CONTACT_EMAIL } from '../consts'
           feedback.hidden = false;
         }
         if (btn) { btn.disabled = false; btn.textContent = 'Enviar y reservar mi llamada gratuita'; }
+        if (window.turnstile) window.turnstile.reset();
       });
   });
 })();

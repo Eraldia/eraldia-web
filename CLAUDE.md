@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guía para Claude al trabajar en este repositorio. Última revisión: julio 2026.
+Guía para Claude al trabajar en este repositorio. Última revisión: diciembre 2026.
 
 ## Qué es este proyecto
 
@@ -29,8 +29,8 @@ Detalle completo en [`docs/MODELO-DE-NEGOCIO.md`](docs/MODELO-DE-NEGOCIO.md)
   estrategia y gobierno, datos y conocimiento, procesos y automatización, y
   personas y adopción que hace que la IA funcione en toda la empresa. Toda la
   web cuelga de esta idea.
-- **Escalera de servicios principal (sin precios públicos; propuesta cerrada
-  por escrito, nunca por horas):**
+- **Escalera de servicios principal (sin precios públicos: el importe se
+  negocia en cada propuesta y se cierra por escrito, nunca por horas):**
   1. Conversación estratégica — gratis, 30 min (cualifica).
   2. Diagnóstico de madurez en IA (`/servicios/diagnostico-madurez-ia/`).
   3. Diseño del sistema operativo de IA (`/servicios/sistema-operativo-ia/`) —
@@ -39,14 +39,16 @@ Detalle completo en [`docs/MODELO-DE-NEGOCIO.md`](docs/MODELO-DE-NEGOCIO.md)
      dirección de IA externa, mensual, sin permanencia (la meta: recurrente).
 - **Línea secundaria (pymes y despachos):** la oferta original sigue viva en
   `/para-pymes/` — landings de asesorías/abogados/climatización, casos de
-  `/casos/`, y la escalera de automatización con precios 2026 (diagnóstico
-  desde 490 €, proyectos 1.900–4.500 €, acompañamiento 390–900 €/mes).
+  `/casos/`, y la escalera de automatización (diagnóstico, proyecto,
+  acompañamiento), también sin precios públicos.
 - **Principios:** herramientas a nombre del cliente; alcance firmado por
   escrito; fases con final definido (nada de transformaciones eternas); sin
   SaaS hasta tener ~10 clientes de servicios.
 - **Embudo:** LinkedIn + boca a boca + blog SEO → web (formulario "¿Dónde está
   tu empresa?") → conversación gratuita → diagnóstico → diseño del AI OS →
   acompañamiento. Respuesta a todo lead en <24 h laborables (la web lo promete).
+  La prospección en frío por email está en pausa desde diciembre de 2026
+  (`outreach-daily.yml` solo se lanza a mano).
 - Al crear contenido nuevo, **prioriza el ángulo estratégico para medianas
   empresas** (madurez, gobierno, adopción, AI OS); el contenido pyme sigue
   siendo válido como capa secundaria.
@@ -94,8 +96,10 @@ Detalle en [`docs/PIPELINE-CONTENIDOS.md`](docs/PIPELINE-CONTENIDOS.md).
   hace con sectores, ayudas y cercanía real.
 - **Euskera: solo unas palabras** donde aporte (un saludo, la etimología de
   *eraldia*), nunca párrafos.
-- **Cifras y precios siempre con año** ("precios de 2026"). Las piezas de
-  precios y ayudas se actualizan cada 6 meses (`dateModified`).
+- **Sin precios propios publicados.** Los importes de Eraldia se negocian en
+  cada propuesta: no publicar tarifas, rangos ni "desde X €".
+- **Cifras y precios de mercado siempre con año** ("precios de 2026"). Las
+  piezas de precios y ayudas se actualizan cada 6 meses (`dateModified`).
 - **Ayudas/subvenciones:** verificar la convocatoria vigente antes de redactar,
   o citarlas de forma genérica con enlace a la fuente.
 - Todo el contenido público va en castellano, en el tono de la marca: llano,
@@ -148,13 +152,15 @@ npm run preview   # previsualizar el build
 
 ### Despliegue
 
-Provisional: GitHub Pages en cada push a `main` (subcarpeta `/eraldia-web/`,
-con `ASTRO_SITE`/`ASTRO_BASE` en el workflow). Plan de producción: Cloudflare
-Pages con `eraldia.com` — pasos en [`docs/PUBLICACION.md`](docs/PUBLICACION.md).
+Producción: `eraldia.com` en el Cloudflare Worker `eraldia-web`
+(`wrangler.jsonc`), que Cloudflare construye y despliega en cada push a `main`.
+Los leads van a D1 (`/api/lead`). Sigue activa una copia en GitHub Pages
+(subcarpeta `/eraldia-web/`, con `ASTRO_SITE`/`ASTRO_BASE` en el workflow).
 
 ### TODOs de configuración (en `src/consts.ts`)
 
-- `FORMSPREE_ID` — vacío; el formulario de leads no está activo aún.
+- `TURNSTILE_SITE_KEY` — vacío; el antispam de los formularios se activa con
+  esta clave y el secreto `TURNSTILE_SECRET_KEY` del Worker.
 - `CONTACT_EMAIL` — cambiar a `hola@eraldia.com` cuando el correo del dominio
   esté activo.
 - `LINKEDIN_URL` — vacío; necesario para el footer y para el NAP consistente.

@@ -22,6 +22,12 @@ export const LEAD_NOTIFY_FROM = 'Eraldia <hola@eraldia.com>';
 
 export const LINKEDIN_URL = '';
 
+// Cloudflare Turnstile (antispam de los formularios de leads): clave pública
+// del widget, no es secreta. Vacía = antispam desactivado. La clave secreta va
+// en el Worker: `npx wrangler secret put TURNSTILE_SECRET_KEY`. El antispam solo
+// se exige cuando están las dos.
+export const TURNSTILE_SITE_KEY = '';
+
 // Perfil de Twitter/X (handle y URL): Twitter Cards y sameAs del schema.
 export const TWITTER_HANDLE = '@alapontg';
 export const TWITTER_URL = 'https://twitter.com/alapontg';
