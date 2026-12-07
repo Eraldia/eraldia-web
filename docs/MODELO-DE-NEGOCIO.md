@@ -32,8 +32,14 @@ la experiencia de Gorka ayudando a empresas a prepararse para la era de la IA:
   diagnóstico de madurez → diseño del AI OS → acompañamiento.
 - **La oferta pyme no desaparece: pasa a línea secundaria.** Las secciones
   siguientes de este documento (ICP de 3–50 empleados, escalera de servicios,
-  verticales de asesorías/abogados) describen esa línea, accesible desde
-  `/para-pymes/` y visible pero no dominante en la web.
+  verticales de asesorías/abogados) describen esa línea. *(Retirada de la web
+  en diciembre de 2026: ver el reenfoque más abajo.)*
+- **Reenfoque (diciembre 2026): empresas de 10 o más empleados, con foco en
+  Córdoba.** El cliente objetivo pasa a ser la empresa consolidada de 10 o más
+  empleados, de cualquier sector —el tamaño pesa más que el sector—, con
+  Córdoba y su provincia como mercado principal. La línea pyme y despachos se
+  retira de la web: sus páginas redirigen a los servicios principales y no se
+  crea contenido nuevo para micropymes, autónomos ni despachos pequeños.
 - **Fase 0 (diciembre 2026): precios negociados en cada propuesta.** Ninguna
   línea tiene tarifas ni rangos: el importe se acuerda en cada propuesta según
   el alcance y queda cerrado por escrito antes de empezar. Las cifras de las

@@ -3,9 +3,9 @@ import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const title = 'Consultor de IA por zonas: Bilbao, País Vasco y Andalucía';
+const title = 'Consultor de IA por zonas: Córdoba, Andalucía y País Vasco';
 const description =
-  'Automatización con IA para pymes por zonas: Bilbao y el País Vasco (Bizkaia, Gipuzkoa, Álava) y Andalucía (Córdoba, Sevilla, Málaga). Atención presencial en Bilbao y en remoto para toda España, con precio cerrado.';
+  'Estrategia de IA para empresas de 10 o más empleados por zonas: Córdoba y su provincia como foco principal, Sevilla y Málaga, y Bilbao y el País Vasco. Base en Bilbao y trabajo en remoto para toda España.';
 
 const lugares = await getCollection('lugares');
 lugares.sort((a, b) => (a.data.weight ?? 99) - (b.data.weight ?? 99));
@@ -67,10 +67,11 @@ const breadcrumbSchema = {
         </li>
       </ol>
     </nav>
-    <h1 class="page-header__title">Consultor de IA para pymes por zonas</h1>
+    <h1 class="page-header__title">Consultor de IA para empresas por zonas</h1>
     <p class="page-header__desc">
-      Trabajo desde Bilbao para pymes de todo el País Vasco y, en remoto, para toda España, con foco en
-      Andalucía. Elige tu zona para ver los sectores donde más rinde la IA y las ayudas disponibles.
+      Mi foco principal es Córdoba y su provincia. Trabajo también con empresas de Sevilla, Málaga y el
+      País Vasco, desde mi base en Bilbao y en remoto para toda España. Elige tu zona para ver los sectores
+      donde más rinde la IA y las ayudas disponibles.
     </p>
   </div>
 </div>
@@ -90,8 +91,7 @@ const breadcrumbSchema = {
 
     <p style="text-align:center; margin-top: 3rem;">
       ¿No ves tu ciudad? Atiendo en remoto a toda España. Cuéntame tu caso en la
-      <a href={url('/#contacto')}>llamada gratuita de 30 minutos</a> o haz el
-      <a href={url('/diagnostico-express/')}>diagnóstico exprés (1 min)</a>.
+      <a href={url('/#contacto')}>llamada gratuita de 30 minutos</a>.
     </p>
   </div>
 </section>
@@ -101,7 +101,7 @@ const breadcrumbSchema = {
   <div class="container">
     <div class="cta cta--inline cta--dark reveal" aria-label="Contacto">
       <div class="cta__inner">
-        <h2 class="cta__title">¿Lo vemos en tu negocio?</h2>
+        <h2 class="cta__title">¿Lo vemos en tu empresa?</h2>
         <p class="cta__desc">
           Cuéntame en dos líneas qué proceso te quita más tiempo y te digo, sin humo, si la IA puede ayudarte y cuánto costaría.
         </p>

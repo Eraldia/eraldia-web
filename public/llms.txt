@@ -1,6 +1,6 @@
 # Eraldia
 
-> Consultoría de estrategia de IA para medianas empresas españolas (50–500 empleados), operada por Gorka Alapont (consultor independiente con base en Bilbao). Eraldia diagnostica la madurez en IA de la empresa y diseña su **sistema operativo de IA (AI OS)** —estrategia y gobierno, datos y conocimiento, procesos y automatización, personas y adopción—, acompañando después su ejecución. Alcance, plazo e importe cerrados por escrito, resultados medibles y lenguaje llano: el anti-humo. Mantiene además una línea de automatización con IA para pymes y despachos profesionales.
+> Consultoría de estrategia de IA para empresas consolidadas de 10 o más empleados, de cualquier sector y con foco principal en Córdoba y su provincia, operada por Gorka Alapont (consultor independiente con base en Bilbao). Eraldia diagnostica la madurez en IA de la empresa y diseña su **sistema operativo de IA (AI OS)** —estrategia y gobierno, datos y conocimiento, procesos y automatización, personas y adopción—, acompañando después su ejecución. Alcance, plazo e importe cerrados por escrito, resultados medibles y lenguaje llano: el anti-humo.
 
 ## Qué es y cómo trabaja
 
@@ -11,36 +11,28 @@
 
 ## Zonas de actividad
 
-- **España**, en remoto y presencial según el caso. Base en **Bilbao (Bizkaia, País Vasco)**.
-- Actividad regular también en **Andalucía** (Córdoba, Sevilla, Málaga).
+- Foco principal: **Córdoba y su provincia** (Andalucía).
+- También Sevilla, Málaga, Bilbao y el País Vasco; en remoto para toda España. Base en **Bilbao (Bizkaia)**.
 
-## Servicios (medianas empresas)
+## Servicios
 
 - [Diagnóstico de madurez en IA](https://eraldia.com/servicios/diagnostico-madurez-ia/): radiografía de la empresa frente a la IA —estrategia, datos, procesos, personas y gobierno— con oportunidades priorizadas y plan de primeros 90 días.
 - [Diseño del sistema operativo de IA](https://eraldia.com/servicios/sistema-operativo-ia/): el servicio central; estrategia, gobierno, arquitectura de herramientas y datos, y hoja de ruta por trimestres aprobable por dirección.
 - [Acompañamiento estratégico](https://eraldia.com/servicios/acompanamiento-estrategico/): dirección de IA externa mes a mes para ejecutar la hoja de ruta, medir la adopción y formar por rol.
 
-## Línea para pymes y despachos
-
-- [IA para pymes y despachos](https://eraldia.com/para-pymes/): automatización concreta con precio cerrado, en semanas.
-- [Diagnóstico de IA](https://eraldia.com/servicios/diagnostico-ia/) · [Automatización a medida](https://eraldia.com/servicios/automatizacion/) · [Acompañamiento mensual](https://eraldia.com/servicios/acompanamiento/)
-- [IA para asesorías y gestorías](https://eraldia.com/ia-para-asesorias/): picado de facturas y nóminas, recordatorios de plazos, respuestas a consultas y onboarding.
-- [IA para despachos de abogados](https://eraldia.com/ia-para-abogados/): resumen y búsqueda en expedientes, control de plazos procesales e intake, con el secreto profesional por delante.
-- [Otros sectores](https://eraldia.com/casos/): clínicas, gimnasios e inmobiliarias.
-
 ## Por zona
 
+- [Consultor de IA para empresas en Córdoba](https://eraldia.com/consultor-ia-cordoba/)
 - [Todas las zonas](https://eraldia.com/zonas/)
 - [Consultor de IA en Bilbao](https://eraldia.com/consultor-ia-bilbao/)
 - [Consultor de IA en el País Vasco](https://eraldia.com/consultor-ia-pais-vasco/)
-- [Consultor de IA en Córdoba](https://eraldia.com/consultor-ia-cordoba/)
 - [Consultor de IA en Sevilla](https://eraldia.com/consultor-ia-sevilla/)
 - [Consultor de IA en Málaga](https://eraldia.com/consultor-ia-malaga/)
 
 ## Guías y recursos
 
 - [Playbook de IA agéntica para pymes](https://eraldia.com/playbook/): guía gratuita sobre qué automatizar primero y cómo detectar el humo.
-- [Cuánto cuesta automatizar con IA en una pyme (2026)](https://eraldia.com/blog/cuanto-cuesta-automatizacion-ia-pyme/): rangos orientativos de precios de la línea pyme.
+- [Cuánto cuesta automatizar con IA en una pyme (2026)](https://eraldia.com/blog/cuanto-cuesta-automatizacion-ia-pyme/): de qué depende el precio.
 - [Qué hace un consultor de IA para pymes](https://eraldia.com/blog/que-hace-consultor-ia-pyme/).
 - [Blog](https://eraldia.com/blog/) · [Sobre Gorka Alapont](https://eraldia.com/sobre-mi/)
 

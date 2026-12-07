@@ -41,14 +41,11 @@ const currentPath = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.leng
 const isServiciosActive = currentPath.startsWith('/servicios');
 const isSobreMiActive = currentPath.startsWith('/sobre-mi');
 const isBlogActive = currentPath.startsWith('/blog');
-const isParaPymesActive =
-  currentPath.startsWith('/para-pymes') ||
-  currentPath.startsWith('/ia-para-') ||
-  currentPath.startsWith('/diagnostico-express');
+const isCordobaActive = currentPath.startsWith('/consultor-ia-cordoba');
 
 // JSON-LD global: identifica la entidad Eraldia (consultoría de estrategia de
-// IA para medianas empresas, con línea de automatización para pymes) y a Gorka
-// como persona, para SEO/GEO. Una sola vez.
+// IA para empresas de 10 o más empleados, con foco en Córdoba) y a Gorka como
+// persona, para SEO/GEO. Una sola vez.
 const siteUrl = new URL(url('/'), Astro.url).href;
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -58,7 +55,7 @@ const orgSchema = {
       '@id': `${siteUrl}#eraldia`,
       name: SITE_TITLE,
       description:
-        'Consultoría de estrategia de IA para medianas empresas en España: diagnóstico de madurez, diseño del sistema operativo de IA (AI OS) y acompañamiento estratégico. También automatización con IA para pymes y despachos. Sin humo.',
+        'Consultoría de estrategia de IA para empresas consolidadas de 10 o más empleados, con foco en Córdoba: diagnóstico de madurez, diseño del sistema operativo de IA (AI OS) y acompañamiento estratégico. Sin humo.',
       url: siteUrl,
       email: CONTACT_EMAIL,
       address: {
@@ -69,20 +66,20 @@ const orgSchema = {
       },
       geo: { '@type': 'GeoCoordinates', latitude: 43.263, longitude: -2.935 },
       areaServed: [
-        { '@type': 'City', name: 'Bilbao' },
-        { '@type': 'AdministrativeArea', name: 'Bizkaia' },
-        { '@type': 'AdministrativeArea', name: 'País Vasco' },
         { '@type': 'City', name: 'Córdoba' },
+        { '@type': 'AdministrativeArea', name: 'Provincia de Córdoba' },
+        { '@type': 'AdministrativeArea', name: 'Andalucía' },
         { '@type': 'City', name: 'Sevilla' },
         { '@type': 'City', name: 'Málaga' },
-        { '@type': 'AdministrativeArea', name: 'Andalucía' },
+        { '@type': 'City', name: 'Bilbao' },
+        { '@type': 'AdministrativeArea', name: 'País Vasco' },
         { '@type': 'Country', name: 'España' },
       ],
       serviceType: [
-        'Estrategia de IA para medianas empresas',
+        'Estrategia de IA para empresas',
         'Diagnóstico de madurez en IA',
         'Diseño de sistema operativo de IA (AI OS)',
-        'Automatización con IA para pymes y despachos',
+        'Acompañamiento estratégico en IA',
       ],
       founder: { '@id': `${siteUrl}#gorka` },
       ...(sameAs.length ? { sameAs } : {}),
@@ -181,7 +178,7 @@ const currentYear = new Date().getFullYear();
         <nav class="header__nav" aria-label="Navegación principal">
           <a href={url('/servicios/')} class={`header__nav-link${isServiciosActive ? ' header__nav-link--active' : ''}`}>Servicios</a>
           <a href={url('/servicios/sistema-operativo-ia/')} class="header__nav-link">El AI OS</a>
-          <a href={url('/para-pymes/')} class={`header__nav-link${isParaPymesActive ? ' header__nav-link--active' : ''}`}>Para pymes</a>
+          <a href={url('/consultor-ia-cordoba/')} class={`header__nav-link${isCordobaActive ? ' header__nav-link--active' : ''}`}>Córdoba</a>
           <a href={url('/sobre-mi/')} class={`header__nav-link${isSobreMiActive ? ' header__nav-link--active' : ''}`}>Sobre mí</a>
           <a href={url('/blog/')} class={`header__nav-link${isBlogActive ? ' header__nav-link--active' : ''}`}>Blog</a>
           <a href={url('/#contacto')} class="header__nav-link">Contacto</a>
@@ -220,24 +217,12 @@ const currentYear = new Date().getFullYear();
             </div>
 
             <div class="footer__nav-group">
-              <div class="footer__nav-title">Para pymes</div>
-              <ul class="footer__nav-list">
-                <li><a href={url('/para-pymes/')} class="footer__nav-link">IA para pymes y despachos</a></li>
-                <li><a href={url('/ia-para-asesorias/')} class="footer__nav-link">Asesorías y gestorías</a></li>
-                <li><a href={url('/ia-para-abogados/')} class="footer__nav-link">Despachos de abogados</a></li>
-                <li><a href={url('/ia-para-climatizacion/')} class="footer__nav-link">Climatización y aire acondicionado</a></li>
-                <li><a href={url('/servicios/automatizacion/')} class="footer__nav-link">Automatización a medida</a></li>
-                <li><a href={url('/casos/')} class="footer__nav-link">Casos de uso</a></li>
-              </ul>
-            </div>
-
-            <div class="footer__nav-group">
               <div class="footer__nav-title">Zonas</div>
               <ul class="footer__nav-list">
                 <li><a href={url('/zonas/')} class="footer__nav-link">Todas las zonas</a></li>
+                <li><a href={url('/consultor-ia-cordoba/')} class="footer__nav-link">IA en Córdoba</a></li>
                 <li><a href={url('/consultor-ia-bilbao/')} class="footer__nav-link">IA en Bilbao</a></li>
                 <li><a href={url('/consultor-ia-pais-vasco/')} class="footer__nav-link">IA en el País Vasco</a></li>
-                <li><a href={url('/consultor-ia-cordoba/')} class="footer__nav-link">IA en Córdoba</a></li>
                 <li><a href={url('/consultor-ia-sevilla/')} class="footer__nav-link">IA en Sevilla</a></li>
                 <li><a href={url('/consultor-ia-malaga/')} class="footer__nav-link">IA en Málaga</a></li>
               </ul>
@@ -248,7 +233,6 @@ const currentYear = new Date().getFullYear();
               <ul class="footer__nav-list">
                 <li><a href={url('/sobre-mi/')} class="footer__nav-link">Sobre mí</a></li>
                 <li><a href={url('/playbook/')} class="footer__nav-link">Playbook de IA</a></li>
-                <li><a href={url('/diagnostico-express/')} class="footer__nav-link">Diagnóstico exprés</a></li>
                 <li><a href={url('/blog/')} class="footer__nav-link">Blog</a></li>
               </ul>
             </div>

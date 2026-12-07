@@ -1,4 +1,21 @@
-# Redirecciones (Cloudflare Pages). Las landings de sector se movieron a URLs
-# keyword-rich propias; mantenemos el enlace de las antiguas /casos/*.
-/casos/gestorias/  /ia-para-asesorias/  301
-/casos/abogados/   /ia-para-abogados/   301
+# Redirecciones (Cloudflare). En diciembre de 2026 se retiró la línea para
+# pymes y despachos —Eraldia se centra en empresas de 10 o más empleados—: sus
+# páginas llevan a los servicios principales. Cada ruta va con y sin barra final.
+/para-pymes/                 /servicios/                              301
+/para-pymes                  /servicios/                              301
+/ia-para-asesorias/          /servicios/                              301
+/ia-para-asesorias           /servicios/                              301
+/ia-para-abogados/           /servicios/                              301
+/ia-para-abogados            /servicios/                              301
+/ia-para-climatizacion/      /servicios/                              301
+/ia-para-climatizacion       /servicios/                              301
+/casos                       /servicios/                              301
+/servicios/diagnostico-ia/   /servicios/diagnostico-madurez-ia/       301
+/servicios/diagnostico-ia    /servicios/diagnostico-madurez-ia/       301
+/servicios/automatizacion/   /servicios/sistema-operativo-ia/         301
+/servicios/automatizacion    /servicios/sistema-operativo-ia/         301
+/servicios/acompanamiento/   /servicios/acompanamiento-estrategico/   301
+/servicios/acompanamiento    /servicios/acompanamiento-estrategico/   301
+/diagnostico-express/        /servicios/diagnostico-madurez-ia/       301
+/diagnostico-express         /servicios/diagnostico-madurez-ia/       301
+/casos/*                     /servicios/                              301

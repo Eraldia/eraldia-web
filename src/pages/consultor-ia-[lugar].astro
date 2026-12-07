@@ -21,7 +21,7 @@ const todasLasZonas = await getCollection('lugares');
 todasLasZonas.sort((a, b) => (a.data.weight ?? 99) - (b.data.weight ?? 99));
 const otrasZonas = todasLasZonas.filter((l) => l.slug !== lugar.slug);
 
-const updated = '2026-06-14';
+const updated = '2026-12-07';
 const siteUrl = new URL(url('/'), Astro.url).href;
 const zonasUrl = new URL(url('/zonas/'), Astro.url).href;
 
@@ -38,7 +38,7 @@ const serviceSchema = {
     { '@type': 'City', name: d.ciudad },
     { '@type': 'AdministrativeArea', name: d.region },
   ],
-  serviceType: 'Automatización de procesos con IA para pymes',
+  serviceType: 'Estrategia de IA para empresas',
   ...(d.geo ? { geo: { '@type': 'GeoCoordinates', latitude: d.geo.lat, longitude: d.geo.lng } } : {}),
 };
 
@@ -74,12 +74,12 @@ const faqSchema = d.faqs.length
 <!-- Cabecera -->
 <section class="pb-hero">
   <div class="pb-hero__inner">
-    <span class="hero__badge">IA para pymes · {d.ciudad}</span>
+    <span class="hero__badge">IA para empresas · {d.ciudad}</span>
     <h1 class="pb-hero__title">{d.title}</h1>
     <p class="pb-hero__subtitle">{d.intro}</p>
     <div class="hero__actions">
-      <a href={url('/#contacto')} class="btn btn--primary btn--lg">Pide tu diagnóstico gratuito</a>
-      <a href={url('/diagnostico-express/')} class="btn btn--outline-white btn--lg">Diagnóstico exprés (1 min)</a>
+      <a href={url('/#contacto')} class="btn btn--primary btn--lg">Hablamos 30 minutos, gratis</a>
+      <a href={url('/servicios/diagnostico-madurez-ia/')} class="btn btn--outline-white btn--lg">Diagnóstico de madurez</a>
     </div>
     <p class="pb-hero__meta">
       <span>Base en Bilbao</span><span>·</span><span>atención en {d.ciudad} y {d.region}</span><span>·</span><span>en remoto</span>
@@ -176,8 +176,8 @@ const faqSchema = d.faqs.length
       <nav class="related-sectores" aria-label="Más">
         <h2 class="related-sectores__title">Seguir leyendo</h2>
         <ul class="related-sectores__list">
-          <li><a href={url('/ia-para-asesorias/')} class="related-sectores__link">IA para asesorías y gestorías</a></li>
-          <li><a href={url('/ia-para-abogados/')} class="related-sectores__link">IA para despachos de abogados</a></li>
+          <li><a href={url('/servicios/diagnostico-madurez-ia/')} class="related-sectores__link">Diagnóstico de madurez en IA</a></li>
+          <li><a href={url('/servicios/sistema-operativo-ia/')} class="related-sectores__link">Qué es un sistema operativo de IA</a></li>
           <li><a href={url('/servicios/')} class="related-sectores__link">Servicios</a></li>
           <li><a href={url('/playbook/')} class="related-sectores__link">Playbook de IA</a></li>
         </ul>
@@ -206,7 +206,7 @@ const faqSchema = d.faqs.length
   <div class="container">
     <div class="cta cta--inline cta--dark reveal" aria-label="Contacto">
       <div class="cta__inner">
-        <h2 class="cta__title">¿Lo vemos en tu negocio de {d.ciudad}?</h2>
+        <h2 class="cta__title">¿Lo vemos en tu empresa de {d.ciudad}?</h2>
         <p class="cta__desc">
           Cuéntame en dos líneas qué proceso te quita más tiempo y te digo, sin humo, si la IA puede ayudarte y cuánto costaría.
         </p>

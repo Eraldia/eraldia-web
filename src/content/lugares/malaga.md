@@ -39,4 +39,4 @@ faqs:
     a: "Sí, y suele compensar mucho: la automatización absorbe los picos de reservas y consultas de la temporada alta sin contratar más personal, y sigue trabajando cuando el equipo baja."
 ---
 
-Si quieres ver cómo se aplica a tu sector, mira [IA para asesorías y gestorías](/ia-para-asesorias/) o [IA para despachos de abogados](/ia-para-abogados/). ¿Tienes el negocio en otra ciudad andaluza? También atiendo en [Córdoba](/consultor-ia-cordoba/) y [Sevilla](/consultor-ia-sevilla/).
+Si quieres ver dónde está tu empresa con la IA, empieza por el [diagnóstico de madurez](/servicios/diagnostico-madurez-ia/). ¿Tienes el negocio en otra ciudad andaluza? También atiendo en [Córdoba](/consultor-ia-cordoba/) y [Sevilla](/consultor-ia-sevilla/).

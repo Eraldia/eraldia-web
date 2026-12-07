@@ -39,4 +39,4 @@ faqs:
     a: "Por una llamada gratuita de 30 minutos. Si la IA no te va a aportar, te lo digo. Si encaja, el siguiente paso es un diagnóstico de dos semanas con el coste cerrado de cada automatización."
 ---
 
-Si quieres ver cómo se aplica a tu sector, mira [IA para asesorías y gestorías](/ia-para-asesorias/) o [IA para despachos de abogados](/ia-para-abogados/). ¿Tienes el negocio en otra ciudad andaluza? También atiendo en [Córdoba](/consultor-ia-cordoba/) y [Málaga](/consultor-ia-malaga/).
+Si quieres ver dónde está tu empresa con la IA, empieza por el [diagnóstico de madurez](/servicios/diagnostico-madurez-ia/). ¿Tienes el negocio en otra ciudad andaluza? También atiendo en [Córdoba](/consultor-ia-cordoba/) y [Málaga](/consultor-ia-malaga/).

@@ -4,7 +4,7 @@
 
 export const SITE_TITLE = 'Eraldia';
 export const SITE_DESCRIPTION =
-  'Consultoría de estrategia de IA para medianas empresas en España. Diseño e implanto tu sistema operativo de IA: estrategia, gobierno, datos, procesos y personas preparadas para la era de la IA. Sin humo. También automatización para pymes y despachos.';
+  'Consultoría de estrategia de IA para empresas consolidadas, a partir de 10 empleados, con foco en Córdoba. Diseño e implanto tu sistema operativo de IA: estrategia, gobierno, datos, procesos y personas preparadas para la era de la IA. Sin humo.';
 export const TAGLINE = 'El sistema operativo de IA de tu empresa';
 export const AUTHOR = 'Gorka Alapont';
 

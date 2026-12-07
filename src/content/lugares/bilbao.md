@@ -47,4 +47,4 @@ faqs:
 
 El nombre Eraldia viene de *eraldatu* —«transformar» en euskera— y de *IA*; se lee «era / al día». La idea es esa: poner tu pyme al día con la IA sin humo, con un proceso concreto y un precio cerrado.
 
-Si tienes una [asesoría o gestoría](/ia-para-asesorias/) o un [despacho de abogados](/ia-para-abogados/), ahí lo tienes aterrizado a tu sector. Y si quieres una pista al instante, haz el [diagnóstico exprés (1 minuto)](/diagnostico-express/).
+Si quieres ver dónde está tu empresa con la IA, empieza por el [diagnóstico de madurez](/servicios/diagnostico-madurez-ia/).

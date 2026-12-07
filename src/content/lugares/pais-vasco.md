@@ -41,4 +41,4 @@ faqs:
     a: "El Kit Digital estatal, los programas de SPRI (Gobierno Vasco) y las ayudas de cada Diputación Foral. Cambian cada año: conviene verificar la convocatoria vigente antes de presupuestar."
 ---
 
-¿Tienes el negocio en Bilbao? Tienes una página específica de [consultor de IA en Bilbao](/consultor-ia-bilbao/). Y si quieres ver cómo se aplica a tu sector, mira [IA para asesorías](/ia-para-asesorias/) o [IA para despachos de abogados](/ia-para-abogados/).
+¿Tienes el negocio en Bilbao? Tienes una página específica de [consultor de IA en Bilbao](/consultor-ia-bilbao/). Y si quieres ver dónde está tu empresa con la IA, empieza por el [diagnóstico de madurez](/servicios/diagnostico-madurez-ia/).

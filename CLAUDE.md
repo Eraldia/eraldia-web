@@ -21,10 +21,11 @@ objetivo.
 Detalle completo en [`docs/MODELO-DE-NEGOCIO.md`](docs/MODELO-DE-NEGOCIO.md)
 (pivote estratégico de julio 2026 descrito en su §0).
 
-- **Cliente objetivo principal (desde julio 2026):** mediana empresa española
-  de **50–500 empleados** con presión por adoptar IA pero sin estrategia ni
-  gobierno (pilotos sueltos, *shadow AI*, herramientas dispersas). España
-  primero.
+- **Cliente objetivo (desde diciembre 2026):** empresa consolidada de **10 o
+  más empleados**, de cualquier sector (el tamaño pesa más que el sector), con
+  presión por adoptar IA pero sin estrategia ni gobierno (pilotos sueltos,
+  *shadow AI*, herramientas dispersas). **Foco geográfico principal: Córdoba y
+  su provincia.** Nada de micropymes, autónomos ni despachos pequeños.
 - **Concepto bandera:** el **sistema operativo de IA (AI OS)** — el conjunto de
   estrategia y gobierno, datos y conocimiento, procesos y automatización, y
   personas y adopción que hace que la IA funcione en toda la empresa. Toda la
@@ -37,10 +38,11 @@ Detalle completo en [`docs/MODELO-DE-NEGOCIO.md`](docs/MODELO-DE-NEGOCIO.md)
      el servicio central.
   4. Acompañamiento estratégico (`/servicios/acompanamiento-estrategico/`) —
      dirección de IA externa, mensual, sin permanencia (la meta: recurrente).
-- **Línea secundaria (pymes y despachos):** la oferta original sigue viva en
-  `/para-pymes/` — landings de asesorías/abogados/climatización, casos de
-  `/casos/`, y la escalera de automatización (diagnóstico, proyecto,
-  acompañamiento), también sin precios públicos.
+- **Línea pyme y despachos: retirada en diciembre de 2026.** Sus páginas
+  (`/para-pymes/`, landings de asesorías/abogados/climatización, `/casos/`, la
+  escalera de automatización y el diagnóstico exprés) redirigen con 301 a los
+  servicios principales (`public/_redirects`). Los artículos del blog de esa
+  línea quedan como archivo; no se crea contenido nuevo para ese público.
 - **Principios:** herramientas a nombre del cliente; alcance firmado por
   escrito; fases con final definido (nada de transformaciones eternas); sin
   SaaS hasta tener ~10 clientes de servicios.
@@ -49,19 +51,20 @@ Detalle completo en [`docs/MODELO-DE-NEGOCIO.md`](docs/MODELO-DE-NEGOCIO.md)
   acompañamiento. Respuesta a todo lead en <24 h laborables (la web lo promete).
   La prospección en frío por email está en pausa desde diciembre de 2026
   (`outreach-daily.yml` solo se lanza a mano).
-- Al crear contenido nuevo, **prioriza el ángulo estratégico para medianas
-  empresas** (madurez, gobierno, adopción, AI OS); el contenido pyme sigue
-  siendo válido como capa secundaria.
+- Al crear contenido nuevo, **escribe para empresas consolidadas de 10 o más
+  empleados** (madurez, gobierno, adopción, AI OS) y, en lo local, para
+  **Córdoba y su provincia**.
 
 ## Estrategia web (SEO + GEO)
 
 Detalle en [`docs/PLAN-DE-CONTENIDOS.md`](docs/PLAN-DE-CONTENIDOS.md). Tres capas:
 
-1. **SEO local** — foco geográfico en **Bilbao / País Vasco y Andalucía**
-   (Sevilla, Málaga): landings locales permanentes, Google Business Profile,
-   schema `LocalBusiness`/`ProfessionalService` con `areaServed`.
-2. **Autoridad temática** — ser la web que mejor responde a "IA para pymes" en
-   español: clusters por sector, por problema, y de dinero/decisión (precios,
+1. **SEO local** — foco geográfico principal en **Córdoba y su provincia**;
+   Sevilla, Málaga y Bilbao/País Vasco como zonas secundarias: landings locales
+   permanentes, Google Business Profile, schema `ProfessionalService` con
+   `areaServed`.
+2. **Autoridad temática** — ser la web que mejor responde a "IA para empresas"
+   en español: clusters por sector, por problema, y de dinero/decisión (precios,
    plazos, ayudas), con interlinking y profundidad real.
 3. **GEO** (motores generativos: ChatGPT, Perplexity, Gemini, AI Overviews) —
    ser la fuente citada: respuesta directa al inicio de cada post, cifras con
@@ -139,9 +142,9 @@ npm run preview   # previsualizar el build
 
 ### Estructura
 
-- `src/pages/` — páginas Astro (index, servicios, casos, sobre-mi, blog, tags,
-  categorias, 404, atom.xml)
-- `src/content/` — colecciones Markdown: `blog/`, `servicios/`, `sectores/`
+- `src/pages/` — páginas Astro (index, servicios, consultor-ia-[lugar], zonas,
+  sobre-mi, playbook, blog, tags, categorias, 404, atom.xml)
+- `src/content/` — colecciones Markdown: `blog/`, `servicios/`, `lugares/`
 - `src/layouts/BaseLayout.astro` — head SEO, header, footer
 - `src/consts.ts` — constantes globales (título, tagline, email, Formspree ID,
   LinkedIn)

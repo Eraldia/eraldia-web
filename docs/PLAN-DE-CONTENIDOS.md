@@ -6,6 +6,11 @@
 > en español, tanto en buscadores clásicos (SEO) como en motores generativos
 > —ChatGPT, Perplexity, Gemini, AI Overviews de Google— (GEO). La capa pyme/local
 > (Bilbao, País Vasco, Andalucía) se mantiene como segunda línea.
+>
+> **Diciembre 2026:** el público pasa a empresas consolidadas de 10 o más
+> empleados, de cualquier sector, con **Córdoba y su provincia** como foco local
+> principal. La línea pyme y despachos se retiró de la web; lo que este plan dice
+> de asesorías, despachos y micropymes queda como histórico.
 
 ---
 
