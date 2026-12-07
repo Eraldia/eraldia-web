@@ -41,4 +41,4 @@ Por el proceso que más horas repetitivas te come y que sea fácil de medir. El 
 Sí: Kit Digital estatal y programas de la Junta de Andalucía y de la Cámara de Comercio. Verifica la convocatoria vigente antes de solicitar.
 
 **¿Cuánto cuesta?**
-Precio cerrado y acordado por escrito antes de empezar, según el alcance. Los rangos orientativos de mercado están en la [guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).
+Precio cerrado y acordado por escrito antes de empezar, según el alcance. De qué depende el precio, en la [guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).

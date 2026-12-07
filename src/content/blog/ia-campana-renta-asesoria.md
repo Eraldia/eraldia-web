@@ -1,6 +1,6 @@
 ---
 title: "IA en la campaña de Renta: cómo una asesoría llega a junio sin contratar refuerzos"
-description: "Cómo usar IA para sobrevivir a la campaña de Renta en una asesoría: recogida automática de documentación, respuestas a las consultas repetidas y control de quién falta. Con plazos y costes de 2026."
+description: "Cómo usar IA para sobrevivir a la campaña de Renta en una asesoría: recogida automática de documentación, respuestas a las consultas repetidas y control de quién falta. Con plazos orientativos."
 date: 2026-07-10
 tags: ["asesorías", "gestorías", "renta", "ia", "automatización"]
 categories: ["sectores"]
@@ -22,11 +22,11 @@ Las tres se automatizan sin tocar tu programa de Renta.
 
 ## Las tres automatizaciones de campaña
 
-| Automatización | Qué hace | Plazo de montaje | Coste orientativo (2026) |
-|----------------|----------|------------------|--------------------------|
-| Recogida de documentación | Pide a cada cliente *su* lista, recibe los archivos y los ordena por contribuyente | 2–3 semanas | 2.000 € – 3.500 € |
-| Respuestas asistidas | Redacta el borrador de respuesta a las consultas frecuentes; el equipo revisa y envía | 1–2 semanas | 1.900 € – 3.000 € |
-| Panel de seguimiento | Muestra quién ha entregado, quién falta y a quién recordar | Incluido en la primera | — |
+| Automatización | Qué hace | Plazo de montaje |
+|----------------|----------|------------------|
+| Recogida de documentación | Pide a cada cliente *su* lista, recibe los archivos y los ordena por contribuyente | 2–3 semanas |
+| Respuestas asistidas | Redacta el borrador de respuesta a las consultas frecuentes; el equipo revisa y envía | 1–2 semanas |
+| Panel de seguimiento | Muestra quién ha entregado, quién falta y a quién recordar | Incluido en la primera |
 
 **Recogida de documentación.** Un flujo manda a cada cliente la lista de lo que necesitas de *él* (no una circular genérica), recibe los archivos por correo o WhatsApp, los nombra y los archiva en su carpeta. Lo que llega borroso o incompleto se aparta para que una persona lo revise.
 
@@ -40,7 +40,7 @@ Las tres se automatizan sin tocar tu programa de Renta.
 
 Una automatización de campaña hay que montarla **antes** de la campaña, no durante. Lo realista es implantarla entre enero y marzo para que en abril ya esté rodada. Si lo dejas para abril, la propia urgencia impide pararse a montarla.
 
-Si quieres llegar al próximo abril con esto funcionando, lo sensato es empezar por un [diagnóstico](/servicios/diagnostico-ia/) en otoño: dos semanas, 490 € (precios de 2026), y sales sabiendo cuál de las tres te conviene primero. Puedes ver cómo trabajo con despachos en la página de [asesorías y gestorías](/ia-para-asesorias/).
+Si quieres llegar al próximo abril con esto funcionando, lo sensato es empezar por un [diagnóstico](/servicios/diagnostico-ia/) en otoño: dos semanas, con importe cerrado por escrito, y sales sabiendo cuál de las tres te conviene primero. Puedes ver cómo trabajo con despachos en la página de [asesorías y gestorías](/ia-para-asesorias/).
 
 ## Preguntas frecuentes
 

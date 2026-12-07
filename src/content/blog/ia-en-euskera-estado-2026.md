@@ -44,4 +44,4 @@ Los modelos manejan razonablemente el batua; los dialectos, peor. Para comunicac
 La investigación (HiTZ/UPV-EHU, entre otros) es puntera y publica modelos abiertos. Para uso empresarial directo, lo habitual sigue siendo construir sobre herramientas comerciales generales bien configuradas; los modelos específicos de euskera son una pieza que irá llegando a producto.
 
 **¿Me cuesta más un proyecto bilingüe?**
-Algo más de trabajo de validación inicial (las plantillas hay que revisarlas en las dos lenguas), pero la infraestructura es la misma. No es el doble: es un 15–25 % más, con precios de 2026.
+Algo más de trabajo de validación inicial (las plantillas hay que revisarlas en las dos lenguas), pero la infraestructura es la misma. No es el doble: el trabajo extra se concreta en la propuesta.

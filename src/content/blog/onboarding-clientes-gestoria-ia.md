@@ -1,12 +1,12 @@
 ---
 title: "Alta de un cliente nuevo en la gestoría con IA: del primer correo al primer modelo sin fricción"
-description: "Cómo automatizar con IA el onboarding de clientes nuevos en una gestoría: recogida de datos, documentación de alta y traspaso, sin que nada se quede a medias. Con plazos y costes de 2026."
+description: "Cómo automatizar con IA el onboarding de clientes nuevos en una gestoría: recogida de datos, documentación de alta y traspaso, sin que nada se quede a medias. Con plazos orientativos."
 date: 2026-07-22
 tags: ["gestorías", "asesorías", "onboarding", "ia", "automatización"]
 categories: ["sectores"]
 ---
 
-Dar de alta a un cliente nuevo en una gestoría con ayuda de IA significa **automatizar la recogida de sus datos y documentos, generar la checklist de lo que falta y avisar al despacho cuando el expediente está completo** — para que ningún alta se quede a medias entre correos. Se monta en 2–3 semanas por 2.000 € – 3.500 € (precios de 2026) y se conecta a las herramientas que ya usas.
+Dar de alta a un cliente nuevo en una gestoría con ayuda de IA significa **automatizar la recogida de sus datos y documentos, generar la checklist de lo que falta y avisar al despacho cuando el expediente está completo** — para que ningún alta se quede a medias entre correos. Se monta en 2–3 semanas y se conecta a las herramientas que ya usas.
 
 El alta de un cliente es el momento más caótico y el que peor primera impresión deja cuando va mal: papeles que se piden dos veces, datos que se quedan en un correo, un modelo que se presenta tarde porque faltaba un certificado. Es un proceso repetitivo y con pasos fijos, justo lo que la IA ordena bien.
 
@@ -35,7 +35,7 @@ Cada atasco es una ida y vuelta de correos que retrasa el primer trabajo factura
 
 La relación. La llamada de bienvenida, explicarle al cliente cómo trabajáis, decidir cómo encaja su caso: eso es lo que fideliza y es vuestro. La automatización quita la parte administrativa del alta para que tengáis tiempo de hacer bien la parte humana.
 
-Si tu despacho capta clientes con regularidad y cada alta es un pequeño caos, esto suele ser de las primeras automatizaciones que rinden. Lo concreto sale del [diagnóstico](/servicios/diagnostico-ia/) (dos semanas, 490 €, precios de 2026); puedes ver cómo trabajo con [asesorías y gestorías](/ia-para-asesorias/) y, si quieres una idea rápida de por dónde empezar, hacer el [diagnóstico exprés](/diagnostico-express/) en un minuto.
+Si tu despacho capta clientes con regularidad y cada alta es un pequeño caos, esto suele ser de las primeras automatizaciones que rinden. Lo concreto sale del [diagnóstico](/servicios/diagnostico-ia/) (dos semanas, con importe cerrado por escrito); puedes ver cómo trabajo con [asesorías y gestorías](/ia-para-asesorias/) y, si quieres una idea rápida de por dónde empezar, hacer el [diagnóstico exprés](/diagnostico-express/) en un minuto.
 
 ## Preguntas frecuentes
 

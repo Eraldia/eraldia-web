@@ -45,4 +45,4 @@ Para muchas tareas administrativas sí (clasificar, resumir, extraer datos, reda
 Sí. La parte administrativa de una industria auxiliar (presupuestos, partes, conciliaciones) es muy automatizable, y suele ser donde más horas se recuperan.
 
 **¿Cuánto cuesta?**
-Precio cerrado y acordado por escrito antes de empezar, según el alcance. Los rangos orientativos de mercado están en la [guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).
+Precio cerrado y acordado por escrito antes de empezar, según el alcance. De qué depende el precio, en la [guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).

@@ -1,12 +1,12 @@
 ---
-title: "Cuánto cuesta automatizar con IA en una pyme: precios reales 2026"
-description: "Rangos de precios reales (2026) para automatizar procesos con IA en una pyme española: qué cuesta un diagnóstico, una automatización a medida y el mantenimiento mensual."
+title: "Cuánto cuesta automatizar con IA en una pyme: de qué depende el precio (2026)"
+description: "De qué depende el precio de automatizar procesos con IA en una pyme española (2026): sistemas a conectar, revisión humana, calidad de los datos, coste de las herramientas y señales de un presupuesto serio."
 date: 2026-06-10
 tags: ["precios", "automatización", "ia", "pymes"]
 categories: ["guías"]
 ---
 
-Automatizar un proceso con IA en una pyme española cuesta, con precios de 2026, **entre 1.900 € y 4.500 €** por automatización implantada, más un mantenimiento opcional de **300 € a 500 € al mes**. Un diagnóstico previo que identifique qué merece la pena automatizar ronda los **400 € – 700 €**. Si te han presupuestado "transformación digital integral" por cinco cifras, este artículo te interesa.
+No hay una tarifa única para automatizar un proceso con IA en una pyme española: el precio depende sobre todo de **cuántos sistemas hay que conectar, cuánta revisión humana necesita y la calidad de tus datos**. Por eso, en Eraldia el importe se negocia en cada propuesta y queda **cerrado por escrito antes de empezar**, separando implantación, mantenimiento y herramientas. Si te han presupuestado una "transformación digital integral" sin alcance claro, este artículo te interesa.
 
 ## De qué depende el precio
 
@@ -16,17 +16,17 @@ No todas las automatizaciones cuestan lo mismo. Los tres factores que más mueve
 2. **Cuánta revisión humana necesita.** Un borrador que tú apruebas antes de enviarse es más simple (y más seguro) que algo que actúa solo.
 3. **La calidad de tus datos.** Si tus tarifas viven en la cabeza de alguien y no en un documento, parte del proyecto es ponerlas por escrito.
 
-## Rangos orientativos (2026)
+## Plazos orientativos (2026)
 
-| Proyecto | Rango habitual | Plazo |
-|----------|----------------|-------|
-| Diagnóstico: qué automatizar y en qué orden | 400 € – 700 € | 1–2 semanas |
-| Asistente de respuestas frecuentes (correo/WhatsApp) | 1.900 € – 3.000 € | 1–2 semanas |
-| Generación de presupuestos o propuestas | 2.500 € – 4.500 € | 2–4 semanas |
-| Registro automático de facturas | 2.000 € – 3.500 € | 2–3 semanas |
-| Mantenimiento y mejora continua | 300 € – 500 €/mes | — |
+| Proyecto | Plazo |
+|----------|-------|
+| Diagnóstico: qué automatizar y en qué orden | 1–2 semanas |
+| Asistente de respuestas frecuentes (correo/WhatsApp) | 1–2 semanas |
+| Generación de presupuestos o propuestas | 2–4 semanas |
+| Registro automático de facturas | 2–3 semanas |
+| Mantenimiento y mejora continua | mensual |
 
-A estos precios hay que sumar el coste de las herramientas (suscripciones de IA y automatización), que para una pyme suele quedarse en **20 € – 100 € al mes** y debería estar **contratado a tu nombre**, no al del consultor.
+A la implantación hay que sumar el coste de las herramientas (suscripciones de IA y automatización), que para una pyme suele quedarse en **20 € – 100 € al mes** con precios de 2026 y debería estar **contratado a tu nombre**, no al del consultor.
 
 > Una pyme no necesita un plan de transformación digital: necesita dos o tres automatizaciones bien elegidas y con precio cerrado.
 

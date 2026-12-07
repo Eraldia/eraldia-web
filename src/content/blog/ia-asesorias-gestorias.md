@@ -16,7 +16,7 @@ Las asesorías son el sector donde más proyectos de este tipo hago, y hay un mo
 
 **La automatización:** un flujo lee los adjuntos del buzón, extrae los datos (emisor, fecha, base, IVA), los valida y los deja listos para importar al software del despacho. Lo dudoso se aparta para revisión humana.
 
-**Realista en 2026:** 2–3 semanas de implantación, 2.000 € – 3.500 €. En despachos con más de 100 facturas semanales se amortiza en el primer trimestre.
+**Realista en 2026:** 2–3 semanas de implantación. En despachos con más de 100 facturas semanales se amortiza en el primer trimestre.
 
 ## 2. Respuestas a consultas repetidas de clientes
 
@@ -38,7 +38,7 @@ Las asesorías son el sector donde más proyectos de este tipo hago, y hay un mo
 
 > En una asesoría, la IA no sustituye el criterio fiscal: sustituye el picar datos y el perseguir papeles.
 
-**Importante para el sector:** los datos fiscales de clientes son especialmente sensibles. Cada flujo debe documentar qué herramienta toca qué datos y dónde se almacenan — es parte del entregable, no un extra. Si quieres ver cuál de estas cuatro encaja en tu despacho, empieza por el [diagnóstico](/servicios/diagnostico-ia/): dos semanas, 490 €, precios de 2026.
+**Importante para el sector:** los datos fiscales de clientes son especialmente sensibles. Cada flujo debe documentar qué herramienta toca qué datos y dónde se almacenan — es parte del entregable, no un extra. Si quieres ver cuál de estas cuatro encaja en tu despacho, empieza por el [diagnóstico](/servicios/diagnostico-ia/): dos semanas, con importe cerrado por escrito.
 
 ## Preguntas frecuentes
 

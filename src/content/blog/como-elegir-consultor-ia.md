@@ -29,7 +29,7 @@ Para elegir un consultor de IA fiable, comprueba tres cosas: **que te dé precio
 
 ## Qué es razonable pagar
 
-Con precios de 2026: diagnóstico entre 400 € y 700 €, automatizaciones entre 1.900 € y 4.500 €, mantenimiento de 300 € a 500 €/mes sin permanencia. Los detalles están en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/), y lo que hace exactamente un consultor, en [esta otra guía](/blog/que-hace-consultor-ia-pyme/).
+No hay una tarifa estándar. Lo razonable es un importe cerrado por escrito para un alcance concreto, que separe implantación, mantenimiento y herramientas (estas, a tu nombre), y nunca horas sin techo. De qué depende el precio está en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/), y lo que hace exactamente un consultor, en [esta otra guía](/blog/que-hace-consultor-ia-pyme/).
 
 Por transparencia: yo soy parte interesada — [esto es lo que ofrezco](/servicios/) y [así trabajo](/sobre-mi/). Pero el checklist de arriba vale igual si me contratas a mí o a cualquier otro. Úsalo.
 

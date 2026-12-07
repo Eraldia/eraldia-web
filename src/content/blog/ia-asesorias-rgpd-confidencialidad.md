@@ -31,7 +31,7 @@ Es la primera objeción que me pone cualquier despacho, y con razón: la confide
 
 ## El error más común
 
-El error no suele ser la herramienta: es pegar datos de clientes en cualquier IA gratuita "para probar". Una asesoría debería tener una norma simple y conocida por todo el equipo sobre qué se puede y qué no se puede pegar en una IA, igual que la tiene para el correo. Definir esa norma es parte de hacer las cosas bien, y entra dentro del [diagnóstico](/servicios/diagnostico-ia/) (dos semanas, 490 €, precios de 2026).
+El error no suele ser la herramienta: es pegar datos de clientes en cualquier IA gratuita "para probar". Una asesoría debería tener una norma simple y conocida por todo el equipo sobre qué se puede y qué no se puede pegar en una IA, igual que la tiene para el correo. Definir esa norma es parte de hacer las cosas bien, y entra dentro del [diagnóstico](/servicios/diagnostico-ia/) (dos semanas).
 
 ## Lo que esto no es
 

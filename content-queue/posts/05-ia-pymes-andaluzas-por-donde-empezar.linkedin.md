@@ -5,12 +5,12 @@ Casi toda la oferta de "IA para empresas" en España apunta a corporaciones de M
 Por dónde empezar en 2026, sin plan estratégico ni comité:
 
 1. Elige UN proceso que te coma horas (consultas, presupuestos, facturas).
-2. Automatízalo en 2–4 semanas con precio cerrado (1.900–4.500 €).
+2. Automatízalo en 2–4 semanas con precio cerrado por escrito.
 3. Decide el siguiente paso con datos reales, no con promesas.
 
 El error más caro no es elegir mal la herramienta: es empezar grande en lugar de empezar medible.
 
-La guía completa, con costes y apoyos públicos en Andalucía:
+La guía completa, con apoyos públicos en Andalucía:
 
 {{URL}}
 

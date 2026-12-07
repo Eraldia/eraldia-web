@@ -8,7 +8,7 @@ Las 5 automatizaciones con IA que más rinden en bares, restaurantes y alojamien
 4. Borrador del pedido semanal a proveedores a partir de tu consumo real.
 5. Propuesta de cuadrantes que respeta tus reglas; la decisión sigue siendo humana.
 
-Entre 1.900 y 4.500 € por automatización (precios 2026), implantada en 2–4 semanas. El truco: hacerlo en temporada baja.
+Cada automatización se implanta en 2–4 semanas, con precio cerrado. El truco: hacerlo en temporada baja.
 
 La guía completa:
 

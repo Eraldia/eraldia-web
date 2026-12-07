@@ -6,7 +6,7 @@ tags: ["atención al cliente", "automatización", "ia", "pymes"]
 categories: ["guías"]
 ---
 
-Si tu equipo responde cada día las mismas preguntas por correo o WhatsApp, un **asistente de respuestas frecuentes** las contesta al momento con tu información real, deriva a una persona lo que no sabe y se monta en **1–2 semanas por 1.900 € – 3.000 €** (precios de 2026). Es, con diferencia, el mejor primer proyecto de IA para una pyme: impacto visible, riesgo controlable y resultado medible desde la primera semana.
+Si tu equipo responde cada día las mismas preguntas por correo o WhatsApp, un **asistente de respuestas frecuentes** las contesta al momento con tu información real, deriva a una persona lo que no sabe y se monta en **1–2 semanas**. Es, con diferencia, el mejor primer proyecto de IA para una pyme: impacto visible, riesgo controlable y resultado medible desde la primera semana.
 
 ## Qué es exactamente (y qué no es)
 
@@ -38,7 +38,7 @@ Si tu equipo responde cada día las mismas preguntas por correo o WhatsApp, un *
 
 Tres números, antes y después: **tiempo medio de primera respuesta**, **horas semanales del equipo en consultas repetidas** y **consultas perdidas** (las que nadie llegó a contestar). Si el asistente no mueve esos tres números en un mes, algo está mal planteado.
 
-Este es el proyecto con el que arranca la mayoría de mis clientes, de Bilbao a Sevilla. Si quieres saber si encaja en tu negocio: [diagnóstico en dos semanas](/servicios/diagnostico-ia/), 490 €, precio cerrado — o mira primero [cómo trabajo](/sobre-mi/).
+Este es el proyecto con el que arranca la mayoría de mis clientes, de Bilbao a Sevilla. Si quieres saber si encaja en tu negocio: [diagnóstico en dos semanas](/servicios/diagnostico-ia/), con precio cerrado por escrito — o mira primero [cómo trabajo](/sobre-mi/).
 
 ## Preguntas frecuentes
 

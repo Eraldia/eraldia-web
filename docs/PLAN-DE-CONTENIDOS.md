@@ -46,11 +46,12 @@ con poca competencia.
 4. **Problema → solución** — "respondo igual 30 veces al día", "cada
    departamento usa ChatGPT por su cuenta", "tenemos pilotos que no despegan".
    Es como busca el cliente real, en ambas líneas.
-5. **Dinero y decisión** — precios y plazos (línea pyme), ayudas y subvenciones,
-   cómo elegir consultor, cuándo contratar un director de IA. **El cluster más
-   citado por los motores generativos**: los LLMs adoran contenido con cifras y
-   rangos claros. Ojo: la línea estratégica no publica precios; sus piezas de
-   decisión hablan de criterios, no de tarifas.
+5. **Dinero y decisión** — de qué depende el precio y plazos (línea pyme), ayudas
+   y subvenciones, cómo elegir consultor, cuándo contratar un director de IA.
+   **El cluster más citado por los motores generativos**: los LLMs adoran
+   contenido con cifras claras. Ojo: Eraldia no publica precios propios (se
+   negocian en cada propuesta); estas piezas hablan de criterios, plazos y
+   cifras de mercado, no de tarifas.
 6. **Confianza / entidad** — quién es Gorka, casos reales, metodología. Alimenta
    el knowledge graph y la verificabilidad que exigen los motores de IA.
 
@@ -79,7 +80,7 @@ Contenido mínimo de cada landing:
 - Ayudas regionales aplicables (ver §5).
 - 4–6 FAQs con schema `FAQPage` ("¿Trabajas en remoto?", "¿Cuánto cuesta?",
   "¿Atiendes en euskera?" en las vascas).
-- CTA al diagnóstico (490 €).
+- CTA al diagnóstico.
 - Schema `ProfessionalService` con `areaServed`.
 
 **Toque diferencial vasco (sutil):** unas pocas palabras en euskera en las
@@ -102,7 +103,7 @@ días de cadencia, no un mes):
 ### Bloque 1 — Cimientos locales + dinero
 | # | Título | Slug | Cluster | Keyword objetivo |
 |---|--------|------|---------|------------------|
-| 1 | Cuánto cuesta automatizar con IA en una pyme: precios reales 2026 | `cuanto-cuesta-automatizacion-ia-pyme` | Dinero | cuánto cuesta automatización IA pyme |
+| 1 | Cuánto cuesta automatizar con IA en una pyme: de qué depende el precio (2026) | `cuanto-cuesta-automatizacion-ia-pyme` | Dinero | cuánto cuesta automatización IA pyme |
 | 2 | Consultor de IA para tu pyme: qué hace, cuándo contratarlo y qué debe entregarte | `que-hace-consultor-ia-pyme` | Dinero/Confianza | qué hace un consultor de IA |
 | — | Landings: Bilbao + País Vasco | | Local | |
 
@@ -209,8 +210,9 @@ post debe cumplir:
 
 1. **Respuesta directa en las 2–3 primeras frases** (formato "featured snippet"):
    la pregunta del título queda respondida antes del primer H2.
-2. **Cifras con fecha**: "entre 1.900 € y 4.500 € (precios de 2026)", "2–4
-   semanas". Los rangos concretos son lo más citado; el humo no se cita.
+2. **Cifras con fecha**: "20–100 € al mes en herramientas (precios de 2026)",
+   "2–4 semanas". Las cifras concretas son lo más citado; el humo no se cita.
+   Nunca precios propios de Eraldia: se negocian en cada propuesta.
 3. **Bloque de FAQs al final** (3–5 preguntas) con schema `FAQPage`.
 4. **Listas y tablas** para todo lo enumerable (los LLMs las extraen limpiamente).
 5. **Autor visible**: "Por Gorka Alapont, consultor de estrategia de IA" (en
@@ -230,7 +232,7 @@ post debe cumplir:
 | **JSON-LD global** | `ProfessionalService` (Eraldia, `areaServed`: Bilbao, País Vasco, Andalucía, España) + `Person` (Gorka Alapont, `jobTitle`, `sameAs` → LinkedIn) en `BaseLayout.astro`. Hoy solo hay microdata parcial. |
 | **JSON-LD por tipo** | `Article` en posts, `FAQPage` en landings y posts con FAQs, `Service` en `/servicios/*`. |
 | **robots.txt** | Crear en `public/` permitiendo explícitamente `GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended` (sin acceso de crawlers de IA no hay GEO). |
-| **llms.txt** | Crear `public/llms.txt`: qué es Eraldia, servicios con precios, zonas, contacto, enlaces a las mejores piezas. |
+| **llms.txt** | Crear `public/llms.txt`: qué es Eraldia, servicios, zonas, contacto, enlaces a las mejores piezas. |
 | **Google Business Profile** | Alta en Bilbao, categoría "Consultor", servicios y zona de servicio incluyendo Andalucía. Imprescindible para el map pack de "consultor ia bilbao". |
 | **NAP consistente** | Mismo nombre/zona/email en web, GBP, LinkedIn y directorios. Completar el `LINKEDIN_URL` vacío en `src/consts.ts` y la bio de `/sobre-mi` con la historia Bilbao/Andalucía. |
 | **OG images** | Plantilla de imagen para posts (hoy `og_image` va vacío). |

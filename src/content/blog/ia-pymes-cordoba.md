@@ -43,4 +43,4 @@ La cercanía ayuda en el diagnóstico y la formación, pero hoy se cubre con vid
 Sí: Kit Digital estatal y programas de la Junta de Andalucía y de las Cámaras de Comercio. Verifica la convocatoria vigente, porque cambian cada año.
 
 **¿Cuánto cuesta?**
-Precio cerrado y acordado por escrito antes de empezar, según el alcance. Los rangos orientativos de mercado están en la [guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).
+Precio cerrado y acordado por escrito antes de empezar, según el alcance. De qué depende el precio, en la [guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).

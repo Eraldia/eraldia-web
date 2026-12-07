@@ -7,7 +7,7 @@ Un asistente de respuestas frecuentes:
 — Contesta al momento las consultas cubiertas por TU información validada (horarios, precios, condiciones).
 — Lo que no sabe, no lo inventa: lo deriva a tu equipo con un resumen.
 — Arranca en modo supervisado y se gana la autonomía con datos.
-— 1–2 semanas de implantación, 1.900–3.000 € (precios 2026).
+— 1–2 semanas de implantación.
 
 El listón no es la perfección. El listón es el buzón saturado al que hoy nadie contesta hasta las siete de la tarde.
 

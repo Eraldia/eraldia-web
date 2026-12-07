@@ -48,4 +48,4 @@ Especialmente. Cuanto más recae el trabajo repetitivo sobre pocas personas, má
 Ayuda para el diagnóstico inicial y la formación, que pueden ser presenciales en Bilbao y su entorno. El resto se hace en remoto sin problema.
 
 **¿Cuánto cuesta?**
-Siempre con precio cerrado y acordado por escrito antes de empezar, según el alcance. Publiqué los rangos de mercado orientativos en la [guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/); el importe exacto lo concretamos en la llamada.
+Siempre con precio cerrado y acordado por escrito antes de empezar, según el alcance. De qué depende el precio está en la [guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/); el importe exacto lo concretamos en la llamada.

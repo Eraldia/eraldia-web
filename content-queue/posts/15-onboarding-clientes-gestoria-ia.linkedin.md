@@ -10,7 +10,7 @@ Cómo se ordena un alta con IA:
 
 Lo que NO se automatiza, a propósito: la llamada de bienvenida y la relación. Eso fideliza y es tuyo.
 
-Montaje: 2-3 semanas, 2.000-3.500 € (precios de 2026).
+Montaje: 2-3 semanas.
 
 {{URL}}
 

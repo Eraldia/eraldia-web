@@ -11,7 +11,7 @@ Cómo funciona de verdad en una asesoría, en 4 pasos:
 
 La clave: que el 85-90% pase solo y el resto caiga limpio para que una persona lo confirme en segundos. Una factura mal registrada se arrastra a un modelo.
 
-Con +100 facturas/semana se amortiza en un trimestre (precios de 2026).
+Con +100 facturas/semana se amortiza en un trimestre.
 
 El detalle completo:
 

@@ -30,9 +30,9 @@ La IA no decide quién trabaja: prepara la propuesta de cuadrante respetando tus
 
 > En hostelería, la estacionalidad es el argumento definitivo para automatizar: el asistente absorbe el pico de agosto y no cobra nómina en noviembre.
 
-## Costes orientativos (2026)
+## Plazos y precio (2026)
 
-Cada automatización se mueve entre **1.900 € y 4.500 €** implantada, en 2–4 semanas, con herramientas a tu nombre (los detalles, en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/)). La recomendación de siempre: implanta en temporada baja, llega al pico con todo rodado.
+Cada automatización se implanta en 2–4 semanas, con precio cerrado por escrito y herramientas a tu nombre (de qué depende el precio, en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/)). La recomendación de siempre: implanta en temporada baja, llega al pico con todo rodado.
 
 Trabajo con hostelería tanto en el País Vasco como en Andalucía — dos de los mercados más exigentes del país en este sector, cada uno con su perfil de cliente. Si quieres saber cuál de las cinco encaja en tu negocio: [diagnóstico en dos semanas](/servicios/diagnostico-ia/), precio cerrado.
 

@@ -1,12 +1,12 @@
 ---
 title: "Registro automático de facturas con IA en una asesoría: cómo funciona de verdad"
-description: "Cómo funciona por dentro el registro automático de facturas con IA en una asesoría: lectura del buzón, extracción de datos, validación y punto de revisión humana. Con plazos y costes de 2026."
+description: "Cómo funciona por dentro el registro automático de facturas con IA en una asesoría: lectura del buzón, extracción de datos, validación y punto de revisión humana. Con plazos orientativos."
 date: 2026-07-16
 tags: ["asesorías", "gestorías", "facturas", "ia", "automatización"]
 categories: ["sectores"]
 ---
 
-El registro automático de facturas con IA en una asesoría funciona en cuatro pasos: **lee los adjuntos que llegan al buzón, extrae los datos de cada factura (emisor, fecha, base, IVA), los valida contra unas reglas y deja listo un fichero para importar a tu software de despacho**, apartando para revisión humana solo lo dudoso. Cuesta entre 2.000 € y 3.500 € de implantación (precios de 2026) y se monta en 2–3 semanas, sin cambiar de programa.
+El registro automático de facturas con IA en una asesoría funciona en cuatro pasos: **lee los adjuntos que llegan al buzón, extrae los datos de cada factura (emisor, fecha, base, IVA), los valida contra unas reglas y deja listo un fichero para importar a tu software de despacho**, apartando para revisión humana solo lo dudoso. Se monta en 2–3 semanas, sin cambiar de programa, con precio cerrado por escrito antes de empezar.
 
 Es la automatización por la que más despachos empiezan, así que merece la pena explicarla por dentro y no como una caja negra. Cuando entiendes qué hace cada paso, ves también dónde están sus límites.
 
@@ -35,7 +35,7 @@ La tentación es querer que "lo haga todo solo". En facturación, eso es justo l
 
 ## ¿IA generativa o algo más predecible?
 
-No toda la extracción necesita un modelo de lenguaje. Para datos muy estructurados (importes, fechas, CIF) suele rendir mejor —y de forma más predecible— tecnología de extracción más clásica, reservando la IA para los casos raros. Decidir qué parte usa qué tecnología es parte del diseño, y se concreta en el [diagnóstico](/servicios/diagnostico-ia/): dos semanas, 490 € (precios de 2026).
+No toda la extracción necesita un modelo de lenguaje. Para datos muy estructurados (importes, fechas, CIF) suele rendir mejor —y de forma más predecible— tecnología de extracción más clásica, reservando la IA para los casos raros. Decidir qué parte usa qué tecnología es parte del diseño, y se concreta en el [diagnóstico](/servicios/diagnostico-ia/), en dos semanas.
 
 ## Cuándo se amortiza
 
@@ -53,4 +53,4 @@ No la inventa: la marca como "a revisar" y la deja en una bandeja para que una p
 Se usan herramientas configuradas para no entrenar con tus datos, y se documenta qué herramienta toca qué información y dónde se almacena. Es parte del entregable, no un extra.
 
 **¿Necesito mantenimiento después?**
-Conviene. Los formatos de factura y las herramientas cambian; el [acompañamiento mensual](/servicios/acompanamiento/) (desde 390 €/mes, precios de 2026) cubre ajustes y mejoras. Si no lo contratas, recibes la documentación para que cualquier técnico lo mantenga.
+Conviene. Los formatos de factura y las herramientas cambian; el [acompañamiento mensual](/servicios/acompanamiento/) cubre ajustes y mejoras. Si no lo contratas, recibes la documentación para que cualquier técnico lo mantenga.

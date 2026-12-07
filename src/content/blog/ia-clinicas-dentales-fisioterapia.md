@@ -34,15 +34,15 @@ Cada cita perdida en una clínica dental son decenas de euros de sillón vacío.
 
 > En una clínica, la IA no toca lo clínico: toca la agenda, el teléfono y el seguimiento — que es donde se pierde el dinero.
 
-## Costes orientativos (2026)
+## Plazos orientativos (2026)
 
-| Automatización | Rango | Plazo |
-|----------------|-------|-------|
-| Recordatorios + confirmación + lista de espera | 1.900 € – 3.000 € | 1–2 semanas |
-| Asistente de WhatsApp con agenda | 2.500 € – 4.500 € | 2–4 semanas |
-| Recuperación de pacientes inactivos | 2.000 € – 3.500 € | 2–3 semanas |
+| Automatización | Plazo |
+|----------------|-------|
+| Recordatorios + confirmación + lista de espera | 1–2 semanas |
+| Asistente de WhatsApp con agenda | 2–4 semanas |
+| Recuperación de pacientes inactivos | 2–3 semanas |
 
-Trabajo con clínicas del País Vasco y Andalucía, en remoto con visitas puntuales. El punto de partida habitual es el [diagnóstico](/servicios/diagnostico-ia/) (490 €, dos semanas): salimos con las ausencias medidas y las tres automatizaciones priorizadas.
+Trabajo con clínicas del País Vasco y Andalucía, en remoto con visitas puntuales. El punto de partida habitual es el [diagnóstico](/servicios/diagnostico-ia/) (dos semanas, con importe cerrado por escrito): salimos con las ausencias medidas y las tres automatizaciones priorizadas.
 
 ## Preguntas frecuentes
 

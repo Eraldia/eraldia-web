@@ -21,11 +21,11 @@ Además, la competencia es baja: la mayoría de la oferta de "IA para empresas" 
 
 ## Las tres primeras automatizaciones (por orden de éxito)
 
-1. **Asistente de respuestas frecuentes** por correo o WhatsApp, entrenado con tu información real. 1–2 semanas, 1.900 € – 3.000 € con precios de 2026.
-2. **Presupuestos que salen en minutos** a partir de tus tarifas y reglas. 2–4 semanas, 2.500 € – 4.500 €.
-3. **Registro automático de facturas** recibidas. 2–3 semanas, 2.000 € – 3.500 €.
+1. **Asistente de respuestas frecuentes** por correo o WhatsApp, entrenado con tu información real. 1–2 semanas.
+2. **Presupuestos que salen en minutos** a partir de tus tarifas y reglas. 2–4 semanas.
+3. **Registro automático de facturas** recibidas. 2–3 semanas.
 
-Publiqué los rangos completos y de qué depende cada precio en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).
+Cada una, con precio cerrado por escrito según el alcance; de qué depende, en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).
 
 ## Apoyos públicos en Andalucía
 

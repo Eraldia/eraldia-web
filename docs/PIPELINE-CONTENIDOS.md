@@ -102,7 +102,8 @@ Reglas de redacción que la cola debe respetar:
   localización se hace con sectores, ayudas y cercanía, no con tópicos.
 - **Euskera: solo unas palabras** donde aporte (un saludo, la etimología de
   *eraldia*), nunca párrafos.
-- Cifras y precios siempre con año ("precios de 2026").
+- Cifras y precios de mercado siempre con año ("precios de 2026"). Nunca
+  precios propios de Eraldia: se negocian en cada propuesta.
 - Datos de ayudas/subvenciones: verificar la convocatoria vigente antes de
   redactar, o referirse a ellas de forma genérica con enlace a la fuente.
 - Nunca inventar clientes ni casos: si no hay caso real publicable, no se
