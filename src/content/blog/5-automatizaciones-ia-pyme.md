@@ -1,12 +1,12 @@
 ---
-title: "5 automatizaciones con IA que tu pyme puede implantar este mes"
-description: "Cinco automatizaciones concretas, con coste y esfuerzo realistas, que una pyme puede poner en marcha en semanas. Sin proyectos faraónicos y sin jerga."
+title: "5 automatizaciones con IA que tu empresa puede implantar este mes"
+description: "Cinco automatizaciones concretas, con coste y esfuerzo realistas, que una empresa puede poner en marcha en semanas. Sin proyectos faraónicos y sin jerga."
 date: 2026-06-10
-tags: ["automatización", "ia", "pymes"]
+tags: ["automatización", "ia", "empresas"]
 categories: ["guías"]
 ---
 
-Cuando se habla de IA para empresas, casi todo lo que llega a una pyme es ruido: demos espectaculares, promesas de "transformación integral" y precios que nadie aclara. Este artículo va de lo contrario: **cinco automatizaciones concretas**, ordenadas de menor a mayor esfuerzo, que un negocio pequeño puede tener funcionando en cuestión de semanas.
+Cuando se habla de IA para empresas, casi todo lo que llega a una empresa es ruido: demos espectaculares, promesas de "transformación integral" y precios que nadie aclara. Este artículo va de lo contrario: **cinco automatizaciones concretas**, ordenadas de menor a mayor esfuerzo, que un equipo puede tener funcionando en cuestión de semanas.
 
 Para cada una verás qué problema resuelve, qué necesitas y qué puedes esperar de forma realista.
 
@@ -32,7 +32,7 @@ Para cada una verás qué problema resuelve, qué necesitas y qué puedes espera
 
 **La automatización:** la IA actual lee facturas en PDF o foto con mucha fiabilidad: extrae proveedor, fecha, base, IVA y total, y lo registra donde tú trabajes. Tú solo revisas las que el sistema marca como dudosas.
 
-**Esfuerzo realista:** 2-3 semanas. En negocios con volumen de facturas (talleres, comercios, gestorías) es de las automatizaciones con retorno más claro y fácil de medir.
+**Esfuerzo realista:** 2-3 semanas. En negocios con volumen de facturas es de las automatizaciones con retorno más claro y fácil de medir.
 
 ## 4. El informe semanal que se hace solo
 

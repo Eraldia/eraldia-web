@@ -7,7 +7,7 @@
 // --------------------------------------------------------------------------
 h1, h2, h3, h4, h5, h6 {
   font-family: $font-heading;
-  font-style: italic;
+  font-style: normal;
   font-variation-settings: 'opsz' 72;
   font-weight: $font-weight-bold;
   line-height: $line-height-heading;
@@ -91,7 +91,7 @@ strong, b {
 }
 
 em, i {
-  font-style: italic;
+  font-style: normal;
 }
 
 // --------------------------------------------------------------------------
@@ -148,7 +148,7 @@ blockquote {
   p {
     font-size: $font-size-lg;
     color: $color-text-light;
-    font-style: italic;
+    font-style: normal;
     margin-bottom: 0;
 
     &:last-child {
@@ -213,6 +213,10 @@ hr {
 // --------------------------------------------------------------------------
 .content table {
   width: 100%;
+  @media (max-width: $bp-md - 1) {
+    display: block;
+    overflow-x: auto;
+  }
   margin: $space-6 0;
   border: 1px solid $color-border;
   border-radius: $border-radius;

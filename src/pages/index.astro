@@ -3,63 +3,95 @@ import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_DESCRIPTION, CONTACT_EMAIL } from '../consts';
 import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
+import AreaIcon from '../components/AreaIcon.astro';
+import Arrow from '../components/Arrow.astro';
+
+const slides = [
+  {
+    image: 'consultoria', label: 'Consultoría tecnológica',
+    first: 'Tecnología que', second: 'impulsa tu empresa',
+    text: 'Trabajamos contigo para modernizar tus sistemas, simplificar procesos y proteger tu negocio.',
+    href: '#contacto', action: 'Cuéntanos tu reto',
+  },
+  {
+    image: 'planificacion', label: 'Transformación digital',
+    first: 'Menos tareas', second: 'repetitivas',
+    text: 'Conectamos tus aplicaciones para que los datos circulen entre equipos sin tener que copiarlos a mano.',
+    href: '/servicios/automatizacion/', action: 'Ver automatización',
+  },
+  {
+    image: 'oficina-compartida', label: 'Ciberseguridad',
+    first: 'Tu negocio,', second: 'mejor protegido',
+    text: 'Revisamos accesos, copias de seguridad y planes de recuperación para reducir el impacto de un incidente.',
+    href: '/servicios/ciberseguridad/', action: 'Revisar los riesgos',
+  },
+];
 ---
 
 <BaseLayout description={SITE_DESCRIPTION} isHome={true}>
-  <section class="consulting-hero" aria-labelledby="home-title">
-    <div class="container consulting-hero__inner">
-      <div class="consulting-hero__copy">
-        <h1 class="consulting-title" id="home-title">Moderniza tu empresa con criterio</h1>
-        <p>Te ayudamos a elegir qué sistemas modernizar, qué procesos mejorar, dónde aplicar IA y cómo proteger tu negocio.</p>
-        <a href="#contacto" class="consulting-button">Cuéntanos tu proyecto <span aria-hidden="true">→</span></a>
-      </div>
-
-      <div class="consulting-hero__services">
-        <img
-          class="consulting-hero__photo"
-          src={url('/images/editorial/oficina-compartida.webp')}
-          alt=""
-          width="1200"
-          height="674"
-          decoding="async"
-        >
-        <nav id="areas" aria-label="Áreas de consultoría">
-          <ul class="consulting-areas" role="list">
-            {SERVICE_AREA_IDS.map(id => (
-              <li>
-                <a href={url(`/servicios/#${id}`)}>
-                  <span>
-                    <strong>{SERVICE_AREAS[id].title}</strong>
-                    <small>{SERVICE_AREAS[id].summary}</small>
-                  </span>
-                  <span class="consulting-arrow" aria-hidden="true">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+  <section class="consulting-hero" aria-label="Consultoría de Eraldia" aria-roledescription="carrusel">
+    <div aria-live="polite">
+      {slides.map(({ image, label, first, second, text, href, action }, index) => {
+        const Heading = index === 0 ? 'h1' : 'h2';
+        return (
+          <div class="consulting-slide" hidden={index !== 0}>
+            <img src={url(`/images/editorial/${image}.webp`)} alt="" fetchpriority={index === 0 ? 'high' : 'low'} />
+            <div class="container">
+              <div class="eyebrow">{label}</div>
+              <Heading class="hero-title">{first}<br/>{second}<span>.</span></Heading>
+              <p>{text}</p>
+              <div class="consulting-actions">
+                <a class="consulting-button" href={href.startsWith('#') ? href : url(href)}>{action} <Arrow /></a>
+                <a class="hero-more" href="#areas">Ver servicios <Arrow direction="down" /></a>
+              </div>
+            </div>
+          </div>
+        );
+      })}
     </div>
-
-    <div class="container">
-      <ul class="consulting-start" aria-label="Servicios para empezar" role="list">
-        {SERVICE_AREA_IDS.map(id => (
-          <li>
-            <a href={url(`/servicios/${SERVICE_AREAS[id].entry.slug}/`)}>
-              <strong>{SERVICE_AREAS[id].entry.title}</strong>
-              <span>{SERVICE_AREAS[id].entry.description}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <div class="container hero-pager" hidden>
+      <div class="hero-count" aria-hidden="true">
+        <span id="slide-number">01</span>
+        <div class="hero-track"><div></div></div>
+        <span>{String(slides.length).padStart(2, '0')}</span>
+      </div>
+      <button type="button" aria-label="Anterior"><Arrow direction="left" /></button>
+      <button type="button" aria-label="Siguiente"><Arrow direction="right" /></button>
     </div>
   </section>
+  <script>
+    const slides = document.querySelectorAll<HTMLElement>('.consulting-slide');
+    const pager = document.querySelector<HTMLElement>('.hero-pager')!;
+    const [prev, next] = pager.querySelectorAll('button');
+    let index = 0;
+    function move(step: number) {
+      slides[index].hidden = true;
+      index = (index + step + slides.length) % slides.length;
+      slides[index].hidden = false;
+      pager.querySelector('#slide-number')!.textContent = String(index + 1).padStart(2, '0');
+      pager.style.setProperty('--progress', `${100 * (index + 1) / slides.length}%`);
+    }
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    pager.hidden = false;
+  </script>
 
-  <section class="consulting-method" aria-labelledby="method-title">
+  <nav class="container consulting-areas" id="areas" aria-label="Áreas de consultoría">
+    {SERVICE_AREA_IDS.map(id => (
+      <a href={url(`/servicios/#${id}`)}>
+        <div class="area-head"><AreaIcon area={id} /><Arrow /></div>
+        <strong>{SERVICE_AREAS[id].title}</strong>
+        <span>{SERVICE_AREAS[id].description}</span>
+      </a>
+    ))}
+  </nav>
+
+  <section class="consulting-method" id="metodo" aria-labelledby="method-title">
     <div class="container consulting-method__inner">
       <div>
-        <h2 id="method-title">Cómo trabajamos contigo</h2>
-        <p>Trabajamos directamente con tu equipo desde la primera conversación hasta la puesta en marcha.</p>
+        <div class="eyebrow">Cómo trabajamos</div>
+        <h2 id="method-title">De la primera idea a la puesta en marcha</h2>
+        <p>Empezamos por una tarea que frena a tu equipo y medimos juntos el efecto de cada cambio.</p>
         <dl>
           <div>
             <dt>Diagnóstico</dt>
@@ -93,7 +125,8 @@ import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
   <section class="consulting-contact" id="contacto" aria-labelledby="contact-title">
     <div class="container consulting-contact__inner">
       <div>
-        <h2 id="contact-title">Cuéntanos tu proyecto</h2>
+        <div class="eyebrow">Contacto</div>
+        <h2 id="contact-title">Cuéntanos tu reto</h2>
         <p>En una primera conversación gratuita de 30 minutos revisamos tu situación y vemos por dónde tiene sentido empezar.</p>
         <a class="consulting-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </div>
@@ -111,8 +144,8 @@ import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
           </div>
         </div>
         <div>
-          <label for="cf-negocio">¿A qué se dedica tu empresa?</label>
-          <input id="cf-negocio" name="negocio">
+          <label for="cf-negocio">Empresa (opcional)</label>
+          <input id="cf-negocio" name="negocio" autocomplete="organization">
         </div>
         <div>
           <label for="cf-mensaje">¿Qué te gustaría mejorar?</label>

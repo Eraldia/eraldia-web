@@ -15,7 +15,7 @@ Una automatización es como un coche: funciona de maravilla... mientras alguien 
 - **Mantenimiento y vigilancia:** revisamos que todo funcione, corregimos errores y adaptamos las automatizaciones cuando algo cambia (una herramienta, un proceso, un precio).
 - **Bolsa de horas de mejora:** cada mes la dedicamos a lo que más te aporte: una automatización pequeña nueva, un ajuste, un informe adicional.
 - **Formación continua:** sesiones para tu equipo sobre cómo sacar partido a la IA en su día a día (correo, documentos, atención al cliente).
-- **Asesoría directa:** resolvemos tus dudas tecnológicas y te ayudamos a valorar nuevas herramientas.
+- **Soporte directo:** resolvemos tus dudas tecnológicas y te ayudamos a valorar nuevas herramientas.
 
 ## Para quién es
 

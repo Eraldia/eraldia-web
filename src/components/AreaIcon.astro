@@ -1,0 +1,25 @@
+---
+import type { SERVICE_AREA_IDS } from '../service-areas';
+interface Props { area: (typeof SERVICE_AREA_IDS)[number] }
+const { area } = Astro.props;
+---
+<svg class="area-icon" width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+  {area === 'tecnologia' && <>
+    <path d="m3 32 21 11 21-11-21-11z" fill="#85f3cb"/>
+    <path d="m3 23 21 11 21-11-21-11z" fill="white"/>
+    <path d="m3 14 21 11 21-11L24 3z" fill="white"/>
+  </>}
+  {area === 'transformacion-digital' && <>
+    <path d="M5 22A19 19 0 0 1 36 9l5 5M41 4v10H31M43 26A19 19 0 0 1 12 39l-5-5m0 10V34h10"/>
+    <path fill="#85f3cb" d="m24 13 10 11-10 11-10-11z"/>
+  </>}
+  {area === 'ia' && <>
+    {Array.from({ length: 6 }, (_, i) => <ellipse cx="24" cy="24" rx="8" ry="21" transform={`rotate(${i * 30} 24 24)`} stroke-width="1.55"/>)}
+    <circle cx="24" cy="24" r="7" fill="#85f3cb"/>
+  </>}
+  {area === 'ciberseguridad' && <>
+    <path d="M24 3c6 4 11 6 18 7v11c0 12-10 20-18 24C16 41 6 33 6 21V10c7-1 12-3 18-7Z"/>
+    <path fill="#85f3cb" d="M24 10q5 3 12 5v6q0 10-12 17-12-7-12-17v-6q7-2 12-5Z"/>
+    <path d="m19 23 4 4 7-8"/>
+  </>}
+</svg>

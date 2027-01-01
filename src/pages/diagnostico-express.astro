@@ -8,7 +8,7 @@ const checkIcon =
 
 <BaseLayout
   title="Diagnóstico exprés"
-  description="Responde 4 preguntas y descubre en un minuto qué proceso de tu pyme conviene automatizar primero y por dónde empezar. Gratis y sin registro."
+  description="Responde 4 preguntas y descubre en un minuto qué proceso de tu empresa conviene automatizar primero y por dónde empezar. Gratis y sin registro."
 >
 
 <!-- ================================================================ -->
@@ -38,22 +38,22 @@ const checkIcon =
         <span class="diag__progress-label" id="diag-progress-label">Paso 1 de 4</span>
       </div>
 
-      <!-- Paso 1 — Sector -->
+      <!-- Paso 1 — Área de trabajo -->
       <div class="diag__step is-active" data-step="0">
-        <span class="diag__eyebrow">Tu negocio</span>
-        <h2 class="diag__question">¿A qué se dedica tu pyme?</h2>
-        <div class="diag__options" data-key="sector">
-          <button type="button" class="diag__option" data-value="asesoria" data-label="Asesoría o gestoría"><span class="diag__option-mark" set:html={checkIcon}></span>Asesoría o gestoría</button>
-          <button type="button" class="diag__option" data-value="despacho" data-label="Despacho de abogados"><span class="diag__option-mark" set:html={checkIcon}></span>Despacho de abogados</button>
-          <button type="button" class="diag__option" data-value="clinica" data-label="Clínica (dental, fisio, veterinaria)"><span class="diag__option-mark" set:html={checkIcon}></span>Clínica (dental, fisio, veterinaria)</button>
-          <button type="button" class="diag__option" data-value="hosteleria" data-label="Hostelería o gimnasio"><span class="diag__option-mark" set:html={checkIcon}></span>Hostelería, restaurante o gimnasio</button>
-          <button type="button" class="diag__option" data-value="otro" data-label="Otro sector"><span class="diag__option-mark" set:html={checkIcon}></span>Otro tipo de negocio</button>
+        <span class="diag__eyebrow">Tu equipo</span>
+        <h2 class="diag__question">¿Qué área quieres mejorar?</h2>
+        <div class="diag__options" data-key="area">
+          <button type="button" class="diag__option" data-value="0" data-label="Administración y finanzas"><span class="diag__option-mark" set:html={checkIcon}></span>Administración y finanzas</button>
+          <button type="button" class="diag__option" data-value="1" data-label="Ventas y marketing"><span class="diag__option-mark" set:html={checkIcon}></span>Ventas y marketing</button>
+          <button type="button" class="diag__option" data-value="2" data-label="Atención al cliente"><span class="diag__option-mark" set:html={checkIcon}></span>Atención al cliente</button>
+          <button type="button" class="diag__option" data-value="3" data-label="Operaciones"><span class="diag__option-mark" set:html={checkIcon}></span>Operaciones</button>
+          <button type="button" class="diag__option" data-value="4" data-label="Otra área o varias a la vez"><span class="diag__option-mark" set:html={checkIcon}></span>Otra área o varias a la vez</button>
         </div>
       </div>
 
       <!-- Paso 2 — Proceso -->
       <div class="diag__step" data-step="1">
-        <span class="diag__eyebrow">El dolor</span>
+        <span class="diag__eyebrow">El proceso</span>
         <h2 class="diag__question">¿Qué tarea os come más tiempo cada semana?</h2>
         <div class="diag__options" data-key="proceso">
           <button type="button" class="diag__option" data-value="atencion" data-label="Responder siempre las mismas preguntas"><span class="diag__option-mark" set:html={checkIcon}></span>Responder siempre las mismas preguntas (teléfono, email, WhatsApp)</button>
@@ -119,14 +119,14 @@ const checkIcon =
               <label class="diag__label" for="diag-email">Email</label>
               <input class="diag__input" type="email" id="diag-email" name="email" required autocomplete="email">
             </div>
-            <input type="hidden" name="sector" id="diag-h-sector">
+            <input type="hidden" name="negocio" id="diag-h-area">
             <input type="hidden" name="proceso" id="diag-h-proceso">
             <input type="hidden" name="horas" id="diag-h-horas">
             <input type="hidden" name="metodo" id="diag-h-metodo">
             <input type="hidden" name="recomendacion" id="diag-h-recom">
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
             <button type="submit" class="btn btn--outline btn--full">Enviarme el mini-plan</button>
-            <p class="diag__note">Al enviar aceptas que use estos datos solo para responderte.</p>
+            <p class="diag__note">Al enviar aceptas que usemos estos datos solo para responderte.</p>
             <p class="contact-form__feedback" id="diag-feedback" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
@@ -209,11 +209,6 @@ const checkIcon =
     captacion:    { nombre: 'la captación y el seguimiento de clientes', accion: 'un seguimiento automático de cada contacto nuevo (CRM ligero) para que ningún lead se enfríe ni se pierda.' }
   };
 
-  var SECTORES = {
-    asesoria: 'asesoría o gestoría', despacho: 'despacho de abogados', clinica: 'clínica',
-    hosteleria: 'negocio de hostelería o fitness', otro: 'negocio'
-  };
-
   var METODO_PESO = { manual: 1.0, sheets: 0.9, software: 0.8, auto: 0.5 };
 
   function buildResult() {
@@ -221,7 +216,6 @@ const checkIcon =
     var peso = METODO_PESO[answers.metodo] != null ? METODO_PESO[answers.metodo] : 0.8;
     var score = horas * peso;
     var proc = PROCESOS[answers.proceso] || PROCESOS.atencion;
-    var sector = SECTORES[answers.sector] || 'negocio';
 
     var level, levelClass, title, body, action, ctaHref, ctaText;
     var serviciosBase = '/servicios/';
@@ -230,8 +224,7 @@ const checkIcon =
       level = 'Potencial alto';
       levelClass = 'alto';
       title = 'Tienes un caso claro para automatizar.';
-      body = 'Dedicáis bastante tiempo a ' + proc.nombre + ' y todavía de forma manual. En una ' +
-        sector + ' eso es justo el tipo de proceso repetible que sale rentable automatizar pronto: el ahorro de horas se nota desde el primer mes.';
+      body = 'El tiempo que dedicáis a ' + proc.nombre + ' justifica probar una automatización y medir el ahorro antes de ampliarla.';
       action = 'Una automatización a medida: ' + proc.accion;
       ctaHref = serviciosBase + 'automatizacion/';
       ctaText = 'Ver cómo sería la automatización';
@@ -239,7 +232,7 @@ const checkIcon =
       level = 'Potencial medio';
       levelClass = 'medio';
       title = 'Hay margen, y conviene medirlo bien antes de invertir.';
-      body = 'En tu ' + sector + ' se va tiempo en ' + proc.nombre + ', pero merece la pena cuantificar el ahorro real ' +
+      body = 'Tu equipo invierte tiempo en ' + proc.nombre + ', pero merece la pena cuantificar el ahorro real ' +
         'antes de construir nada. Para eso está el diagnóstico: dos semanas para priorizar qué automatizar y con qué retorno.';
       action = 'Un diagnóstico de IA que mida el ahorro de automatizar ' + proc.nombre + ' y lo priorice frente a otras tareas.';
       ctaHref = serviciosBase + 'diagnostico-ia/';
@@ -249,7 +242,7 @@ const checkIcon =
       levelClass = 'explorar';
       title = 'Aún no es tu mayor urgencia, pero hay por dónde empezar.';
       body = 'De momento ' + proc.nombre + ' no os quita tantas horas, así que no tiene sentido un proyecto grande. ' +
-        'Lo más rentable es una llamada de 30 minutos para detectar el proceso que de verdad duela en tu ' + sector + '.';
+         'Podemos identificar juntos qué otra tarea os ocupa más tiempo.';
       action = 'Una llamada gratuita de 30 minutos para localizar el proceso con más potencial antes de invertir nada.';
       ctaHref = '/#contacto';
       ctaText = 'Reservar mi llamada gratuita';
@@ -266,7 +259,7 @@ const checkIcon =
     cta.textContent = ctaText;
 
     // Campos ocultos que viajan a /api/lead junto al nombre y el email.
-    document.getElementById('diag-h-sector').value = labels.sector || '';
+    document.getElementById('diag-h-area').value = 'Área de trabajo — ' + labels.area || '';
     document.getElementById('diag-h-proceso').value = labels.proceso || '';
     document.getElementById('diag-h-horas').value = labels.horas || '';
     document.getElementById('diag-h-metodo').value = labels.metodo || '';

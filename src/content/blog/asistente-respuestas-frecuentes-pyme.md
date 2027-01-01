@@ -1,12 +1,12 @@
 ---
 title: "\"Respondo lo mismo 30 veces al día\": cómo montar un asistente de respuestas en 2 semanas"
-description: "Cómo una pyme monta un asistente de IA que responde las consultas repetidas por correo y WhatsApp: qué necesita, cuánto cuesta en 2026, qué riesgos tiene y cómo se controlan."
+description: "Cómo una empresa monta un asistente de IA que responde las consultas repetidas por correo y WhatsApp: qué necesita, cuánto cuesta en 2026, qué riesgos tiene y cómo se controlan."
 date: 2026-07-07
-tags: ["atención al cliente", "automatización", "ia", "pymes"]
+tags: ["atención al cliente", "automatización", "ia", "empresas"]
 categories: ["guías"]
 ---
 
-Si tu equipo responde cada día las mismas preguntas por correo o WhatsApp, un **asistente de respuestas frecuentes** las contesta al momento con tu información real, deriva a una persona lo que no sabe y se monta en **1–2 semanas por 1.900 € – 3.000 €** (precios de 2026). Es, con diferencia, el mejor primer proyecto de IA para una pyme: impacto visible, riesgo controlable y resultado medible desde la primera semana.
+Si tu equipo responde cada día las mismas preguntas por correo o WhatsApp, un **asistente de respuestas frecuentes** las contesta al momento con tu información real, deriva a una persona lo que no sabe y se monta en **1–2 semanas por 1.900 € – 3.000 €** (precios de 2026). Puede ser un buen primer proyecto de IA porque puedes medir el tiempo de respuesta desde la primera semana.
 
 ## Qué es exactamente (y qué no es)
 
@@ -38,7 +38,7 @@ Si tu equipo responde cada día las mismas preguntas por correo o WhatsApp, un *
 
 Tres números, antes y después: **tiempo medio de primera respuesta**, **horas semanales del equipo en consultas repetidas** y **consultas perdidas** (las que nadie llegó a contestar). Si el asistente no mueve esos tres números en un mes, algo está mal planteado.
 
-Este es el proyecto con el que arranca la mayoría de mis clientes, de Bilbao a Sevilla. Si quieres saber si encaja en tu negocio: [diagnóstico en dos semanas](/servicios/diagnostico-ia/), 490 €, precio cerrado — o mira primero [cómo trabajo](/sobre-mi/).
+Para saber si encaja en tu empresa, podemos evaluar tus consultas en un [diagnóstico de dos semanas](/servicios/diagnostico-ia/).
 
 ## Preguntas frecuentes
 
@@ -49,7 +49,7 @@ Empieza por el canal con más volumen. Añadir el segundo después es barato por
 Poco pero constante: cuando cambien tus precios, horarios o condiciones, alguien actualiza la información del asistente. Eso puede hacerlo tu equipo (formación incluida) o cubrirse con [acompañamiento mensual](/servicios/acompanamiento/).
 
 **¿Y si mi negocio atiende en varios idiomas?**
-El mismo asistente responde en el idioma del cliente a partir de tu información en castellano. Para el caso específico del euskera, escribí [un análisis aparte](/blog/ia-en-euskera-estado-2026/).
+Prueba el asistente con consultas reales en cada idioma y revisa cómo responde antes de activarlo.
 
 **¿Puede vender, además de responder?**
 Puede hacer el primer paso: cualificar la consulta y agendar la llamada o visita. La venta con criterio sigue siendo tuya — y ahí es donde quieres invertir las horas que el asistente te devuelve.

@@ -1,23 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
-  <!-- Eraldia Open Graph image - 1200x630 -->
-  <defs>
-    <linearGradient id="bgGlow" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#CD6043" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#15120E" stop-opacity="0"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="#15120E"/>
-  <ellipse cx="600" cy="240" rx="520" ry="230" fill="url(#bgGlow)"/>
-  <!-- Monograma -->
-  <path d="M470 200H560" stroke="#CD6043" stroke-width="16" stroke-linecap="round"/>
-  <path d="M470 244H526" stroke="#CD6043" stroke-width="16" stroke-linecap="round"/>
-  <path d="M470 288H560" stroke="#CD6043" stroke-width="16" stroke-linecap="round"/>
-  <circle cx="554" cy="244" r="14" fill="#E6AE3E"/>
-  <!-- Wordmark -->
-  <text x="592" y="272" font-family="'Fraunces', Georgia, 'Times New Roman', serif" font-style="italic" font-size="84" font-weight="600" fill="#F4ECDC" letter-spacing="-2">Eraldia</text>
-  <!-- Tagline -->
-  <text x="600" y="380" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="34" font-weight="500" fill="#C7B79D">Pon tu pyme al día con la IA</text>
-  <text x="600" y="430" text-anchor="middle" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="400" fill="#A99B86">Transformación digital e IA · Precio cerrado · Sin humo</text>
-  <!-- Línea de acento -->
-  <path d="M500 480H700" stroke="#E6AE3E" stroke-width="4" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Arial, sans-serif" fill="#fff">
+  <rect width="1200" height="630" fill="#091d22"/>
+  <path fill="#79f5c5" d="M10 2h30l-7 8H3zm0 12h24l-7 8H3zm0 12h30l-7 8H3z" transform="translate(84 90) scale(1.35)"/>
+  <text x="150" y="133" font-size="57" font-weight="700" letter-spacing="-3">eraldia</text>
+  <g font-size="102" font-weight="600" letter-spacing="-5">
+    <text x="82" y="332">Tecnología que</text>
+    <text x="82" y="436">impulsa tu empresa<tspan fill="#79f5c5">.</tspan></text>
+  </g>
+  <text x="88" y="548" fill="#79f5c5" font-size="25" letter-spacing="3">CONSULTORÍA TECNOLÓGICA</text>
 </svg>

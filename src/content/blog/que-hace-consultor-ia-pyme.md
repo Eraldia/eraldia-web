@@ -1,12 +1,12 @@
 ---
-title: "Qué hace un consultor de IA para pymes (y cuándo no necesitas uno)"
-description: "Qué hace exactamente un consultor de IA para pymes, qué entregables debes exigir, cuánto cuesta en 2026 y en qué casos no te hace falta contratar a nadie."
+title: "Qué hace un consultor de IA para empresas (y cuándo no necesitas uno)"
+description: "Qué hace exactamente un consultor de IA para empresas, qué entregables debes exigir, cuánto cuesta en 2026 y en qué casos no te hace falta contratar a nadie."
 date: 2026-06-13
-tags: ["consultoría", "ia", "pymes"]
+tags: ["consultoría", "ia", "empresas"]
 categories: ["guías"]
 ---
 
-Un consultor de IA para pymes hace tres cosas: **identifica qué procesos de tu negocio merece la pena automatizar, implanta esas automatizaciones con herramientas que quedan a tu nombre, y te deja documentación para que no dependas de él**. Todo lo demás —charlas inspiracionales, hojas de ruta a tres años, comités de innovación— es consultoría de otra cosa.
+Un consultor de IA para empresas hace tres cosas: **identifica qué procesos de tu negocio merece la pena automatizar, implanta esas automatizaciones con herramientas que quedan a tu nombre, y te deja documentación para que no dependas de él**. Todo lo demás —charlas inspiracionales, hojas de ruta a tres años, comités de innovación— es consultoría de otra cosa.
 
 ## El trabajo, paso a paso
 
@@ -31,17 +31,17 @@ Un consultor de IA para pymes hace tres cosas: **identifica qué procesos de tu 
 
 ## Cuánto cuesta (2026)
 
-Los precios de mercado en 2026 se mueven en rangos amplios según el proyecto: un diagnóstico de entrada cuesta unos cientos de euros y cada automatización implantada, una horquilla de unos pocos miles. Publiqué el desglose completo, con sus rangos orientativos, en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).
+Los precios de mercado en 2026 se mueven en rangos amplios según el proyecto: un diagnóstico de entrada cuesta unos cientos de euros y cada automatización implantada, una horquilla de unos pocos miles. Publicamos el desglose completo, con sus rangos orientativos, en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).
 
-En mi caso: trabajo en solitario, con precio cerrado y sin intermediarios, desde Bilbao y en remoto para toda España — con especial actividad en el País Vasco y Andalucía. Puedes ver [cómo trabajo](/sobre-mi/) o empezar por un [diagnóstico](/servicios/diagnostico-ia/).
+En Eraldia trabajamos directamente con tu equipo. Conoce [cómo trabajamos](/sobre-mi/) o empieza por un [diagnóstico](/servicios/diagnostico-ia/).
 
 ## Preguntas frecuentes
 
 **¿Consultor de IA o agencia?**
-Para una pyme de 3 a 50 empleados, un consultor independiente suele ser más barato y más rápido: no pagas estructura. Una agencia tiene sentido cuando hay muchos proyectos en paralelo.
+Para una empresa de 3 a 50 empleados, un consultor independiente suele ser más barato y más rápido: no pagas estructura. Una agencia tiene sentido cuando hay muchos proyectos en paralelo.
 
 **¿Tiene que ser de mi ciudad?**
-No. El 90 % del trabajo es remoto. La cercanía ayuda en el diagnóstico inicial y en la formación, pero hoy se resuelve con una o dos visitas.
+Podemos trabajar a distancia. Acordamos contigo cómo organizar las sesiones y la formación según lo que necesite tu equipo.
 
 **¿Qué formación debe tener?**
 No hay título oficial. Pide dos cosas: proyectos anteriores explicados con números (horas ahorradas, errores reducidos) y que sepa decirte qué *no* automatizaría de tu negocio.

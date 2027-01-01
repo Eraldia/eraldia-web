@@ -1,14 +1,14 @@
 ---
-title: "Cómo definir la estrategia de IA de una mediana empresa"
-description: "La estrategia de IA de una mediana empresa no es una lista de herramientas: define dónde crea valor la IA en tu negocio, con qué prioridades, quién la gobierna y cómo se convierte en hoja de ruta."
+title: "Cómo definir la estrategia de IA de una empresa"
+description: "La estrategia de IA de una empresa no es una lista de herramientas: define dónde crea valor la IA en tu negocio, con qué prioridades, quién la gobierna y cómo se convierte en hoja de ruta."
 date: 2026-07-19
-tags: ["estrategia", "ai os", "medianas empresas", "dirección", "gobierno"]
+tags: ["estrategia", "ai os", "empresas", "dirección", "gobierno"]
 categories: ["estrategia"]
 ---
 
-La estrategia de IA de una mediana empresa es el documento que responde tres preguntas concretas: **dónde crea valor la IA en este negocio en particular, con qué prioridades y criterios se invierte en ella, y quién es responsable de que las decisiones se cumplan**. No es una lista de herramientas ni la compra de licencias para todo el equipo: eso es un gasto, no una estrategia.
+La estrategia de IA de una empresa es el documento que responde tres preguntas concretas: **dónde crea valor la IA en este negocio en particular, con qué prioridades y criterios se invierte en ella, y quién es responsable de que las decisiones se cumplan**. No es una lista de herramientas ni la compra de licencias para todo el equipo: eso es un gasto, no una estrategia.
 
-Si tu empresa tiene entre 50 y 500 empleados, es muy probable que ya haya movimiento de IA sin que exista esa estrategia: alguien probando un asistente, un departamento con un piloto, un proveedor ofreciendo su plataforma cada mes. La pregunta que debe hacerse dirección no es "¿usamos IA?", sino "¿tenemos un criterio para decidir dónde y cómo?".
+Puede que ya estés usando IA sin una estrategia común. Puede haber alguien probando un asistente, un departamento con un piloto, un proveedor ofreciendo su plataforma cada mes. La pregunta que debe hacerse dirección no es "¿usamos IA?", sino "¿tenemos un criterio para decidir dónde y cómo?".
 
 ## Qué debe responder la estrategia de IA
 
@@ -23,7 +23,7 @@ Esta capa de estrategia y gobierno es la primera de las cuatro que forman el [si
 
 ## Lo que NO es una estrategia de IA
 
-Conviene ser explícito, porque es donde más medianas empresas se equivocan:
+Conviene ser explícito, porque es donde más empresas se equivocan:
 
 1. **No es una lista de herramientas.** Elegir entre dos o tres asistentes de IA es una decisión de compra, no una estrategia.
 2. **No es comprar licencias para todo el equipo.** Dar acceso no genera valor si nadie sabe para qué usarlo ni con qué límites.

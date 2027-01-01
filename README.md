@@ -74,3 +74,5 @@ Las fotografías editoriales se sirven en WebP desde `public/images/editorial/` 
 - `oficina-compartida.webp` — [Marc Mueller](https://www.pexels.com/photo/man-sitting-in-front-of-computer-380769/)
 - `reunion-de-trabajo.webp` — [fauxels](https://www.pexels.com/photo/man-wearing-brown-suit-jacket-3184339/)
 - `mesa-de-trabajo.webp` — [fauxels](https://www.pexels.com/photo/people-discuss-about-graphs-and-rates-3184292/)
+- `consultoria.webp` — [cottonbro studio](https://www.pexels.com/photo/people-in-a-meeting-7437497/)
+- `planificacion.webp` — [cottonbro studio](https://www.pexels.com/photo/person-in-a-dress-shirt-holding-a-cup-7437494/)

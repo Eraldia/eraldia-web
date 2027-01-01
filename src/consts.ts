@@ -4,8 +4,8 @@
 
 export const SITE_TITLE = 'Eraldia';
 export const SITE_DESCRIPTION =
-  'Consultoría tecnológica, transformación digital, inteligencia artificial y ciberseguridad. Eraldia te ayuda a modernizar sistemas, mejorar procesos y proteger tu negocio.';
-export const TAGLINE = 'Lleva tu empresa al siguiente nivel con tecnología';
+  'Consultoría tecnológica, transformación digital, inteligencia artificial y ciberseguridad. En Eraldia te ayudamos a modernizar sistemas, mejorar procesos y proteger tu negocio.';
+export const TAGLINE = 'Tecnología que impulsa tu empresa';
 export const AUTHOR = 'Gorka Alapont';
 
 // Correo público del dominio (Proton): footer, formulario, NAP.

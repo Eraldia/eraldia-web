@@ -8,7 +8,7 @@ icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="curre
 
 ## Antes de invertir en IA, entiende dónde te duele
 
-Cada semana aparece una herramienta nueva que promete revolucionar tu negocio. La realidad: la mayoría de pymes no necesita "más IA", necesita saber **qué dos o tres procesos concretos** le están robando horas y dinero, y si la tecnología actual puede resolverlos con un coste razonable.
+Antes de elegir una herramienta de IA, identificamos **qué procesos consumen más tiempo**, cuánto cuesta hacerlos hoy y qué parte se puede automatizar de forma fiable.
 
 Eso es exactamente lo que entregamos con el diagnóstico.
 

@@ -3,17 +3,11 @@ import { url } from '../../utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const POSTS_PER_PAGE = 9;
-
-const allPosts = await getCollection('blog');
-allPosts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-
-// Con 1 post no hay paginación real, pero dejamos la estructura lista
-const posts = allPosts.slice(0, POSTS_PER_PAGE);
-const totalPages = Math.ceil(allPosts.length / POSTS_PER_PAGE);
+const posts = await getCollection('blog');
+posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 
 const title = 'Blog';
-const description = 'Guías prácticas y sin humo sobre IA y automatización para pymes: qué funciona, qué cuesta y por dónde empezar.';
+const description = 'Guías para elegir tecnología, automatizar procesos y usar la inteligencia artificial con seguridad.';
 
 function formatDate(date: Date) {
   return date.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -64,17 +58,6 @@ function formatDate(date: Date) {
       <div class="empty-state">
         <p class="empty-state__text">Todavía no hay artículos. Vuelve pronto.</p>
       </div>
-    )}
-
-    {/* Paginación — con 1 post solo hay 1 página */}
-    {totalPages > 1 && (
-      <nav class="pagination" aria-label="Paginación del blog">
-        <span class="pagination__link pagination__link--disabled" aria-disabled="true">&laquo; Anterior</span>
-        <span class="pagination__link pagination__link--active" aria-current="page">1</span>
-        {totalPages > 1 && (
-          <a href={url('/blog/page/2/')} class="pagination__link">Siguiente &raquo;</a>
-        )}
-      </nav>
     )}
 
   </div>

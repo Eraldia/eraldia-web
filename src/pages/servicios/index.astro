@@ -1,5 +1,6 @@
 ---
 import { url } from '../../utils';
+import AreaIcon from '../../components/AreaIcon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../../service-areas';
@@ -20,7 +21,7 @@ const description = 'Consultoría tecnológica, transformación digital, intelig
 <BaseLayout title={title} description={description}>
   <div class="consulting-catalog-header">
     <div class="container">
-      <h1 class="consulting-title">{title}</h1>
+      <h1 class="consulting-title">Nuestros servicios</h1>
       <p>{description}</p>
       <nav class="consulting-catalog-nav" aria-label="Áreas de consultoría">
         {areas.map(area => <a href={`#${area.id}`}>{area.title} <span aria-hidden="true">↓</span></a>)}
@@ -32,11 +33,9 @@ const description = 'Consultoría tecnológica, transformación digital, intelig
     {areas.map(area => (
       <section class="consulting-catalog-area" id={area.id} aria-labelledby={`titulo-${area.id}`}>
         <div>
+          <AreaIcon area={area.id}/>
           <h2 id={`titulo-${area.id}`}>{area.title}</h2>
           <p>{area.description}</p>
-          {area.id === 'transformacion-digital' && (
-            <a class="consulting-link" id="pymes" href={url('/para-pymes/')}>Para pymes y despachos <span aria-hidden="true">→</span></a>
-          )}
         </div>
 
         <ul role="list">

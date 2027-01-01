@@ -3,9 +3,9 @@ import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CONTACT_EMAIL } from '../consts';
 
-const title = 'Playbook de IA agéntica para pymes';
+const title = 'Playbook de IA agéntica para empresas';
 const description =
-  'Guía gratuita y sin humo para poner agentes de IA a trabajar en tu pyme: qué proceso automatizar primero, las 10 buenas prácticas de IA agéntica en 2026 y cómo detectar a quien te vende humo. Con kit descargable.';
+  'Guía gratuita y sin humo para poner agentes de IA a trabajar en tu empresa: qué proceso automatizar primero, las 10 buenas prácticas de IA agéntica en 2026 y cómo detectar a quien te vende humo. Con kit descargable.';
 
 const updated = '2026-06-14';
 const updatedLabel = 'junio de 2026';
@@ -26,7 +26,7 @@ const toc = [
 // FAQs (también van en el schema FAQPage).
 const faqs = [
   {
-    q: '¿Qué es un agente de IA para una pyme?',
+    q: '¿Qué es un agente de IA para una empresa?',
     a: 'Es un programa que usa un modelo de lenguaje (como Claude o GPT) para hacer una tarea de principio a fin: entiende una petición, decide los pasos, usa tus herramientas (correo, agenda, hoja de cálculo, CRM) y devuelve un resultado, pidiendo ayuda a una persona cuando hace falta. La diferencia con un chatbot es que el agente actúa, no solo responde.',
   },
   {
@@ -38,22 +38,13 @@ const faqs = [
     a: 'Sí, si se hace bien: contrata las herramientas a nombre de tu empresa, usa planes de empresa que no entrenen con tus datos, da al agente acceso solo a lo que necesita y firma el contrato de encargado de tratamiento (RGPD). Nunca pegues datos personales en versiones gratuitas de un chatbot público.',
   },
   {
-    q: '¿Cuánto cuesta poner el primer agente en una pyme en 2026?',
+    q: '¿Cuánto cuesta poner el primer agente en una empresa en 2026?',
     a: 'Depende del proceso y de cuántos sistemas haya que conectar, pero como orientación: un diagnóstico para saber qué automatizar primero cuesta unos cientos de euros y se descuenta del proyecto, y una automatización a medida bien acotada se mueve en una horquilla de unos pocos miles (precios de 2026). Lo importante no es el precio de la herramienta, sino el alcance cerrado por escrito y el ahorro de horas que mides antes y después.',
   },
   {
     q: '¿Por dónde empiezo si no tengo conocimientos técnicos?',
     a: 'Por el proceso que más horas repetitivas te come y que sea fácil de medir. Empieza pequeño, con una persona supervisando, y automatiza del todo solo cuando te fíes del resultado. Este playbook incluye un kit con la checklist y las plantillas para hacerlo paso a paso.',
   },
-];
-
-const sectorOptions = [
-  ['gestoria', 'Gestoría o asesoría'],
-  ['clinica', 'Clínica (dental, fisio, veterinaria)'],
-  ['hosteleria', 'Hostelería, restaurante o gimnasio'],
-  ['inmo', 'Inmobiliaria o despacho profesional'],
-  ['comercio', 'Comercio o tienda online'],
-  ['otro', 'Otro tipo de negocio'],
 ];
 
 const articleSchema = {
@@ -91,7 +82,7 @@ const faqSchema = {
 <section class="pb-hero">
   <div class="pb-hero__inner">
     <span class="hero__badge">Guía gratuita · IA agéntica · 2026</span>
-    <h1 class="pb-hero__title">Playbook de IA agéntica para pymes</h1>
+    <h1 class="pb-hero__title">Playbook de IA agéntica para empresas</h1>
     <p class="pb-hero__subtitle">
       Pon agentes de IA a trabajar en tu negocio sin humo: qué proceso automatizar primero,
       las buenas prácticas que de verdad importan y cómo no caer en lo que te venden a peso.
@@ -120,12 +111,12 @@ const faqSchema = {
       <p>
         <strong>Un agente de IA es un programa que usa un modelo de lenguaje para hacer una tarea
         de principio a fin</strong> —entiende lo que le pides, decide los pasos, usa tus herramientas
-        (correo, agenda, hoja de cálculo, CRM) y avisa a una persona cuando hace falta—. Para una pyme
+        (correo, agenda, hoja de cálculo, CRM) y avisa a una persona cuando hace falta—. Para una empresa
         en 2026, lo rentable no es «poner IA» en todo, sino delegar a un agente <em>un</em> proceso
         repetitivo, medible y bien acotado, y crecer desde ahí.
       </p>
       <p>
-        Esta guía es el método que uso en Eraldia. No vende ninguna herramienta concreta: te da el
+        En esta guía compartimos el método que usamos en Eraldia. No vende ninguna herramienta concreta: te da el
         criterio para decidir <strong>qué automatizar, cómo hacerlo bien y a quién no creer</strong>.
       </p>
     </div>
@@ -157,7 +148,7 @@ const faqSchema = {
       <div class="pb-table-wrap">
         <table class="pb-table">
           <thead>
-            <tr><th>Tipo</th><th>Qué hace</th><th>Buen ejemplo en una pyme</th></tr>
+            <tr><th>Tipo</th><th>Qué hace</th><th>Buen ejemplo en una empresa</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -179,7 +170,7 @@ const faqSchema = {
         </table>
       </div>
       <p>
-        La mayoría de pymes creen que necesitan un agente y en realidad les sobra con una buena
+        Cuando todos los pasos se pueden definir de antemano, suele bastar una
         automatización clásica. Eso es una buena noticia: es más barato, más fiable y se rompe menos.
       </p>
 
@@ -215,7 +206,7 @@ const faqSchema = {
 
       <h2 id="donde-empezar"><span class="pb-prose__num">03</span>Los 6 procesos donde la IA agéntica ya rinde</h2>
       <p>
-        No hace falta inventar nada exótico. Estos seis procesos se repiten en casi cualquier pyme y son
+        No hace falta inventar nada exótico. Estos seis procesos se repiten en casi cualquier empresa y son
         los que antes devuelven la inversión, porque mezclan volumen, repetición y algo de criterio:
       </p>
       <ol>
@@ -233,10 +224,7 @@ const faqSchema = {
           lo que no cuadra para que mires lo justo.</li>
       </ol>
       <p>
-        ¿Cuál es el tuyo? Suele ser el que más te suena al leerlo. Si tienes una
-        <a href={url('/ia-para-asesorias/')}>asesoría o gestoría</a> o un
-        <a href={url('/ia-para-abogados/')}>despacho de abogados</a>, ahí lo tienes aterrizado a tu sector.
-        Y si quieres una pista al instante, haz el
+        Para elegir qué tarea automatizar primero, prueba el
         <a href={url('/diagnostico-express/')}>diagnóstico exprés (1 minuto)</a>.
       </p>
 
@@ -263,7 +251,7 @@ const faqSchema = {
       <h2 id="buenas-practicas"><span class="pb-prose__num">05</span>Las 10 buenas prácticas de IA agéntica</h2>
       <p>
         Estas son las prácticas que separan un proyecto que ahorra horas de uno que da problemas. Son las
-        mismas que aplican los equipos serios de IA, traducidas a una pyme:
+        mismas que aplican los equipos serios de IA, traducidas a una empresa:
       </p>
       <ol class="pb-practices">
         <li class="pb-practice">
@@ -368,7 +356,7 @@ const faqSchema = {
       </p>
 
       <h2 id="plan-30-dias"><span class="pb-prose__num">09</span>Tu primer agente en 30 días</h2>
-      <p>Un plan realista para una pyme que parte de cero, semana a semana:</p>
+      <p>Un plan realista para una empresa que parte de cero, semana a semana:</p>
       <ul>
         <li><strong>Semana 1 — Elegir y medir.</strong> Escoge el proceso (el que más horas repetidas te come),
           mídelo y define qué sería «bien hecho» con ejemplos reales.</li>
@@ -420,17 +408,12 @@ const faqSchema = {
               <input class="pb-capture__input" type="email" id="kit-email" name="email" required autocomplete="email">
             </div>
             <div class="pb-capture__field">
-              <label class="pb-capture__label" for="kit-sector">¿A qué se dedica tu pyme?</label>
-              <select class="pb-capture__select" id="kit-sector" name="sector">
-                <option value="" selected disabled>Elige una opción…</option>
-                {sectorOptions.map(([value, label]) => (
-                  <option value={label}>{label}</option>
-                ))}
-              </select>
+              <label class="pb-capture__label" for="kit-empresa">Empresa (opcional)</label>
+              <input class="pb-capture__input" type="text" id="kit-empresa" name="negocio" autocomplete="organization">
             </div>
             <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
             <button type="submit" class="btn btn--primary btn--full btn--lg">Acceder al kit</button>
-            <p class="pb-capture__note">Al enviar aceptas que use estos datos solo para responderte. Nada de spam.</p>
+            <p class="pb-capture__note">Al enviar aceptas que usemos estos datos solo para responderte. Nada de spam.</p>
             <p class="pb-capture__feedback" id="kit-feedback" role="status" aria-live="polite" hidden></p>
           </form>
 

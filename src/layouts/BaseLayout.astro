@@ -2,6 +2,10 @@
 import { url, BASE } from '../utils';
 import { SITE_TITLE, SITE_DESCRIPTION, TAGLINE, CONTACT_EMAIL, LINKEDIN_URL, AUTHOR, TWITTER_HANDLE, TWITTER_URL } from '../consts';
 import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
+import Brand from '../components/Brand.astro';
+import Arrow from '../components/Arrow.astro';
+import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
 import '../styles/style.scss';
 
 interface Props {
@@ -41,12 +45,14 @@ const pathname = Astro.url.pathname;
 const currentPath = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
 const isServiciosActive = currentPath.startsWith('/servicios');
 const isTeamActive = currentPath.startsWith('/sobre-mi');
-const isConsultingPage = isHome || isServiciosActive || isTeamActive;
-const isBlogActive = currentPath.startsWith('/blog');
-const isParaPymesActive =
-  currentPath.startsWith('/para-pymes') ||
-  currentPath.startsWith('/ia-para-') ||
-  currentPath.startsWith('/diagnostico-express');
+const isBlogActive = /^\/(blog|categorias|tags)\//.test(currentPath);
+const navigation = [
+  { href: '/', label: 'Inicio', active: isHome },
+  { href: '/servicios/', label: 'Servicios', active: isServiciosActive },
+  { href: '/#metodo', label: 'Cómo trabajamos', active: false },
+  { href: '/sobre-mi/', label: 'Equipo', active: isTeamActive },
+  { href: '/blog/', label: 'Blog', active: isBlogActive },
+];
 
 // Datos estructurados de Eraldia y de su fundador.
 const siteUrl = new URL(url('/'), Astro.url).href;
@@ -54,30 +60,13 @@ const orgSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
-      '@type': 'ProfessionalService',
+      '@type': 'Organization',
       '@id': `${siteUrl}#eraldia`,
       name: SITE_TITLE,
       description: SITE_DESCRIPTION,
       url: siteUrl,
       email: CONTACT_EMAIL,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Bilbao',
-        addressRegion: 'Bizkaia',
-        addressCountry: 'ES',
-      },
-      geo: { '@type': 'GeoCoordinates', latitude: 43.263, longitude: -2.935 },
-      areaServed: [
-        { '@type': 'City', name: 'Bilbao' },
-        { '@type': 'AdministrativeArea', name: 'Bizkaia' },
-        { '@type': 'AdministrativeArea', name: 'País Vasco' },
-        { '@type': 'City', name: 'Córdoba' },
-        { '@type': 'City', name: 'Sevilla' },
-        { '@type': 'City', name: 'Málaga' },
-        { '@type': 'AdministrativeArea', name: 'Andalucía' },
-        { '@type': 'Country', name: 'España' },
-      ],
-      serviceType: SERVICE_AREA_IDS.map(id => SERVICE_AREAS[id].title),
+      knowsAbout: SERVICE_AREA_IDS.map(id => SERVICE_AREAS[id].title),
       founder: { '@id': `${siteUrl}#gorka` },
       ...(sameAs.length ? { sameAs } : {}),
     },
@@ -86,7 +75,6 @@ const orgSchema = {
       '@id': `${siteUrl}#gorka`,
       name: AUTHOR,
       jobTitle: 'Consultor tecnológico',
-      homeLocation: { '@type': 'Place', name: 'Bilbao, País Vasco' },
       worksFor: { '@id': `${siteUrl}#eraldia` },
       ...(sameAs.length ? { sameAs } : {}),
     },
@@ -139,11 +127,6 @@ const currentYear = new Date().getFullYear();
   {/* Favicon */}
   <link rel="icon" href={url('/images/favicon.svg')} type="image/svg+xml">
 
-  {/* Google Fonts: Space Grotesk (títulos) + Inter (texto) + JetBrains Mono (código) */}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
   {/* Feed */}
   <link rel="alternate" type="application/atom+xml" title={`${SITE_TITLE} Feed`} href={url('/atom.xml')}>
 
@@ -152,75 +135,56 @@ const currentYear = new Date().getFullYear();
   document.addEventListener("DOMContentLoaded",function(){if(!("IntersectionObserver"in window))return;document.querySelectorAll(".reveal").forEach(function(e){e.style.willChange="opacity,transform"});var o=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("is-visible"),o.unobserve(e.target))})},{threshold:0.15,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll(".reveal").forEach(function(e){o.observe(e)})});
   </script>
 </head>
-<body class:list={[{ 'consulting-page': isConsultingPage }]}>
+<body class:list={['consulting-page', { 'is-home': isHome }]}>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="page-wrapper">
-
-    <!-- ================================================================ -->
-    <!-- Header                                                            -->
-    <!-- ================================================================ -->
-    <header class:list={['header', isConsultingPage ? 'header--consulting' : 'header--light']}>
+    <header class="header header--consulting">
       <div class="container header__inner">
-        <a href={url('/')} class="header__logo" aria-label="Eraldia">
-          <span class="logo-wordmark" aria-hidden="true">eraldia</span>
-        </a>
-
-        {isConsultingPage ? (
-          <button type="button" class="consulting-menu" aria-expanded="false" aria-controls="header-navigation" hidden>Menú</button>
-        ) : (
-          <>
-            <input type="checkbox" id="nav-toggle" class="header__nav-toggle" aria-hidden="true">
-            <label for="nav-toggle" class="header__toggle-label" aria-label="Abrir o cerrar el menú">
-              <span class="header__toggle-bar"></span>
-              <span class="header__toggle-bar"></span>
-              <span class="header__toggle-bar"></span>
-            </label>
-          </>
-        )}
-
+        <a href={url('/')} class="header__logo" aria-label="Eraldia"><Brand /></a>
+        <button type="button" class="consulting-menu" aria-expanded="false" aria-controls="header-navigation" hidden>
+          Menú <svg width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4h18M1 12h18"/></svg>
+        </button>
         <nav class="header__nav" id="header-navigation" aria-label="Navegación principal">
-          <a href={url('/servicios/')} class={`header__nav-link${isServiciosActive ? ' header__nav-link--active' : ''}`}>Servicios</a>
-          <a href={url('/para-pymes/')} class={`header__nav-link${isParaPymesActive ? ' header__nav-link--active' : ''}`}>Para pymes</a>
-          <a href={url('/sobre-mi/')} class={`header__nav-link${isTeamActive ? ' header__nav-link--active' : ''}`}>Equipo</a>
-          <a href={url('/blog/')} class={`header__nav-link${isBlogActive ? ' header__nav-link--active' : ''}`}>Blog</a>
-          <a href={url('/#contacto')} class:list={[isConsultingPage ? 'consulting-button' : 'header__nav-link']}>
-            Contacto{isConsultingPage && <span aria-hidden="true">→</span>}
-          </a>
+          {navigation.map(({ href, label, active }) => (
+            <a href={url(href)} class="header__nav-link" aria-current={active ? 'page' : undefined}>{label}</a>
+          ))}
         </nav>
+        <a href={url('/#contacto')} class="consulting-button">Hablemos <Arrow /></a>
       </div>
     </header>
 
-    {isConsultingPage && (
-      <script is:inline>
-        (() => {
-          const menu = document.querySelector('.consulting-menu');
-          const nav = document.getElementById('header-navigation');
-          const mobile = matchMedia('(max-width: 767px)');
-          const setOpen = (open) => {
-            menu.setAttribute('aria-expanded', String(open));
-            nav.hidden = !open;
-          };
+    <script is:inline>
+      (() => {
+        const menu = document.querySelector('.consulting-menu');
+        const nav = document.getElementById('header-navigation');
+        const mobile = matchMedia('(max-width: 899px)');
+        const setOpen = (open) => {
+          menu.setAttribute('aria-expanded', String(open));
+          nav.hidden = !open;
+        };
 
-          const updateMenu = () => {
-            menu.hidden = !mobile.matches;
-            setOpen(!mobile.matches);
-          };
+        const updateMenu = () => {
+          menu.hidden = !mobile.matches;
+          setOpen(!mobile.matches);
+        };
 
-          updateMenu();
-          mobile.addEventListener('change', updateMenu);
-          menu.addEventListener('click', () => setOpen(nav.hidden));
-          nav.addEventListener('click', (event) => {
-            if (mobile.matches && event.target.closest('a')) setOpen(false);
-          });
-          menu.closest('header').addEventListener('keydown', (event) => {
-            if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
-              setOpen(false);
-              menu.focus();
-            }
-          });
-        })();
-      </script>
-    )}
+        updateMenu();
+        mobile.addEventListener('change', updateMenu);
+        menu.addEventListener('click', () => setOpen(nav.hidden));
+        nav.addEventListener('click', (event) => {
+          if (mobile.matches && event.target.closest('a')) setOpen(false);
+        });
+        menu.closest('header').querySelector('.consulting-button').addEventListener('click', () => {
+          if (mobile.matches) setOpen(false);
+        });
+        menu.closest('header').addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
+            setOpen(false);
+            menu.focus();
+          }
+        });
+      })();
+    </script>
 
     <!-- ================================================================ -->
     <!-- Main Content                                                      -->
@@ -236,8 +200,7 @@ const currentYear = new Date().getFullYear();
       <div class="container footer__inner">
         <div class="footer__top">
           <div class="footer__brand">
-            <img src={url('/images/favicon.svg')} alt="Eraldia" class="footer__icon" width="48" height="48">
-            <div class="footer__logo"><span class="logo-e" aria-hidden="true">e</span>raldia</div>
+            <a class="footer__brand-link" href={url('/')} aria-label="Eraldia"><Brand /></a>
             <p class="footer__tagline">{TAGLINE}</p>
           </div>
 
@@ -248,30 +211,6 @@ const currentYear = new Date().getFullYear();
                 {SERVICE_AREA_IDS.map(id => (
                   <li><a href={url(`/servicios/#${id}`)} class="footer__nav-link">{SERVICE_AREAS[id].title}</a></li>
                 ))}
-              </ul>
-            </div>
-
-            <div class="footer__nav-group">
-              <div class="footer__nav-title">Para pymes</div>
-              <ul class="footer__nav-list">
-                <li><a href={url('/para-pymes/')} class="footer__nav-link">IA para pymes y despachos</a></li>
-                <li><a href={url('/ia-para-asesorias/')} class="footer__nav-link">Asesorías y gestorías</a></li>
-                <li><a href={url('/ia-para-abogados/')} class="footer__nav-link">Despachos de abogados</a></li>
-                <li><a href={url('/ia-para-climatizacion/')} class="footer__nav-link">Climatización y aire acondicionado</a></li>
-                <li><a href={url('/servicios/automatizacion/')} class="footer__nav-link">Automatización a medida</a></li>
-                <li><a href={url('/casos/')} class="footer__nav-link">Casos de uso</a></li>
-              </ul>
-            </div>
-
-            <div class="footer__nav-group">
-              <div class="footer__nav-title">Zonas</div>
-              <ul class="footer__nav-list">
-                <li><a href={url('/zonas/')} class="footer__nav-link">Todas las zonas</a></li>
-                <li><a href={url('/consultor-ia-bilbao/')} class="footer__nav-link">IA en Bilbao</a></li>
-                <li><a href={url('/consultor-ia-pais-vasco/')} class="footer__nav-link">IA en el País Vasco</a></li>
-                <li><a href={url('/consultor-ia-cordoba/')} class="footer__nav-link">IA en Córdoba</a></li>
-                <li><a href={url('/consultor-ia-sevilla/')} class="footer__nav-link">IA en Sevilla</a></li>
-                <li><a href={url('/consultor-ia-malaga/')} class="footer__nav-link">IA en Málaga</a></li>
               </ul>
             </div>
 
@@ -300,7 +239,7 @@ const currentYear = new Date().getFullYear();
         </div>
 
         <div class="footer__bottom">
-          <span class="footer__copyright">&copy; {currentYear} {SITE_TITLE} &middot; Gorka Alapont. Todos los derechos reservados.</span>
+          <span class="footer__copyright">&copy; {currentYear} {SITE_TITLE}. Todos los derechos reservados.</span>
         </div>
       </div>
     </footer>

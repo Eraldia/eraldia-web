@@ -8,7 +8,7 @@ icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="curre
 
 ## Antes de decidir nada sobre IA, sitúate
 
-La mayoría de medianas empresas no parte de cero: hay gente usando ChatGPT por su cuenta, algún piloto a medias, herramientas contratadas que nadie gobierna y presión —del consejo, del mercado, de la competencia— por "hacer algo con la IA". Lo que falta no es actividad: es una foto fiable de dónde estáis y un criterio para decidir.
+Es posible que tu equipo ya use ChatGPT o que tengas un piloto en marcha. Antes de invertir en otra herramienta, revisamos qué se está utilizando, qué riesgos existen y qué resultados se pueden medir.
 
 Eso es lo que entrega este diagnóstico.
 
