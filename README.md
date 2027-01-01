@@ -1,6 +1,6 @@
 # Eraldia — web
 
-Web de **Eraldia**, consultoría de transformación digital e IA para pymes. *Pon tu pyme al día con la IA.*
+Web de **Eraldia**, consultoría tecnológica, de transformación digital, inteligencia artificial y ciberseguridad.
 
 Construida con [Astro](https://astro.build/), generador de sitios estáticos.
 
@@ -21,10 +21,10 @@ npm run preview   # previsualizar el build local
 ## Estructura
 
 - `src/content/blog/` — artículos del blog en Markdown (front matter YAML)
-- `src/content/servicios/` — páginas de servicios en Markdown (front matter YAML)
+- `src/service-areas.ts` y `src/content/servicios/` — áreas de consultoría y fichas Markdown. Cada ficha declara su `area`.
 - `src/pages/` — páginas Astro (index, servicios, casos, sobre-mi, blog, tags, categorias, 404)
 - `src/layouts/BaseLayout.astro` — layout base con head SEO, header, footer y script reveal
-- `src/styles/` — estilos SCSS (la identidad visual vive en `src/styles/_variables.scss`)
+- `src/styles/` — estilos SCSS. La portada y el catálogo usan `_consulting.scss`.
 - `public/` — recursos estáticos (imágenes: logo, favicon, og-image, hero, services, use-cases)
 - `src/consts.ts` — constantes globales (título, tagline, email de contacto, LinkedIn)
 - `src/pages/api/lead.ts` — endpoint que guarda los leads del formulario y del diagnóstico exprés en Cloudflare D1

@@ -4,8 +4,8 @@
 
 export const SITE_TITLE = 'Eraldia';
 export const SITE_DESCRIPTION =
-  'Consultoría de estrategia de IA para medianas empresas en España. Diseño e implanto tu sistema operativo de IA: estrategia, gobierno, datos, procesos y personas preparadas para la era de la IA. Sin humo. También automatización para pymes y despachos.';
-export const TAGLINE = 'El sistema operativo de IA de tu empresa';
+  'Consultoría tecnológica, transformación digital, inteligencia artificial y ciberseguridad. Eraldia te ayuda a modernizar sistemas, mejorar procesos y proteger tu negocio.';
+export const TAGLINE = 'Lleva tu empresa al siguiente nivel con tecnología';
 export const AUTHOR = 'Gorka Alapont';
 
 // Correo público del dominio (Proton): footer, formulario, NAP.

@@ -2,15 +2,15 @@
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const title = 'Sobre nosotros';
-const description = 'Somos el equipo de Eraldia. Ayudamos a empresas españolas a prepararse para la era de la IA con un enfoque honesto: estrategia con los pies en el suelo, resultados medibles y cero humo.';
+const title = 'Sobre mí';
+const description = 'Soy Gorka Alapont, fundador de Eraldia. Ayudo a empresas a modernizar su tecnología, mejorar sus procesos, aplicar IA y proteger su actividad.';
 ---
 
 <BaseLayout title={title} description={description}>
 
 <div class="page-header">
   <div class="container">
-    <h1 class="page-header__title">Sobre nosotros</h1>
+    <h1 class="page-header__title">Sobre mí</h1>
     <p class="page-header__desc">{description}</p>
   </div>
 </div>
@@ -18,36 +18,20 @@ const description = 'Somos el equipo de Eraldia. Ayudamos a empresas españolas 
 <section class="section">
   <div class="container container--narrow">
     <div class="content">
-      <h2>Quiénes somos</h2>
+      <h2>Qué hago en Eraldia</h2>
+      <p>Trabajo directamente contigo desde la primera conversación hasta la ejecución. El nombre Eraldia viene de <em>eraldatu</em>, «transformar» en euskera, y de la idea de poner tu empresa al día.</p>
 
-      <p>Somos el equipo de <strong>Eraldia</strong>, consultores de transformación digital e inteligencia artificial. Una consecuencia que para ti es una ventaja: <strong>las personas con las que hablas son las mismas que hacen el trabajo</strong>. Sin comerciales, sin equipos que rotan, sin intermediarios.</p>
+      <p>La consultoría se organiza en <a href={url('/servicios/')}>cuatro áreas</a>. Podemos revisar tus sistemas, mejorar un proceso, definir cómo implantar IA o reforzar la seguridad de tu negocio. Para <a href={url('/para-pymes/')}>pymes y despachos</a> también ofrezco proyectos concretos de automatización.</p>
 
-      <p>El nombre viene de <em>eraldatu</em> —"transformar" en euskera— y de la idea de poner tu negocio <em>al día</em> con la IA. Eso resume bastante bien a qué nos dedicamos.</p>
-
-      <h2>Por qué trabajamos así</h2>
-
-      <p>Llevamos tiempo viendo el mismo patrón: a las empresas les llega la IA en forma de humo. Promesas enormes, demos espectaculares, pilotos que no despegan, suscripciones que se acumulan... y al cabo de seis meses, todo sigue funcionando igual.</p>
-
-      <p>Nuestra apuesta es la contraria:</p>
-
+      <h2>Cómo trabajo</h2>
       <ul>
-        <li><strong>Proyectos pequeños y cerrados.</strong> Mejor una automatización funcionando en tres semanas que una "transformación integral" que no acaba nunca.</li>
-        <li><strong>Resultados que se pueden medir.</strong> Horas ahorradas al mes, presupuestos enviados, clientes atendidos. Si no se puede medir, sospecha.</li>
-        <li><strong>Tecnología a tu nombre.</strong> Las herramientas se contratan a nombre de tu empresa. Si mañana no quieres seguir con nosotros, todo sigue funcionando.</li>
-        <li><strong>Honestidad por delante.</strong> Si la IA no resuelve tu problema —y a veces no lo resuelve—, te lo decimos en la primera llamada.</li>
+        <li><strong>Alcance acordado por escrito.</strong> Sabes qué incluye cada fase y qué vas a recibir antes de empezar.</li>
+        <li><strong>Resultados medibles.</strong> Según el proyecto, acordamos cómo medir tiempos, errores, adopción o capacidad de recuperación.</li>
+        <li><strong>Tecnología a tu nombre.</strong> Las herramientas se contratan a nombre de tu empresa.</li>
       </ul>
 
-      <h2>En qué nos especializamos</h2>
-
-      <p>Nuestro trabajo central es la <strong>estrategia de IA para medianas empresas españolas</strong>: el <a href={url('/servicios/diagnostico-madurez-ia/')}>diagnóstico de madurez</a> y el diseño de su <a href={url('/servicios/sistema-operativo-ia/')}>sistema operativo de IA</a> —la estrategia, el gobierno, los datos, los procesos y las personas que hacen que la IA funcione en toda la organización, y no solo en pilotos—. Viene de nuestra experiencia ayudando a empresas a prepararse para la era de la IA desde el punto de vista estratégico, no desde el catálogo de herramientas de moda.</p>
-
-      <p>¿Tu negocio es una pyme o un despacho profesional? Ahí nació Eraldia y seguimos: automatización concreta con precio cerrado para <a href={url('/ia-para-asesorias/')}>asesorías y gestorías</a>, <a href={url('/ia-para-abogados/')}>despachos de abogados</a> y <a href={url('/para-pymes/')}>otras pymes</a>.</p>
-
-      <h2>Cómo es trabajar con nosotros</h2>
-
-      <p>Empezamos siempre por una <strong>conversación gratuita de 30 minutos</strong> en la que nos cuentas cómo funciona tu empresa y dónde está con la IA. A partir de ahí, si tiene sentido, seguimos con un diagnóstico con alcance e importe cerrados por escrito. Tú decides hasta dónde llegar: cada paso tiene valor por sí mismo.</p>
-
-      <p>¿Hablamos? <a href={url('/#contacto')}>Escríbenos desde aquí</a>.</p>
+      <p>Empezamos con una conversación gratuita de 30 minutos para entender qué quieres mejorar y decidir el primer paso.</p>
+      <p><a href={url('/#contacto')}>Cuéntame qué necesita tu empresa</a>.</p>
     </div>
   </div>
 </section>

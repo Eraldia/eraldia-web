@@ -1,6 +1,7 @@
 ---
 title: "Diseño de tu sistema operativo de IA"
-description: "El servicio central de Eraldia: diseño el AI OS de tu empresa —estrategia, gobierno, datos, procesos y personas— con una hoja de ruta por trimestres que dirección puede aprobar y el equipo puede ejecutar."
+description: "El servicio central del área de IA: diseño el AI OS de tu empresa —estrategia, gobierno, datos, procesos y personas— con una hoja de ruta por trimestres que dirección puede aprobar y el equipo puede ejecutar."
+area: ia
 weight: 2
 icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>'
 ---
@@ -9,7 +10,7 @@ icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="curre
 
 No es una herramienta ni una plataforma que se compra. El **sistema operativo de IA (AI OS)** de una empresa es el conjunto de decisiones, reglas y capacidades que hace que la IA funcione en toda la organización —y no solo en demos y pilotos—: qué se hace con IA y qué no, con qué datos, con qué herramientas, con qué límites y con qué personas.
 
-Igual que ninguna empresa seria funciona sin un sistema de gestión, ninguna va a funcionar bien en la era de la IA sin su sistema operativo de IA. Diseñarlo es el servicio central de Eraldia.
+Diseñarlo ayuda a las empresas que ya tienen varias iniciativas de IA y necesitan coordinar prioridades, responsabilidades y datos.
 
 ## Las cuatro capas
 

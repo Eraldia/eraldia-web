@@ -2,82 +2,64 @@
 import { url } from '../../utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
+import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../../service-areas';
 
 const servicios = await getCollection('servicios');
-servicios.sort((a, b) => (a.data.weight ?? 99) - (b.data.weight ?? 99));
+servicios.sort((a, b) => a.data.weight - b.data.weight);
 
-// Dos líneas de servicio: estrategia para medianas empresas (weight < 10)
-// y la línea para pymes y despachos (weight >= 10).
-const estrategia = servicios.filter((s) => (s.data.weight ?? 99) < 10);
-const pymes = servicios.filter((s) => (s.data.weight ?? 99) >= 10);
+const areas = SERVICE_AREA_IDS.map(id => ({
+  id,
+  ...SERVICE_AREAS[id],
+  servicios: servicios.filter(servicio => servicio.data.area === id),
+}));
 
 const title = 'Servicios';
-const description = 'Estrategia de IA para medianas empresas: diagnóstico de madurez, diseño de tu sistema operativo de IA y acompañamiento en la ejecución. Y una línea de automatización para pymes y despachos profesionales.';
+const description = 'Consultoría tecnológica, transformación digital, inteligencia artificial y ciberseguridad para empresas.';
 ---
 
 <BaseLayout title={title} description={description}>
-
-<div class="page-header">
-  <div class="container">
-    <h1 class="page-header__title">Servicios</h1>
-    <p class="page-header__desc">{description}</p>
-  </div>
-</div>
-
-<section class="section">
-  <div class="container">
-    <div class="section__header">
-      <h2 class="section__title">Estrategia de IA para medianas empresas</h2>
-      <p class="section__subtitle">
-        Tres pasos que funcionan como una escalera: primero una foto honesta de dónde estáis, después el diseño de vuestro sistema operativo de IA y, si quieres, dirección experta mes a mes para ejecutarlo. Cada fase se cierra por escrito —alcance, plazo e importe— antes de empezar. Nunca por horas.
-      </p>
+  <div class="consulting-catalog-header">
+    <div class="container">
+      <h1 class="consulting-title">{title}</h1>
+      <p>{description}</p>
+      <nav class="consulting-catalog-nav" aria-label="Áreas de consultoría">
+        {areas.map(area => <a href={`#${area.id}`}>{area.title} <span aria-hidden="true">↓</span></a>)}
+      </nav>
     </div>
-
-    {estrategia.length > 0 && (
-      <div class="services-grid">
-        {estrategia.map(servicio => (
-          <a href={url(`/servicios/${servicio.slug}/`)} class="service-card">
-            {servicio.data.icon && (
-              <div class="service-card__icon" set:html={servicio.data.icon} />
-            )}
-            <h3 class="service-card__title">{servicio.data.title}</h3>
-            {servicio.data.description && (
-              <p class="service-card__desc">{servicio.data.description}</p>
-            )}
-            <span class="service-card__action">Saber más</span>
-          </a>
-        ))}
-      </div>
-    )}
   </div>
-</section>
 
-<section class="section section--alt" id="pymes">
   <div class="container">
-    <div class="section__header">
-      <h2 class="section__title">Para pymes y despachos profesionales</h2>
-      <p class="section__subtitle">
-        Si tu negocio es más pequeño, la línea de automatización sigue siendo para ti: proyectos concretos con precio cerrado, en semanas. Mira también las páginas de <a href={url('/ia-para-asesorias/')}>asesorías y gestorías</a> y de <a href={url('/ia-para-abogados/')}>despachos de abogados</a>.
-      </p>
-    </div>
+    {areas.map(area => (
+      <section class="consulting-catalog-area" id={area.id} aria-labelledby={`titulo-${area.id}`}>
+        <div>
+          <h2 id={`titulo-${area.id}`}>{area.title}</h2>
+          <p>{area.description}</p>
+          {area.id === 'transformacion-digital' && (
+            <a class="consulting-link" id="pymes" href={url('/para-pymes/')}>Para pymes y despachos <span aria-hidden="true">→</span></a>
+          )}
+        </div>
 
-    {pymes.length > 0 && (
-      <div class="services-grid">
-        {pymes.map(servicio => (
-          <a href={url(`/servicios/${servicio.slug}/`)} class="service-card">
-            {servicio.data.icon && (
-              <div class="service-card__icon" set:html={servicio.data.icon} />
-            )}
-            <h3 class="service-card__title">{servicio.data.title}</h3>
-            {servicio.data.description && (
-              <p class="service-card__desc">{servicio.data.description}</p>
-            )}
-            <span class="service-card__action">Saber más</span>
-          </a>
-        ))}
-      </div>
-    )}
+        <ul role="list">
+          {area.servicios.map(servicio => (
+            <li>
+              <a class="consulting-service" href={url(`/servicios/${servicio.slug}/`)}>
+                <span>
+                  <strong>{servicio.data.title}</strong>
+                  {servicio.data.description && <small>{servicio.data.description}</small>}
+                </span>
+                <span class="consulting-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
   </div>
-</section>
 
+  <div class="consulting-catalog-cta">
+    <div class="container">
+      <h2>¿Por dónde empezamos?</h2>
+      <a class="consulting-button" href={url('/#contacto')}>Cuéntame tu proyecto <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
 </BaseLayout>

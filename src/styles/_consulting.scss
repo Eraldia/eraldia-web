@@ -1,0 +1,515 @@
+.consulting-page {
+  --consulting-background: #141e21;
+  --consulting-panel: #1b292d;
+  --consulting-border: #415153;
+  --consulting-text: #edf3ee;
+  --consulting-muted: #b7c8c0;
+  --consulting-accent: #c7efa8;
+  --consulting-on-accent: #132018;
+
+  color: var(--consulting-text);
+  background: var(--consulting-background);
+
+  .main {
+    background: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: inherit;
+    font-family: 'Space Grotesk', $font-body;
+    font-style: normal;
+    letter-spacing: -0.035em;
+    font-weight: $font-weight-semibold;
+  }
+
+  h2 {
+    font-size: clamp(1.65rem, 3.4vw, 2.45rem);
+    line-height: 1.12;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--consulting-accent);
+    outline-offset: 3px;
+  }
+
+  :is(#contacto, #areas, #pymes, .consulting-catalog-area) {
+    scroll-margin-top: calc(#{$header-height} + 1rem);
+  }
+
+  .footer {
+    background: #10191c;
+    border-top: 1px solid var(--consulting-border);
+    margin-top: 0;
+  }
+
+  .footer__logo .logo-e {
+    color: var(--consulting-accent);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+
+  .footer__nav-title,
+  .footer__copyright,
+  .footer__tagline {
+    color: var(--consulting-muted);
+  }
+}
+
+.header--consulting {
+  height: auto;
+  min-height: $header-height;
+  background: var(--consulting-background);
+  border-bottom-color: var(--consulting-border);
+
+  .header__inner {
+    min-height: $header-height;
+  }
+
+  .header__logo {
+    color: var(--consulting-text);
+    font-size: 2.2rem;
+    letter-spacing: -0.065em;
+
+    .logo-wordmark {
+      -webkit-text-fill-color: currentColor;
+      background: none;
+      color: inherit;
+    }
+  }
+
+  .header__nav {
+    gap: $space-2;
+  }
+
+  .header__nav-link {
+    color: var(--consulting-muted);
+    border-radius: 2px;
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible,
+    &--active {
+      color: var(--consulting-accent);
+      background: var(--consulting-panel);
+    }
+  }
+
+  @media (max-width: $bp-md - 1) {
+    .header__inner {
+      flex-wrap: wrap;
+      gap: $space-2;
+    }
+
+    .header__nav {
+      position: static;
+      flex: 1 1 100%;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      max-height: none;
+      background: var(--consulting-background);
+      border: 0;
+      padding: 0 0 $space-3;
+      opacity: 1;
+      overflow: visible;
+      pointer-events: auto;
+      transition: none;
+    }
+
+    .header__nav-link {
+      padding: $space-2;
+      font-size: $font-size-sm;
+    }
+
+    .consulting-menu:not([hidden]) + .header__nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      padding: $space-3 $space-4 $space-4;
+      flex-direction: column;
+      align-items: stretch;
+      border-bottom: 1px solid var(--consulting-border);
+    }
+
+    .header__nav[hidden] {
+      display: none;
+    }
+  }
+}
+
+.consulting-menu,
+.consulting-page .consulting-button {
+  min-height: 44px;
+  padding: $space-2 $space-4;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-weight: $font-weight-bold;
+  font-size: $font-size-sm;
+}
+
+.consulting-menu {
+  border-color: var(--consulting-border);
+}
+
+.consulting-page .consulting-button {
+  display: inline-flex;
+  gap: $space-3;
+  align-items: center;
+  justify-content: center;
+  background: var(--consulting-accent);
+  color: var(--consulting-on-accent);
+  text-decoration: none;
+  align-self: start;
+
+  &:hover {
+    background: #ddf7cc;
+    text-decoration: none;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+  }
+}
+
+.consulting-page .consulting-link {
+  display: inline-block;
+  margin-top: $space-4;
+  color: var(--consulting-accent);
+  font-weight: $font-weight-semibold;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.consulting-page .consulting-title {
+  font-size: clamp(2.65rem, 6.4vw, 5.2rem);
+  line-height: 0.99;
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.consulting-hero,
+.consulting-catalog-header {
+  background: radial-gradient(ellipse at 87% 3%, #254036, transparent 63%);
+}
+
+.consulting-hero {
+  padding: clamp(2.25rem, 5.8vw, 5.75rem) 0 $space-9;
+}
+
+.consulting-hero__inner {
+  display: grid;
+  align-items: center;
+  gap: $space-6;
+  margin-bottom: clamp(2.5rem, 5.5vw, 4.5rem);
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5.75rem);
+  }
+}
+
+.consulting-hero__copy {
+  display: grid;
+  justify-items: start;
+  gap: $space-5;
+
+  h1 {
+    max-width: 13ch;
+  }
+
+  p {
+    max-width: 43ch;
+    color: var(--consulting-muted);
+    font-size: $font-size-lg;
+  }
+}
+
+.consulting-areas,
+.consulting-start,
+.consulting-catalog-area ul {
+  padding: 0;
+  margin: 0;
+
+  li {
+    list-style: none;
+    margin: 0;
+  }
+}
+
+.consulting-areas,
+.consulting-catalog-area ul {
+  border: 1px solid var(--consulting-border);
+  background: var(--consulting-background);
+
+  li + li {
+    border-top: 1px solid var(--consulting-border);
+  }
+}
+
+.consulting-areas a,
+.consulting-page .consulting-service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  color: var(--consulting-text);
+  text-decoration: none;
+
+  &:hover {
+    background: var(--consulting-panel);
+    color: var(--consulting-accent);
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline-offset: -3px;
+  }
+
+  strong,
+  small {
+    display: block;
+  }
+
+  strong {
+    font: $font-weight-bold clamp(1.12rem, 2vw, 1.5rem)/1.2 'Space Grotesk', $font-body;
+  }
+
+  small {
+    margin-top: $space-1;
+    color: var(--consulting-muted);
+    font-size: $font-size-sm;
+  }
+}
+
+.consulting-arrow {
+  color: var(--consulting-accent);
+  font-size: 1.2rem;
+}
+
+.consulting-start {
+  display: grid;
+  gap: $space-4;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  li {
+    border-top: 1px solid var(--consulting-border);
+  }
+
+  a {
+    display: block;
+    padding: $space-3 0;
+    color: var(--consulting-text);
+    text-decoration: none;
+
+    &:hover strong {
+      color: var(--consulting-accent);
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  span {
+    display: block;
+    margin-top: $space-1;
+    color: var(--consulting-muted);
+    font-size: $font-size-sm;
+    line-height: 1.45;
+  }
+}
+
+.consulting-method,
+.consulting-contact,
+.consulting-catalog-cta {
+  border-top: 1px solid var(--consulting-border);
+  padding: clamp(2.5rem, 6vw, 5.75rem) 0;
+}
+
+.consulting-method,
+.consulting-catalog-cta {
+  background: var(--consulting-panel);
+}
+
+.consulting-method__inner,
+.consulting-contact__inner,
+.consulting-catalog-area {
+  display: grid;
+  gap: $space-6;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 6vw, 5.75rem);
+  }
+
+  p {
+    margin-top: $space-3;
+    max-width: 42ch;
+    color: var(--consulting-muted);
+  }
+}
+
+.consulting-method dl div {
+  padding: $space-3 0;
+  border-top: 1px solid var(--consulting-border);
+
+  dt {
+    font-weight: $font-weight-bold;
+  }
+
+  dd {
+    color: var(--consulting-muted);
+  }
+}
+
+.consulting-form {
+  display: grid;
+  justify-items: start;
+  gap: $space-4;
+
+  div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  label {
+    display: block;
+    margin-bottom: $space-1;
+    color: var(--consulting-text);
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+  }
+
+  :is(input:not([type="hidden"]):not([hidden]), textarea) {
+    width: 100%;
+    min-height: 44px;
+    padding: $space-2 $space-3;
+    border: 1px solid var(--consulting-border);
+    border-radius: 2px;
+    background: var(--consulting-panel);
+    color: var(--consulting-text);
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .consulting-form__note {
+    margin-top: 0;
+    font-size: $font-size-sm;
+  }
+
+  .contact-form__feedback {
+    margin-top: 0;
+    border: 1px solid var(--consulting-border);
+    border-radius: 2px;
+    color: var(--consulting-text);
+    text-align: left;
+  }
+}
+
+.consulting-form__row {
+  display: grid;
+  gap: $space-4;
+
+  @media (min-width: $bp-sm) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.consulting-catalog-header {
+  padding: clamp(2.5rem, 7vw, 6rem) 0 $space-8;
+
+  p {
+    color: var(--consulting-muted);
+    margin-top: $space-4;
+  }
+}
+
+.consulting-catalog-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  margin-top: $space-5;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-2;
+    min-height: 44px;
+    padding: $space-2 $space-3;
+    border: 1px solid var(--consulting-border);
+    color: var(--consulting-text);
+    font-size: $font-size-sm;
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--consulting-accent);
+    }
+  }
+}
+
+.consulting-catalog-area {
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--consulting-border);
+
+  &:target {
+    border-top-color: var(--consulting-accent);
+  }
+
+  .consulting-service {
+    padding: $space-4;
+  }
+}
+
+.consulting-catalog-cta .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-5;
+}
+
+.consulting-page {
+  .page-header,
+  .sidebar-nav {
+    background: var(--consulting-panel);
+    border-color: var(--consulting-border);
+  }
+
+  .breadcrumb,
+  .breadcrumb__link,
+  .breadcrumb__item--current,
+  .page-header__desc,
+  .sidebar-nav__title,
+  .sidebar-nav__link {
+    color: var(--consulting-muted);
+  }
+
+  .service-detail__content p {
+    color: var(--consulting-text);
+  }
+
+  .content a,
+  .sidebar-nav__link:is(:hover, .sidebar-nav__link--active) {
+    color: var(--consulting-accent);
+  }
+
+  .sidebar-nav__title {
+    border-color: var(--consulting-border);
+  }
+
+  .content h2 {
+    border-color: var(--consulting-border);
+  }
+}

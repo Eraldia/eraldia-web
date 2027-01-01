@@ -1,4 +1,5 @@
 import { defineCollection, z } from 'astro:content';
+import { SERVICE_AREA_IDS } from './service-areas';
 
 const blog = defineCollection({
   type: 'content',
@@ -18,7 +19,8 @@ const servicios = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
-    weight: z.number().optional().default(99),
+    area: z.enum(SERVICE_AREA_IDS),
+    weight: z.number().default(99),
     icon: z.string().optional(),
   }),
 });

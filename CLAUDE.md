@@ -4,17 +4,17 @@ Guía para Claude al trabajar en este repositorio. Última revisión: julio 2026
 
 ## Qué es este proyecto
 
-Web de **Eraldia** (eraldia.com), consultoría de **estrategia de IA para
-empresas españolas**, operada por una sola persona (Gorka Alapont, autónomo, con
-base en Bilbao). Sitio estático construido con **Astro**. La web es la pieza
-central del embudo de captación de clientes: todo cambio debe servir a ese
-objetivo.
+Web de **Eraldia** (eraldia.com), consultoría tecnológica, de transformación
+digital, inteligencia artificial y ciberseguridad. Gorka Alapont lleva la
+consultoría como autónomo desde Bilbao. La web está construida con Astro.
 
-- **Tagline:** *El sistema operativo de IA de tu empresa.*
-- **Nombre:** de *eraldatu* ("transformar" en euskera) + IA; se lee "era / al día".
-- **Posicionamiento:** el anti-humo. Estrategia con los pies en el suelo,
-  alcance cerrado por escrito, resultados medibles, lenguaje llano. La persona
-  que vende es la que ejecuta.
+- **Tagline:** *Lleva tu empresa al siguiente nivel con tecnología.*
+- **Nombre:** de *eraldatu* («transformar» en euskera) y de poner tu empresa al día.
+- **Posicionamiento:** trato directo, alcance acordado por escrito y resultados
+  medibles.
+
+Las áreas se definen en `src/service-areas.ts`. Las fichas viven en
+`src/content/servicios/` y declaran su `area` en el front matter.
 
 ## Documentación de empresa
 
@@ -86,7 +86,13 @@ Detalle en [`docs/PIPELINE-CONTENIDOS.md`](docs/PIPELINE-CONTENIDOS.md).
   y entender por qué ocurre antes de cambiar nada; no envolver el problema en
   comprobaciones que lo oculten.
 
-## Identidad visual «Tierra Nocturna»
+## Identidad visual
+
+La portada y los servicios usan la dirección «Servicios a la vista», con fondo
+verde oscuro, acento lima y Space Grotesk en los títulos. Sus estilos viven en
+`src/styles/_consulting.scss`.
+
+En las páginas editoriales se usa la paleta Tierra Nocturna.
 
 Terracota `#B95536` + ámbar `#D69A2C` + salvia `#8FA277` sobre tierra (negro
 cálido `#15120E` en secciones oscuras, crema `#F8F2E5` en claras). Tipografías:

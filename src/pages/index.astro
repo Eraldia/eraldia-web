@@ -1,291 +1,111 @@
 ---
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_TITLE, SITE_DESCRIPTION, TAGLINE, CONTACT_EMAIL } from '../consts';
+import { SITE_DESCRIPTION, CONTACT_EMAIL } from '../consts';
+import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
 ---
 
-<BaseLayout
-  title={undefined}
-  description={SITE_DESCRIPTION}
-  isHome={true}
->
-
-<!-- Marca de motion: se ejecuta antes de pintar el hero para evitar destellos.
-     Si el usuario prefiere menos movimiento, no se oculta nada. -->
-<script is:inline>
-  try {
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      document.documentElement.classList.add('motion-ready');
-    }
-  } catch (e) {}
-</script>
-
-<!-- ================================================================ -->
-<!-- Hero Section                                                       -->
-<!-- ================================================================ -->
-<section class="hero hero--editorial" style={`background-image: url('${url('/images/hero/hero-background.jpg')}')`}>
-  <div class="container hero__inner">
-    <span class="hero__badge">Estrategia de IA para medianas empresas</span>
-    <h1 class="hero__title">
-      Tu empresa necesita un sistema operativo de IA
-    </h1>
-    <p class="hero__subtitle">
-      De pilotos sueltos y herramientas dispersas a un sistema que funciona en toda la empresa. Sin humo.
-    </p>
-    <div class="hero__actions">
-      <a href="#contacto" class="btn btn--primary btn--lg">Hablamos 30 minutos, gratis</a>
-      <a href={url('/servicios/sistema-operativo-ia/')} class="btn btn--outline btn--lg">Qué es un AI OS</a>
-    </div>
-    <p class="hero__actions-note">
-      ¿Pyme o despacho profesional? Mira la <a href={url('/para-pymes/')}>línea para pymes</a>.
-    </p>
-    <div class="hero__stats">
-      <div class="hero__stat">
-        <span class="hero__stat-number" data-count="30">30</span>
-        <span class="hero__stat-unit">min</span>
-        <span class="hero__stat-label">de conversación inicial, gratis</span>
+<BaseLayout description={SITE_DESCRIPTION} isHome={true}>
+  <section class="consulting-hero" aria-labelledby="home-title">
+    <div class="container consulting-hero__inner">
+      <div class="consulting-hero__copy">
+        <h1 class="consulting-title" id="home-title">Moderniza tu empresa con criterio</h1>
+        <p>Te ayudo a elegir qué sistemas modernizar, qué procesos mejorar, dónde aplicar IA y cómo proteger tu negocio.</p>
+        <a href="#contacto" class="consulting-button">Cuéntame tu proyecto <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero__stat">
-        <span class="hero__stat-number" data-count="90">90</span>
-        <span class="hero__stat-unit">días</span>
-        <span class="hero__stat-label">por fase: cada una tiene final</span>
+
+      <nav id="areas" aria-label="Áreas de consultoría">
+        <ul class="consulting-areas" role="list">
+          {SERVICE_AREA_IDS.map(id => (
+            <li>
+              <a href={url(`/servicios/#${id}`)}>
+                <span>
+                  <strong>{SERVICE_AREAS[id].title}</strong>
+                  <small>{SERVICE_AREAS[id].summary}</small>
+                </span>
+                <span class="consulting-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="container">
+      <ul class="consulting-start" aria-label="Servicios para empezar" role="list">
+        {SERVICE_AREA_IDS.map(id => (
+          <li>
+            <a href={url(`/servicios/${SERVICE_AREAS[id].entry.slug}/`)}>
+              <strong>{SERVICE_AREAS[id].entry.title}</strong>
+              <span>{SERVICE_AREAS[id].entry.description}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="consulting-method" aria-labelledby="method-title">
+    <div class="container consulting-method__inner">
+      <div>
+        <h2 id="method-title">Cómo trabajo contigo</h2>
+        <p>Soy Gorka Alapont, fundador de Eraldia. Trabajo directamente con tu equipo desde la primera conversación hasta la puesta en marcha.</p>
+        <a class="consulting-link" href={url('/sobre-mi/')}>Sobre mí <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero__stat">
-        <span class="hero__stat-number">1</span>
-        <span class="hero__stat-unit"></span>
-        <span class="hero__stat-label">interlocutor: diseña y ejecuta la misma persona</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ -->
-<!-- Problem Statement                                                  -->
-<!-- ================================================================ -->
-<section class="section">
-  <div class="container">
-    <div class="section__header section__header--left reveal">
-      <h2 class="section__title">A tu empresa no le falta IA. Le falta sistema.</h2>
-      <p class="section__subtitle">
-        ChatGPT por libre, pilotos que no despegan, herramientas sin dueño. El problema no son las herramientas: es que nadie ha decidido el qué, el cómo y el quién. Eso es lo que diseño contigo.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ -->
-<!-- El sistema operativo de IA — las cuatro capas                      -->
-<!-- ================================================================ -->
-<section class="section section--alt">
-  <div class="container">
-    <div class="section__header section__header--left">
-      <h2 class="section__title">Qué es un sistema operativo de IA</h2>
-      <p class="section__subtitle">
-        No es una herramienta que se compra: son las cuatro capas que hacen que la IA funcione en toda la empresa.
-      </p>
-    </div>
-
-    <div class="os-stack reveal-stagger" role="list">
-      <div class="os-stack__layer os-stack__layer--1 reveal" role="listitem">
-        <span class="os-stack__num" aria-hidden="true">01</span>
-        <div class="os-stack__body">
-          <h3 class="os-stack__title">Estrategia y gobierno</h3>
-          <p class="os-stack__desc">Dónde aporta la IA, con qué prioridades y con qué límites.</p>
+      <dl>
+        <div>
+          <dt>Diagnóstico</dt>
+          <dd>Revisamos tu situación y elegimos qué merece la pena mejorar primero.</dd>
         </div>
-      </div>
-      <div class="os-stack__layer os-stack__layer--2 reveal" role="listitem">
-        <span class="os-stack__num" aria-hidden="true">02</span>
-        <div class="os-stack__body">
-          <h3 class="os-stack__title">Datos y conocimiento</h3>
-          <p class="os-stack__desc">Tu información, ordenada y segura, lista para que la IA trabaje con ella.</p>
+        <div>
+          <dt>Plan</dt>
+          <dd>Acordamos por escrito el alcance y cómo medir el resultado.</dd>
         </div>
-      </div>
-      <div class="os-stack__layer os-stack__layer--3 reveal" role="listitem">
-        <span class="os-stack__num" aria-hidden="true">03</span>
-        <div class="os-stack__body">
-          <h3 class="os-stack__title">Procesos y automatización</h3>
-          <p class="os-stack__desc">IA en los flujos reales de cada departamento, con resultados que se miden.</p>
+        <div>
+          <dt>Implantación</dt>
+          <dd>Ponemos en marcha las mejoras y comprobamos qué ha cambiado.</dd>
         </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="consulting-contact" id="contacto" aria-labelledby="contact-title">
+    <div class="container consulting-contact__inner">
+      <div>
+        <h2 id="contact-title">Cuéntame tu proyecto</h2>
+        <p>En una primera conversación gratuita de 30 minutos revisamos tu situación y vemos por dónde tiene sentido empezar.</p>
+        <a class="consulting-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </div>
-      <div class="os-stack__layer os-stack__layer--4 reveal" role="listitem">
-        <span class="os-stack__num" aria-hidden="true">04</span>
-        <div class="os-stack__body">
-          <h3 class="os-stack__title">Personas y adopción</h3>
-          <p class="os-stack__desc">Formación por rol y dirección alineada: lo que decide si se usa o se abandona.</p>
+
+      <form class="consulting-form" id="contact-form" action={url('/api/lead/')} method="POST" data-email={CONTACT_EMAIL}>
+        <input type="hidden" name="source" value="contacto">
+        <div class="consulting-form__row">
+          <div>
+            <label for="cf-nombre">Nombre</label>
+            <input id="cf-nombre" name="nombre" required autocomplete="name">
+          </div>
+          <div>
+            <label for="cf-email">Correo electrónico</label>
+            <input type="email" id="cf-email" name="email" required autocomplete="email">
+          </div>
         </div>
-      </div>
-    </div>
-
-    <div class="os-stack__footer">
-      <p class="pb-pullquote" style="margin: 0;">
-        Ninguna empresa funciona sin sistema de gestión. Ninguna funcionará bien sin su sistema operativo de IA.
-      </p>
-      <a href={url('/servicios/sistema-operativo-ia/')} class="btn btn--primary">Cómo diseño tu AI OS</a>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ -->
-<!-- Service Pillars                                                    -->
-<!-- ================================================================ -->
-<section class="section">
-  <div class="container">
-    <div class="section__header section__header--left">
-      <h2 class="section__title">Tres servicios, una escalera</h2>
-      <p class="section__subtitle">
-        Empieza por el primero y decide después. Todo cerrado por escrito antes de empezar; nunca por horas.
-      </p>
-    </div>
-
-    <div class="grid grid--3 reveal-stagger">
-      <!-- Pilar 1: Diagnóstico de madurez -->
-      <a href={url('/servicios/diagnostico-madurez-ia/')} class="card card--link reveal">
-        <span class="card__num" aria-hidden="true">1</span>
-        <h3 class="card__title">Diagnóstico de madurez en IA</h3>
-        <p class="card__desc">
-          Dónde está tu empresa hoy: qué tenéis, qué falta y por dónde empezar.
-        </p>
-        <span class="card__link">Saber más</span>
-      </a>
-
-      <!-- Pilar 2: Diseño del AI OS -->
-      <a href={url('/servicios/sistema-operativo-ia/')} class="card card--link reveal">
-        <span class="card__num card__num--accent" aria-hidden="true">2</span>
-        <h3 class="card__title">Diseño de tu sistema operativo de IA</h3>
-        <p class="card__desc">
-          El servicio central: estrategia, gobierno y una hoja de ruta que dirección puede aprobar.
-        </p>
-        <span class="card__link">Saber más</span>
-      </a>
-
-      <!-- Pilar 3: Acompañamiento estratégico -->
-      <a href={url('/servicios/acompanamiento-estrategico/')} class="card card--link reveal">
-        <span class="card__num" aria-hidden="true">3</span>
-        <h3 class="card__title">Acompañamiento estratégico</h3>
-        <p class="card__desc">
-          Dirección de IA externa, mes a mes. Sin permanencia.
-        </p>
-        <span class="card__link">Saber más</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ -->
-<!-- How I Work                                                         -->
-<!-- ================================================================ -->
-<section class="section">
-  <div class="container">
-    <div class="section__header section__header--left">
-      <h2 class="section__title">Cómo trabajo</h2>
-      <p class="section__subtitle">
-        Cuatro pasos. En cada uno sabes qué recibes antes de decidir el siguiente.
-      </p>
-    </div>
-
-    <ol class="steps reveal-stagger">
-      <li class="steps__item reveal">
-        <span class="steps__num" aria-hidden="true">1</span>
-        <h3 class="steps__title">Hablamos</h3>
-        <p class="steps__desc">30 minutos, gratis. Te digo con honestidad si puedo aportar o no.</p>
-      </li>
-      <li class="steps__item reveal">
-        <span class="steps__num" aria-hidden="true">2</span>
-        <h3 class="steps__title">Diagnóstico</h3>
-        <p class="steps__desc">Mido la madurez de tu empresa en las cuatro capas.</p>
-      </li>
-      <li class="steps__item reveal">
-        <span class="steps__num" aria-hidden="true">3</span>
-        <h3 class="steps__title">Diseño</h3>
-        <p class="steps__desc">Estrategia y hoja de ruta, cerradas por escrito con dirección.</p>
-      </li>
-      <li class="steps__item reveal">
-        <span class="steps__num" aria-hidden="true">4</span>
-        <h3 class="steps__title">Ejecución</h3>
-        <p class="steps__desc">Avanzamos mes a mes, midiendo. Sin permanencia.</p>
-      </li>
-    </ol>
-  </div>
-</section>
-
-<!-- ================================================================ -->
-<!-- Persona — quién está detrás                                        -->
-<!-- ================================================================ -->
-<section class="section section--alt">
-  <div class="container">
-    <div class="persona reveal">
-      {/* Monograma provisional: sustituir por una foto real de Gorka
-          (<img class="persona__photo" ...>) en cuanto haya una. */}
-      <div class="persona__photo persona__photo--placeholder" aria-hidden="true">G</div>
-      <div class="persona__body">
-        <p class="persona__lead">
-          Soy Gorka Alapont. No hay equipo júnior ni comerciales: la persona que diseña tu estrategia es la que la ejecuta contigo.
-        </p>
-        <p class="persona__note">
-          Eraldia viene de <em>eraldatu</em> —«transformar» en euskera— y de poner tu empresa al día.
-        </p>
-        <a href={url('/sobre-mi/')} class="persona__link">Sobre mí</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ -->
-<!-- Línea secundaria — pymes y despachos profesionales                 -->
-<!-- ================================================================ -->
-<section class="section">
-  <div class="container">
-    <div class="section__header reveal">
-      <h2 class="section__title">¿Tienes una pyme o un despacho?</h2>
-      <p class="section__subtitle">
-        La línea de automatización con precio cerrado sigue aquí: <a href={url('/para-pymes/')}>IA para pymes y despachos</a>.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ================================================================ -->
-<!-- Contact form — lead capture                                        -->
-<!-- ================================================================ -->
-<section class="section section--alt" id="contacto">
-  <div class="container container--narrow">
-    <div class="section__header">
-      <h2 class="section__title">Cuéntame dónde está tu empresa</h2>
-      <p class="section__subtitle">
-        Dos líneas bastan. Te respondo en menos de 24 horas laborables. Sin spam.
-      </p>
-    </div>
-
-    <form class="contact-form reveal" id="contact-form" action={url('/api/lead/')} method="POST" data-email={CONTACT_EMAIL}>
-      <input type="hidden" name="source" value="contacto">
-      <div class="contact-form__row">
-        <div class="contact-form__field">
-          <label for="cf-nombre" class="contact-form__label">Nombre</label>
-          <input type="text" id="cf-nombre" name="nombre" class="contact-form__input" required autocomplete="name">
+        <div>
+          <label for="cf-negocio">¿A qué se dedica tu empresa?</label>
+          <input id="cf-negocio" name="negocio">
         </div>
-        <div class="contact-form__field">
-          <label for="cf-email" class="contact-form__label">Email</label>
-          <input type="email" id="cf-email" name="email" class="contact-form__input" required autocomplete="email">
+        <div>
+          <label for="cf-mensaje">¿Qué te gustaría mejorar?</label>
+          <textarea id="cf-mensaje" name="mensaje" rows="4" required></textarea>
         </div>
-      </div>
-      <div class="contact-form__field">
-        <label for="cf-negocio" class="contact-form__label">¿A qué se dedica tu empresa?</label>
-        <input type="text" id="cf-negocio" name="negocio" class="contact-form__input" placeholder="Ej.: industria, distribución, servicios... y cuántas personas sois">
-      </div>
-      <div class="contact-form__field">
-        <label for="cf-mensaje" class="contact-form__label">¿Dónde estáis con la IA y qué te preocupa?</label>
-        <textarea id="cf-mensaje" name="mensaje" class="contact-form__textarea" rows="4" required placeholder="Ej.: cada departamento usa ChatGPT por su cuenta, tenemos pilotos que no despegan, dirección pide un plan..."></textarea>
-      </div>
-      {/* Honeypot anti-spam */}
-      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-      <button type="submit" class="btn btn--primary btn--lg contact-form__submit">Enviar y reservar mi llamada gratuita</button>
-      <p class="contact-form__note">Al enviar aceptas que use estos datos solo para responderte. Nada de newsletters sorpresa.</p>
-      <p class="contact-form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
-    </form>
-  </div>
-</section>
+        <input name="_gotcha" hidden tabindex="-1" autocomplete="off">
+        <button type="submit" class="consulting-button">Enviar consulta</button>
+        <p class="consulting-form__note">Usaré tus datos para responder a esta consulta.</p>
+        <p class="contact-form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+    </div>
+  </section>
 
-<script is:inline>
+  <script is:inline>
 (function () {
   var form = document.getElementById('contact-form');
   if (!form) return;
@@ -322,78 +142,9 @@ import { SITE_TITLE, SITE_DESCRIPTION, TAGLINE, CONTACT_EMAIL } from '../consts'
           feedback.classList.add('is-error');
           feedback.hidden = false;
         }
-        if (btn) { btn.disabled = false; btn.textContent = 'Enviar y reservar mi llamada gratuita'; }
+        if (btn) { btn.disabled = false; btn.textContent = 'Enviar consulta'; }
       });
   });
 })();
 </script>
-
-<!-- ================================================================ -->
-<!-- Motion (motion.dev): entrada del hero, contadores y parallax       -->
-<!-- ================================================================ -->
-<script>
-  import { animate, stagger, inView } from 'motion';
-
-  const easeOut = [0.16, 1, 0.3, 1];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // 1) Contadores de las cifras del hero — se disparan al entrar en pantalla.
-  //    Con reduced-motion se dejan tal cual (el HTML ya muestra el valor final).
-  document.querySelectorAll('.hero__stat-number[data-count]').forEach((el) => {
-    const to = parseFloat(el.dataset.count);
-    const suffix = el.dataset.suffix || '';
-    if (reduce || Number.isNaN(to)) return;
-    el.textContent = '0' + suffix;
-    inView(el, () => {
-      animate(0, to, {
-        duration: 1.4,
-        ease: easeOut,
-        onUpdate: (v) => { el.textContent = Math.round(v) + suffix; },
-      });
-    }, { amount: 0.6 });
-  });
-
-  // El resto solo se ejecuta si marcamos motion-ready (JS activo, sin reduced-motion).
-  if (document.documentElement.classList.contains('motion-ready')) {
-    // 2) Título palabra a palabra.
-    const title = document.querySelector('.hero__title');
-    if (title) {
-      const words = title.textContent.trim().split(/\s+/);
-      title.textContent = '';
-      words.forEach((w, i) => {
-        const span = document.createElement('span');
-        span.className = 'hero__word';
-        span.textContent = w;
-        title.appendChild(span);
-        if (i < words.length - 1) title.appendChild(document.createTextNode(' '));
-      });
-      title.style.opacity = '1';
-      animate(
-        '.hero__word',
-        { opacity: [0, 1], transform: ['translateY(28px)', 'translateY(0)'] },
-        { duration: 0.7, ease: easeOut, delay: stagger(0.05, { startDelay: 0.15 }) },
-      );
-    }
-
-    // La insignia solo se atenúa (su animación pulseBadge sigue con el scale).
-    const badge = document.querySelector('.hero__badge');
-    if (badge) {
-      animate(badge, { opacity: [0, 1] }, { duration: 0.6, ease: easeOut, delay: 0.1 });
-    }
-
-    // 3) Entrada escalonada del resto del bloque.
-    const seq = document.querySelectorAll(
-      '.hero__subtitle, .hero__actions, .hero__actions-note, .hero__stat',
-    );
-    if (seq.length) {
-      animate(
-        seq,
-        { opacity: [0, 1], transform: ['translateY(20px)', 'translateY(0)'] },
-        { duration: 0.7, ease: easeOut, delay: stagger(0.08, { startDelay: 0.35 }) },
-      );
-    }
-
-  }
-</script>
-
 </BaseLayout>

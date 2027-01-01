@@ -1,6 +1,7 @@
 ---
 import { url, BASE } from '../utils';
 import { SITE_TITLE, SITE_DESCRIPTION, TAGLINE, CONTACT_EMAIL, LINKEDIN_URL, AUTHOR, TWITTER_HANDLE, TWITTER_URL } from '../consts';
+import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
 import '../styles/style.scss';
 
 interface Props {
@@ -39,6 +40,7 @@ const sameAs = [LINKEDIN_URL, TWITTER_URL].filter(Boolean);
 const pathname = Astro.url.pathname;
 const currentPath = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
 const isServiciosActive = currentPath.startsWith('/servicios');
+const isConsultingPage = isHome || isServiciosActive;
 const isSobreMiActive = currentPath.startsWith('/sobre-mi');
 const isBlogActive = currentPath.startsWith('/blog');
 const isParaPymesActive =
@@ -46,9 +48,7 @@ const isParaPymesActive =
   currentPath.startsWith('/ia-para-') ||
   currentPath.startsWith('/diagnostico-express');
 
-// JSON-LD global: identifica la entidad Eraldia (consultoría de estrategia de
-// IA para medianas empresas, con línea de automatización para pymes) y a Gorka
-// como persona, para SEO/GEO. Una sola vez.
+// Datos estructurados de Eraldia y de su fundador.
 const siteUrl = new URL(url('/'), Astro.url).href;
 const orgSchema = {
   '@context': 'https://schema.org',
@@ -57,8 +57,7 @@ const orgSchema = {
       '@type': 'ProfessionalService',
       '@id': `${siteUrl}#eraldia`,
       name: SITE_TITLE,
-      description:
-        'Consultoría de estrategia de IA para medianas empresas en España: diagnóstico de madurez, diseño del sistema operativo de IA (AI OS) y acompañamiento estratégico. También automatización con IA para pymes y despachos. Sin humo.',
+      description: SITE_DESCRIPTION,
       url: siteUrl,
       email: CONTACT_EMAIL,
       address: {
@@ -78,12 +77,7 @@ const orgSchema = {
         { '@type': 'AdministrativeArea', name: 'Andalucía' },
         { '@type': 'Country', name: 'España' },
       ],
-      serviceType: [
-        'Estrategia de IA para medianas empresas',
-        'Diagnóstico de madurez en IA',
-        'Diseño de sistema operativo de IA (AI OS)',
-        'Automatización con IA para pymes y despachos',
-      ],
+      serviceType: SERVICE_AREA_IDS.map(id => SERVICE_AREAS[id].title),
       founder: { '@id': `${siteUrl}#gorka` },
       ...(sameAs.length ? { sameAs } : {}),
     },
@@ -91,7 +85,7 @@ const orgSchema = {
       '@type': 'Person',
       '@id': `${siteUrl}#gorka`,
       name: AUTHOR,
-      jobTitle: 'Consultor de estrategia de IA',
+      jobTitle: 'Consultor tecnológico',
       homeLocation: { '@type': 'Place', name: 'Bilbao, País Vasco' },
       worksFor: { '@id': `${siteUrl}#eraldia` },
       ...(sameAs.length ? { sameAs } : {}),
@@ -158,36 +152,75 @@ const currentYear = new Date().getFullYear();
   document.addEventListener("DOMContentLoaded",function(){if(!("IntersectionObserver"in window))return;document.querySelectorAll(".reveal").forEach(function(e){e.style.willChange="opacity,transform"});var o=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("is-visible"),o.unobserve(e.target))})},{threshold:0.15,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll(".reveal").forEach(function(e){o.observe(e)})});
   </script>
 </head>
-<body>
+<body class:list={[{ 'consulting-page': isConsultingPage }]}>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="page-wrapper">
 
     <!-- ================================================================ -->
     <!-- Header                                                            -->
     <!-- ================================================================ -->
-    <header class={`header${isHome ? ' header--on-hero' : ' header--light'}`}>
+    <header class:list={['header', isConsultingPage ? 'header--consulting' : 'header--light']}>
       <div class="container header__inner">
         <a href={url('/')} class="header__logo" aria-label="Eraldia">
           <span class="logo-wordmark" aria-hidden="true">eraldia</span>
         </a>
 
-        <input type="checkbox" id="nav-toggle" class="header__nav-toggle" aria-hidden="true">
-        <label for="nav-toggle" class="header__toggle-label" aria-label="Abrir o cerrar el menú">
-          <span class="header__toggle-bar"></span>
-          <span class="header__toggle-bar"></span>
-          <span class="header__toggle-bar"></span>
-        </label>
+        {isConsultingPage ? (
+          <button type="button" class="consulting-menu" aria-expanded="false" aria-controls="header-navigation" hidden>Menú</button>
+        ) : (
+          <>
+            <input type="checkbox" id="nav-toggle" class="header__nav-toggle" aria-hidden="true">
+            <label for="nav-toggle" class="header__toggle-label" aria-label="Abrir o cerrar el menú">
+              <span class="header__toggle-bar"></span>
+              <span class="header__toggle-bar"></span>
+              <span class="header__toggle-bar"></span>
+            </label>
+          </>
+        )}
 
-        <nav class="header__nav" aria-label="Navegación principal">
+        <nav class="header__nav" id="header-navigation" aria-label="Navegación principal">
           <a href={url('/servicios/')} class={`header__nav-link${isServiciosActive ? ' header__nav-link--active' : ''}`}>Servicios</a>
-          <a href={url('/servicios/sistema-operativo-ia/')} class="header__nav-link">El AI OS</a>
           <a href={url('/para-pymes/')} class={`header__nav-link${isParaPymesActive ? ' header__nav-link--active' : ''}`}>Para pymes</a>
           <a href={url('/sobre-mi/')} class={`header__nav-link${isSobreMiActive ? ' header__nav-link--active' : ''}`}>Sobre mí</a>
           <a href={url('/blog/')} class={`header__nav-link${isBlogActive ? ' header__nav-link--active' : ''}`}>Blog</a>
-          <a href={url('/#contacto')} class="header__nav-link">Contacto</a>
+          <a href={url('/#contacto')} class:list={[isConsultingPage ? 'consulting-button' : 'header__nav-link']}>
+            Contacto{isConsultingPage && <span aria-hidden="true">→</span>}
+          </a>
         </nav>
       </div>
     </header>
+
+    {isConsultingPage && (
+      <script is:inline>
+        (() => {
+          const menu = document.querySelector('.consulting-menu');
+          const nav = document.getElementById('header-navigation');
+          const mobile = matchMedia('(max-width: 767px)');
+          const setOpen = (open) => {
+            menu.setAttribute('aria-expanded', String(open));
+            nav.hidden = !open;
+          };
+
+          const updateMenu = () => {
+            menu.hidden = !mobile.matches;
+            setOpen(!mobile.matches);
+          };
+
+          updateMenu();
+          mobile.addEventListener('change', updateMenu);
+          menu.addEventListener('click', () => setOpen(nav.hidden));
+          nav.addEventListener('click', (event) => {
+            if (mobile.matches && event.target.closest('a')) setOpen(false);
+          });
+          menu.closest('header').addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && mobile.matches && !nav.hidden) {
+              setOpen(false);
+              menu.focus();
+            }
+          });
+        })();
+      </script>
+    )}
 
     <!-- ================================================================ -->
     <!-- Main Content                                                      -->
@@ -212,10 +245,9 @@ const currentYear = new Date().getFullYear();
             <div class="footer__nav-group">
               <div class="footer__nav-title">Servicios</div>
               <ul class="footer__nav-list">
-                <li><a href={url('/servicios/')} class="footer__nav-link">Todos los servicios</a></li>
-                <li><a href={url('/servicios/diagnostico-madurez-ia/')} class="footer__nav-link">Diagnóstico de madurez en IA</a></li>
-                <li><a href={url('/servicios/sistema-operativo-ia/')} class="footer__nav-link">Sistema operativo de IA</a></li>
-                <li><a href={url('/servicios/acompanamiento-estrategico/')} class="footer__nav-link">Acompañamiento estratégico</a></li>
+                {SERVICE_AREA_IDS.map(id => (
+                  <li><a href={url(`/servicios/#${id}`)} class="footer__nav-link">{SERVICE_AREAS[id].title}</a></li>
+                ))}
               </ul>
             </div>
 
