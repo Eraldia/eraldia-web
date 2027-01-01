@@ -1,0 +1,22 @@
+---
+// Trama de símbolos enteros, tono sobre tono. Como mucho, uno a color (`full`).
+import { piecesAt } from '../pieces';
+interface Props { cols: number; rows: number; full?: number }
+const { cols, rows, full } = Astro.props;
+const STEP = 116;
+const symbols = Array.from({ length: cols * rows }, (_, i) => ({
+  pieces: piecesAt((i % cols) * STEP, Math.floor(i / cols) * STEP),
+  color: i === full,
+}));
+const join = (list: typeof symbols) => ({
+  base: list.flatMap(s => s.pieces.slice(0, 3)).join(''),
+  turn: list.map(s => s.pieces[3]).join(''),
+});
+const tone = join(symbols.filter(s => !s.color));
+const color = join(symbols.filter(s => s.color));
+---
+<svg class="pattern" viewBox={`0 0 ${cols * STEP - 16} ${rows * STEP - 16}`} aria-hidden="true">
+  <path class="pattern__base" d={tone.base}/>
+  <path class="pattern__turn" d={tone.turn}/>
+  {full !== undefined && <><path class="pattern__base-color" d={color.base}/><path class="pattern__turn-color" d={color.turn}/></>}
+</svg>

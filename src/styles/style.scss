@@ -1,19 +1,7 @@
-// ==========================================================================
-// Eraldia — Main Stylesheet Entry Point
-// ==========================================================================
-// Astro compila este archivo desde src/styles/ via el layout BaseLayout.astro
-// Import order matters: variables first, then reset, then building up.
+// Eraldia: punto de entrada de los estilos. Lo importa BaseLayout.astro.
 
 @import "variables";
-@import "reset";
-@import "typography";
+@import "base";
 @import "layout";
 @import "components";
-@import "animations";
-@import "blog";
-@import "services";
-@import "diagnostico";
-@import "playbook";
-@import "prorrata";
-@import "responsive";
-@import "consulting";
+@import "pages";

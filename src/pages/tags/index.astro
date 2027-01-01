@@ -1,6 +1,7 @@
 ---
 import { url } from '../../utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('blog');
@@ -17,26 +18,18 @@ const tags = [...tagMap.entries()].sort((a, b) => a[0].localeCompare(b[0], 'es')
 
 <BaseLayout title="Etiquetas" description="Todos los artículos del blog organizados por etiqueta.">
 
-<div class="page-header">
-  <div class="container">
-    <h1 class="page-header__title">Etiquetas</h1>
-  </div>
-</div>
+<PageHeader title="Etiquetas" crumbs={[{ name: 'Blog', href: '/blog/' }]} />
 
-<section class="section">
-  <div class="container container--narrow">
+<section class="section claro">
+  <div class="container">
     {tags.length > 0 ? (
-      <div class="tags" style="gap: 0.75rem; flex-wrap: wrap; display: flex;">
+      <div class="tags">
         {tags.map(([tag, count]) => (
-          <a href={url(`/tags/${tag}/`)} class="tag" style="font-size: 1rem; padding: 0.5rem 1rem;">
-            {tag} <small style="opacity: 0.65;">({count})</small>
-          </a>
+          <a href={url(`/tags/${tag}/`)} class="tag">{tag} <small>{count}</small></a>
         ))}
       </div>
     ) : (
-      <div class="empty-state">
-        <p class="empty-state__text">No hay etiquetas todavía.</p>
-      </div>
+      <p>No hay etiquetas todavía.</p>
     )}
   </div>
 </section>

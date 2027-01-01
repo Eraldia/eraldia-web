@@ -3,8 +3,9 @@ import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE_DESCRIPTION, CONTACT_EMAIL } from '../consts';
 import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
-import AreaIcon from '../components/AreaIcon.astro';
+import AreaPiece from '../components/AreaPiece.astro';
 import Arrow from '../components/Arrow.astro';
+import Pattern from '../components/Pattern.astro';
 
 const slides = [
   {
@@ -29,46 +30,67 @@ const slides = [
 ---
 
 <BaseLayout description={SITE_DESCRIPTION} isHome={true}>
-  <section class="consulting-hero" aria-label="Consultoría de Eraldia" aria-roledescription="carrusel">
-    <div aria-live="polite">
-      {slides.map(({ image, label, first, second, text, href, action }, index) => {
-        const Heading = index === 0 ? 'h1' : 'h2';
-        return (
-          <div class="consulting-slide" hidden={index !== 0}>
-            <img src={url(`/images/editorial/${image}.webp`)} alt="" fetchpriority={index === 0 ? 'high' : 'low'} />
-            <div class="container">
-              <div class="eyebrow">{label}</div>
-              <Heading class="hero-title">{first}<br/>{second}<span>.</span></Heading>
-              <p>{text}</p>
-              <div class="consulting-actions">
-                <a class="consulting-button" href={href.startsWith('#') ? href : url(href)}>{action} <Arrow /></a>
-                <a class="hero-more" href="#areas">Ver servicios <Arrow direction="down" /></a>
+  <section class="hero" aria-label="Consultoría de Eraldia" aria-roledescription="carrusel">
+    <div class="container">
+      <div class="hero__copy">
+        <div class="hero__slides" aria-live="polite">
+          {slides.map(({ label, first, second, text, href, action }, index) => {
+            const Heading = index === 0 ? 'h1' : 'h2';
+            return (
+              <div class="hero__slide" hidden={index !== 0}>
+                <p class="nota">{label}</p>
+                <Heading class="hero__title">{first}<br/>{second}</Heading>
+                <p>{text}</p>
+                <div class="actions">
+                  <a class="btn" href={href.startsWith('#') ? href : url(href)}>{action} <Arrow /></a>
+                  <a class="btn btn--second" href="#areas">Ver servicios <Arrow direction="down" /></a>
+                </div>
               </div>
-            </div>
+            );
+          })}
+        </div>
+        <div class="hero__pager" hidden>
+          <div class="hero__count" aria-hidden="true">
+            <span id="slide-number">1</span>
+            <div class="hero__track"><div></div></div>
+            <span>{slides.length}</span>
           </div>
-        );
-      })}
-    </div>
-    <div class="container hero-pager" hidden>
-      <div class="hero-count" aria-hidden="true">
-        <span id="slide-number">01</span>
-        <div class="hero-track"><div></div></div>
-        <span>{String(slides.length).padStart(2, '0')}</span>
+          <button type="button" aria-label="Anterior"><Arrow direction="left" /></button>
+          <button type="button" aria-label="Siguiente"><Arrow /></button>
+        </div>
       </div>
-      <button type="button" aria-label="Anterior"><Arrow direction="left" /></button>
-      <button type="button" aria-label="Siguiente"><Arrow direction="right" /></button>
+      <figure class="hero__figure">
+        <div class="hero__symbol">
+          {slides.map(({ image }, index) => (
+            <img
+              class:list={{ 'is-active': index === 0 }}
+              src={url(`/images/editorial/${image}.webp`)}
+              alt=""
+              fetchpriority={index === 0 ? 'high' : 'auto'}
+            />
+          ))}
+          <span class="hero__turn"></span>
+        </div>
+        <figcaption class="nota">Imágenes de archivo</figcaption>
+      </figure>
     </div>
   </section>
   <script>
-    const slides = document.querySelectorAll<HTMLElement>('.consulting-slide');
-    const pager = document.querySelector<HTMLElement>('.hero-pager')!;
+    const slides = document.querySelectorAll<HTMLElement>('.hero__slide');
+    const photos = document.querySelectorAll('.hero__symbol img');
+    const piece = document.querySelector<HTMLElement>('.hero__turn')!;
+    const pager = document.querySelector<HTMLElement>('.hero__pager')!;
     const [prev, next] = pager.querySelectorAll('button');
     let index = 0;
+    let turns = 0;
     function move(step: number) {
-      slides[index].hidden = true;
       index = (index + step + slides.length) % slides.length;
-      slides[index].hidden = false;
-      pager.querySelector('#slide-number')!.textContent = String(index + 1).padStart(2, '0');
+      slides.forEach((slide, i) => { slide.hidden = i !== index; });
+      photos.forEach((photo, i) => photo.classList.toggle('is-active', i === index));
+      // La cuarta pieza da una vuelta con cada mensaje y vuelve a su sitio.
+      turns += step;
+      piece.style.rotate = `${turns * 360}deg`;
+      pager.querySelector('#slide-number')!.textContent = String(index + 1);
       pager.style.setProperty('--progress', `${100 * (index + 1) / slides.length}%`);
     }
     prev.addEventListener('click', () => move(-1));
@@ -76,85 +98,93 @@ const slides = [
     pager.hidden = false;
   </script>
 
-  <nav class="container consulting-areas" id="areas" aria-label="Áreas de consultoría">
-    {SERVICE_AREA_IDS.map(id => (
-      <a href={url(`/servicios/#${id}`)}>
-        <div class="area-head"><AreaIcon area={id} /><Arrow /></div>
-        <strong>{SERVICE_AREAS[id].title}</strong>
-        <span>{SERVICE_AREAS[id].description}</span>
-      </a>
-    ))}
-  </nav>
+  <section class="section claro" id="areas" aria-label="Áreas de consultoría">
+    <div class="container">
+      <nav class="areas" aria-label="Áreas de consultoría">
+        {SERVICE_AREA_IDS.map(id => (
+          <a class="areas__item" href={url(`/servicios/#${id}`)}>
+            <AreaPiece area={id} /><Arrow />
+            <strong class="list__title">{SERVICE_AREAS[id].title}</strong>
+            <span class="list__text">{SERVICE_AREAS[id].description}</span>
+          </a>
+        ))}
+      </nav>
 
-  <section class="consulting-method" id="metodo" aria-labelledby="method-title">
-    <div class="container consulting-method__inner">
-      <div>
-        <div class="eyebrow">Cómo trabajamos</div>
-        <h2 id="method-title">De la primera idea a la puesta en marcha</h2>
-        <p>Empezamos por una tarea que frena a tu equipo y medimos juntos el efecto de cada cambio.</p>
-        <dl>
-          <div>
-            <dt>Diagnóstico</dt>
-            <dd>Revisamos tu situación y elegimos qué merece la pena mejorar primero.</dd>
-          </div>
-          <div>
-            <dt>Plan</dt>
-            <dd>Acordamos por escrito el alcance y cómo medir el resultado.</dd>
-          </div>
-          <div>
-            <dt>Implantación</dt>
-            <dd>Ponemos en marcha las mejoras y comprobamos qué ha cambiado.</dd>
-          </div>
-        </dl>
-        <a class="consulting-link" href={url('/sobre-mi/')}>Nuestro equipo <span aria-hidden="true">→</span></a>
+      <div class="method" id="metodo">
+        <div class="method__text">
+          <h2>De la primera idea a la puesta en marcha</h2>
+          <p>Empezamos por una tarea que frena a tu equipo y medimos juntos el efecto de cada cambio.</p>
+          <dl class="list steps">
+            <div class="steps__item">
+              <dt>Diagnóstico</dt>
+              <dd>Revisamos tu situación y elegimos qué merece la pena mejorar primero.</dd>
+            </div>
+            <div class="steps__item">
+              <dt>Plan</dt>
+              <dd>Acordamos por escrito el alcance y cómo medir el resultado.</dd>
+            </div>
+            <div class="steps__item">
+              <dt>Implantación</dt>
+              <dd>Ponemos en marcha las mejoras y comprobamos qué ha cambiado.</dd>
+            </div>
+          </dl>
+          <a class="link" href={url('/sobre-mi/')}>Conoce al equipo <Arrow /></a>
+        </div>
+        <figure class="photo method__photo">
+          <img
+            src={url('/images/editorial/reunion-de-trabajo.webp')}
+            alt="Varias personas comparten ideas alrededor de una mesa con portátiles"
+            width="1200"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          >
+          <figcaption class="nota">Imagen de archivo</figcaption>
+        </figure>
       </div>
-      <figure class="consulting-photo">
-        <img
-          src={url('/images/editorial/reunion-de-trabajo.webp')}
-          alt="Varias personas comparten ideas alrededor de una mesa con portátiles"
-          width="1200"
-          height="800"
-          loading="lazy"
-          decoding="async"
-        >
-        <figcaption>Imagen de archivo</figcaption>
-      </figure>
     </div>
   </section>
 
-  <section class="consulting-contact" id="contacto" aria-labelledby="contact-title">
-    <div class="container consulting-contact__inner">
-      <div>
-        <div class="eyebrow">Contacto</div>
+  <section class="statement bosque">
+    <Pattern cols={4} rows={4} full={9} />
+    <div class="container">
+      <p class="statement__text">Cambiar una pieza basta para que cambie el conjunto.</p>
+      <p>Es lo que significa <em lang="eu">eraldatu</em>, «transformar» en euskera. Cambiamos la pieza que toca, sin rehacer la empresa entera.</p>
+    </div>
+  </section>
+
+  <section class="section contact" id="contacto" aria-labelledby="contact-title">
+    <div class="container split">
+      <div class="split__text">
         <h2 id="contact-title">Cuéntanos tu reto</h2>
         <p>En una primera conversación gratuita de 30 minutos revisamos tu situación y vemos por dónde tiene sentido empezar.</p>
-        <a class="consulting-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        <a class="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </div>
 
-      <form class="consulting-form" id="contact-form" action={url('/api/lead/')} method="POST" data-email={CONTACT_EMAIL}>
+      <form class="form" id="contact-form" action={url('/api/lead/')} method="POST" data-email={CONTACT_EMAIL}>
         <input type="hidden" name="source" value="contacto">
-        <div class="consulting-form__row">
+        <div class="form__row">
           <div>
-            <label for="cf-nombre">Nombre</label>
-            <input id="cf-nombre" name="nombre" required autocomplete="name">
+            <label class="form__label" for="cf-nombre">Nombre</label>
+            <input class="form__input" id="cf-nombre" name="nombre" required autocomplete="name">
           </div>
           <div>
-            <label for="cf-email">Correo electrónico</label>
-            <input type="email" id="cf-email" name="email" required autocomplete="email">
+            <label class="form__label" for="cf-email">Correo electrónico</label>
+            <input class="form__input" type="email" id="cf-email" name="email" required autocomplete="email">
           </div>
         </div>
         <div>
-          <label for="cf-negocio">Empresa (opcional)</label>
-          <input id="cf-negocio" name="negocio" autocomplete="organization">
+          <label class="form__label" for="cf-negocio">Empresa (opcional)</label>
+          <input class="form__input" id="cf-negocio" name="negocio" autocomplete="organization">
         </div>
         <div>
-          <label for="cf-mensaje">¿Qué te gustaría mejorar?</label>
-          <textarea id="cf-mensaje" name="mensaje" rows="4" required></textarea>
+          <label class="form__label" for="cf-mensaje">¿Qué te gustaría mejorar?</label>
+          <textarea class="form__input" id="cf-mensaje" name="mensaje" rows="4" required></textarea>
         </div>
         <input name="_gotcha" hidden tabindex="-1" autocomplete="off">
-        <button type="submit" class="consulting-button">Enviar consulta</button>
-        <p class="consulting-form__note">Usaremos tus datos para responder a esta consulta.</p>
-        <p class="contact-form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
+        <button type="submit" class="btn">Enviar consulta</button>
+        <p class="nota">Usaremos tus datos para responder a esta consulta.</p>
+        <p class="form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
   </section>
@@ -169,7 +199,7 @@ const slides = [
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
-    if (feedback) { feedback.hidden = true; feedback.className = 'contact-form__feedback'; }
+    if (feedback) { feedback.hidden = true; feedback.className = 'form__feedback'; }
 
     fetch(form.action, {
       method: 'POST',
@@ -181,11 +211,11 @@ const slides = [
         if (data && data.ok) {
           form.reset();
           if (feedback) {
-            feedback.textContent = '¡Recibido! Te responderemos en menos de 24 horas laborables.';
+            feedback.textContent = 'Recibido. Te responderemos en menos de 24 horas laborables.';
             feedback.classList.add('is-success');
             feedback.hidden = false;
           }
-          if (btn) btn.textContent = 'Enviado ✓';
+          if (btn) btn.textContent = 'Enviado';
         } else {
           throw new Error((data && data.error) || 'Error');
         }

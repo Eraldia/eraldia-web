@@ -4,10 +4,10 @@
 
 ## Áreas de consultoría
 
-- [Tecnología](https://eraldia.com/servicios/consultoria-tecnologica/). Seleccionamos herramientas, conectamos aplicaciones y revisamos costes.
+- [Ciberseguridad](https://eraldia.com/servicios/ciberseguridad/). Revisamos accesos, copias de seguridad y planes de recuperación.
 - [Transformación digital](https://eraldia.com/servicios/transformacion-digital/). Identificamos tareas repetitivas y automatizamos procesos.
 - [Inteligencia artificial](https://eraldia.com/servicios/#ia). Definimos una estrategia, probamos casos de uso y formamos al equipo.
-- [Ciberseguridad](https://eraldia.com/servicios/ciberseguridad/). Revisamos accesos, copias de seguridad y planes de recuperación.
+- [Strategy](https://eraldia.com/servicios/consultoria-tecnologica/). Seleccionamos herramientas, conectamos aplicaciones y revisamos costes.
 
 ## Cómo trabajamos
 

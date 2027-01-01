@@ -1,6 +1,7 @@
 ---
-const { direction = 'up-right' } = Astro.props;
+interface Props { direction?: 'right' | 'up-right' | 'down' | 'left' }
+const { direction = 'right' } = Astro.props;
 ---
-<svg class={`arrow arrow--${direction}`} width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-  <path d="M4 12h16m-7-7 7 7-7 7"/>
+<svg class={`arrow arrow--${direction}`} width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+  <path d="M2 10h15M11 4l6 6-6 6"/>
 </svg>

@@ -1,65 +1,40 @@
 ---
-import { url } from '../../utils';
+import { url, formatDate } from '../../utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Arrow from '../../components/Arrow.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import Pattern from '../../components/Pattern.astro';
+import PostList from '../../components/PostList.astro';
 import { getCollection } from 'astro:content';
 
 const posts = await getCollection('blog');
 posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const [latest, ...rest] = posts;
 
 const title = 'Blog';
 const description = 'Guías para elegir tecnología, automatizar procesos y usar la inteligencia artificial con seguridad.';
-
-function formatDate(date: Date) {
-  return date.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' });
-}
 ---
 
 <BaseLayout title={title} description={description}>
 
-<div class="page-header">
+<PageHeader title={title} description={description} />
+
+<section class="section claro">
   <div class="container">
-    <h1 class="page-header__title">Blog</h1>
-    <p class="page-header__desc">{description}</p>
-  </div>
-</div>
-
-<section class="blog-listing">
-  <div class="container">
-
-    {posts.length > 0 ? (
-      <div class="blog-grid">
-        {posts.map(post => (
-          <a href={url(`/blog/${post.slug}/`)} class="blog-card">
-            <div class="blog-card__body">
-              <div class="blog-card__meta">
-                {post.data.date && (
-                  <span class="blog-card__date">{formatDate(post.data.date)}</span>
-                )}
-              </div>
-
-              <h2 class="blog-card__title">{post.data.title}</h2>
-
-              {post.data.description && (
-                <p class="blog-card__desc">{post.data.description}</p>
-              )}
-
-              {post.data.tags && post.data.tags.length > 0 && (
-                <div class="blog-card__tags">
-                  {post.data.tags.map(tag => (
-                    <span class="tag">{tag}</span>
-                  ))}
-                </div>
-              )}
-            </div>
-          </a>
-        ))}
-      </div>
+    {latest ? (
+      <>
+        <a class="post-lead bosque" href={url(`/blog/${latest.slug}/`)}>
+          <Pattern cols={3} rows={4} full={4} />
+          <span class="nota">{formatDate(latest.data.date)}</span>
+          <h2>{latest.data.title}</h2>
+          {latest.data.description && <p>{latest.data.description}</p>}
+          <Arrow />
+        </a>
+        <PostList posts={rest} />
+      </>
     ) : (
-      <div class="empty-state">
-        <p class="empty-state__text">Todavía no hay artículos. Vuelve pronto.</p>
-      </div>
+      <p>Todavía no hay artículos. Vuelve pronto.</p>
     )}
-
   </div>
 </section>
 

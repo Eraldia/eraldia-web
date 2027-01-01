@@ -1,0 +1,21 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Arrow from './Arrow.astro';
+import { url, formatDate } from '../utils';
+interface Props { posts: CollectionEntry<'blog'>[] }
+const { posts } = Astro.props;
+---
+<ul class="list" role="list">
+  {posts.map(post => (
+    <li>
+      <a class="list__link post-row" href={url(`/blog/${post.slug}/`)}>
+        <span class="nota">{formatDate(post.data.date)}</span>
+        <span>
+          <strong class="list__title">{post.data.title}</strong>
+          {post.data.description && <span class="list__text">{post.data.description}</span>}
+        </span>
+        <Arrow />
+      </a>
+    </li>
+  ))}
+</ul>

@@ -169,16 +169,16 @@ async function notifyByEmail(apiKey: string, lead: Lead): Promise<void> {
   const rows = FIELDS.filter((f) => lead[f])
     .map(
       (f) =>
-        `<tr><td style="padding:4px 12px 4px 0;color:#6b6256;vertical-align:top;white-space:nowrap;">${LABELS[f]}</td>` +
-        `<td style="padding:4px 0;color:#15120e;">${escapeHtml(lead[f] as string)}</td></tr>`,
+        `<tr><td style="padding:4px 12px 4px 0;color:#4c6158;vertical-align:top;white-space:nowrap;">${LABELS[f]}</td>` +
+        `<td style="padding:4px 0;color:#0e231c;">${escapeHtml(lead[f] as string)}</td></tr>`,
     )
     .join('');
 
   const html =
-    `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.5;color:#15120e;">` +
+    `<div style="font-family:Inter,Arial,sans-serif;font-size:15px;line-height:1.5;color:#0e231c;">` +
     `<p style="margin:0 0 16px;">Nuevo lead desde la web de Eraldia.</p>` +
     `<table style="border-collapse:collapse;">${rows}</table>` +
-    `<p style="margin:16px 0 0;color:#6b6256;">Responde directamente a este correo para contestar al lead.</p>` +
+    `<p style="margin:16px 0 0;color:#4c6158;">Responde directamente a este correo para contestar al lead.</p>` +
     `</div>`;
 
   const res = await fetch('https://api.resend.com/emails', {

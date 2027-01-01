@@ -1,6 +1,9 @@
 ---
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import Cta from '../components/Cta.astro';
+import PageHeader from '../components/PageHeader.astro';
 import { CONTACT_EMAIL } from '../consts';
 
 const title = 'Playbook de IA agéntica para empresas';
@@ -79,35 +82,42 @@ const faqSchema = {
 <!-- ================================================================ -->
 <!-- Cabecera                                                          -->
 <!-- ================================================================ -->
-<section class="pb-hero">
-  <div class="pb-hero__inner">
-    <span class="hero__badge">Guía gratuita · IA agéntica · 2026</span>
-    <h1 class="pb-hero__title">Playbook de IA agéntica para empresas</h1>
-    <p class="pb-hero__subtitle">
-      Pon agentes de IA a trabajar en tu negocio sin humo: qué proceso automatizar primero,
-      las buenas prácticas que de verdad importan y cómo no caer en lo que te venden a peso.
-    </p>
-    <div class="pb-hero__meta">
-      <span>Por <a href={url('/sobre-mi/')}>Gorka Alapont</a></span>
-      <span>·</span>
-      <span>Actualizado en {updatedLabel}</span>
-      <span>·</span>
-      <span>Lectura: 14 min</span>
-    </div>
-    <div class="hero__actions">
-      <a href="#agente-vs-chatbot" class="btn btn--primary btn--lg">Empezar a leer</a>
-      <a href="#kit" class="btn btn--outline-white btn--lg">Descargar el kit</a>
-    </div>
+<PageHeader
+  title="Playbook de IA agéntica para empresas"
+  description="Pon agentes de IA a trabajar en tu negocio sin humo: qué proceso automatizar primero, las buenas prácticas que de verdad importan y cómo no caer en lo que te venden a peso."
+  long
+>
+  <p class="meta">
+    <span>Por <a href={url('/sobre-mi/')}>Gorka Alapont</a></span>
+    <span>Actualizado en {updatedLabel}</span>
+    <span>Lectura: 14 min</span>
+  </p>
+  <div class="actions">
+    <a href="#agente-vs-chatbot" class="btn">Empezar a leer <Arrow direction="down" /></a>
+    <a href="#kit" class="btn btn--second">Descargar el kit</a>
   </div>
-</section>
+</PageHeader>
 
 <!-- ================================================================ -->
 <!-- Respuesta directa (GEO) + Índice                                  -->
 <!-- ================================================================ -->
-<section class="section">
-  <div class="container container--narrow">
-    <div class="pb-answer reveal">
-      <span class="pb-answer__label">En una frase</span>
+<section class="section claro">
+  <div class="container reading reading--first">
+    <nav class="reading__aside" aria-labelledby="toc-title">
+      <div>
+        <p class="aside__title" id="toc-title">Lo que vas a encontrar</p>
+        <ol class="list side-nav toc" role="list">
+          {toc.map((s) => (
+            <li><a href={`#${s.id}`}>{s.label}</a></li>
+          ))}
+          <li><a href="#kit">Kit descargable: checklist + plantillas</a></li>
+        </ol>
+      </div>
+    </nav>
+
+    <div>
+    <div class="answer">
+      <h2>En una frase</h2>
       <p>
         <strong>Un agente de IA es un programa que usa un modelo de lenguaje para hacer una tarea
         de principio a fin</strong> —entiende lo que le pides, decide los pasos, usa tus herramientas
@@ -121,32 +131,15 @@ const faqSchema = {
       </p>
     </div>
 
-    <div class="pb-toc reveal" style="margin-top: 2rem;">
-      <p class="pb-toc__title">Lo que vas a encontrar</p>
-      <ul class="pb-toc__list">
-        {toc.map((s) => (
-          <li><a href={`#${s.id}`}>{s.label}</a></li>
-        ))}
-        <li><a href="#kit">Kit descargable: checklist + plantillas</a></li>
-      </ul>
-    </div>
-  </div>
-</section>
+    <div class="prose">
 
-<!-- ================================================================ -->
-<!-- Cuerpo de la guía                                                 -->
-<!-- ================================================================ -->
-<section class="section section--alt">
-  <div class="container container--narrow">
-    <div class="pb-prose">
-
-      <h2 id="agente-vs-chatbot"><span class="pb-prose__num">01</span>Agente, chatbot o automatización: no es lo mismo</h2>
+      <h2 id="agente-vs-chatbot"><span class="prose__num">01</span>Agente, chatbot o automatización: no es lo mismo</h2>
       <p>
         Casi todo el «humo» de la IA nace de mezclar tres cosas distintas. Antes de invertir un euro,
         conviene saber cuál necesitas, porque cada una cuesta y rinde de forma muy diferente:
       </p>
-      <div class="pb-table-wrap">
-        <table class="pb-table">
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr><th>Tipo</th><th>Qué hace</th><th>Buen ejemplo en una empresa</th></tr>
           </thead>
@@ -174,20 +167,20 @@ const faqSchema = {
         automatización clásica. Eso es una buena noticia: es más barato, más fiable y se rompe menos.
       </p>
 
-      <h2 id="regla-de-oro"><span class="pb-prose__num">02</span>La regla de oro: no uses un agente si te basta un flujo</h2>
+      <h2 id="regla-de-oro"><span class="prose__num">02</span>La regla de oro: no uses un agente si te basta un flujo</h2>
       <p>
         Es la mejor práctica número uno de toda la industria de IA agéntica, y la que más dinero ahorra:
         <strong>empieza por el sistema más simple que resuelva el problema</strong> y solo sube de
         complejidad cuando el simple se quede corto. Un agente que «razona» es más potente, pero también
         más lento, más caro por uso, más difícil de predecir y más difícil de depurar cuando falla.
       </p>
-      <div class="pb-pullquote">
+      <div class="quote">
         Si la tarea siempre se hace igual, no necesitas inteligencia: necesitas un flujo.
         La IA agéntica solo gana cuando hay que interpretar o decidir.
       </div>
       <p>Una forma sencilla de decidir, de menos a más:</p>
-      <div class="pb-table-wrap">
-        <table class="pb-table">
+      <div class="table-wrap">
+        <table>
           <thead>
             <tr><th>¿Cómo es la tarea?</th><th>Qué usar</th></tr>
           </thead>
@@ -204,7 +197,7 @@ const faqSchema = {
         que llama a la IA solo en el punto donde de verdad hace falta criterio. Eso es lo barato y lo robusto.
       </p>
 
-      <h2 id="donde-empezar"><span class="pb-prose__num">03</span>Los 6 procesos donde la IA agéntica ya rinde</h2>
+      <h2 id="donde-empezar"><span class="prose__num">03</span>Los 6 procesos donde la IA agéntica ya rinde</h2>
       <p>
         No hace falta inventar nada exótico. Estos seis procesos se repiten en casi cualquier empresa y son
         los que antes devuelven la inversión, porque mezclan volumen, repetición y algo de criterio:
@@ -228,7 +221,7 @@ const faqSchema = {
         <a href={url('/diagnostico-express/')}>diagnóstico exprés (1 minuto)</a>.
       </p>
 
-      <h2 id="anatomia"><span class="pb-prose__num">04</span>Anatomía de un agente que funciona</h2>
+      <h2 id="anatomia"><span class="prose__num">04</span>Anatomía de un agente que funciona</h2>
       <p>
         Sin tecnicismos, un agente útil tiene cuatro piezas. Si falta cualquiera, falla o da miedo usarlo:
       </p>
@@ -248,73 +241,73 @@ const faqSchema = {
         «cerebro» que lo haga todo desde el día uno— es la receta del proyecto que no se termina nunca.
       </p>
 
-      <h2 id="buenas-practicas"><span class="pb-prose__num">05</span>Las 10 buenas prácticas de IA agéntica</h2>
+      <h2 id="buenas-practicas"><span class="prose__num">05</span>Las 10 buenas prácticas de IA agéntica</h2>
       <p>
         Estas son las prácticas que separan un proyecto que ahorra horas de uno que da problemas. Son las
         mismas que aplican los equipos serios de IA, traducidas a una empresa:
       </p>
-      <ol class="pb-practices">
-        <li class="pb-practice">
-          <p class="pb-practice__title">1. Empieza por un proceso pequeño y medible</p>
-          <p class="pb-practice__desc">Elige una tarea concreta y cuenta las horas que cuesta hoy. Si no puedes medir el antes, no podrás demostrar el después.</p>
+      <ol class="practices">
+        <li>
+          <h3>1. Empieza por un proceso pequeño y medible</h3>
+          <p>Elige una tarea concreta y cuenta las horas que cuesta hoy. Si no puedes medir el antes, no podrás demostrar el después.</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">2. Un agente, un trabajo</p>
-          <p class="pb-practice__desc">Alcance estrecho. Un agente que hace una cosa bien es fiable; uno que «hace de todo» se vuelve impredecible y nadie se fía de él.</p>
+        <li>
+          <h3>2. Un agente, un trabajo</h3>
+          <p>Alcance estrecho. Un agente que hace una cosa bien es fiable; uno que «hace de todo» se vuelve impredecible y nadie se fía de él.</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">3. Humano en el bucle donde importa</p>
-          <p class="pb-practice__desc">Las acciones con consecuencias (enviar, cobrar, borrar, prometer) pasan por una persona hasta que la confianza esté ganada.</p>
+        <li>
+          <h3>3. Humano en el bucle donde importa</h3>
+          <p>Las acciones con consecuencias (enviar, cobrar, borrar, prometer) pasan por una persona hasta que la confianza esté ganada.</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">4. Mide antes y después</p>
-          <p class="pb-practice__desc">Define qué es «bien» con ejemplos y revisa una muestra de resultados cada semana. Sin criterios de éxito no hay mejora, hay fe.</p>
+        <li>
+          <h3>4. Mide antes y después</h3>
+          <p>Define qué es «bien» con ejemplos y revisa una muestra de resultados cada semana. Sin criterios de éxito no hay mejora, hay fe.</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">5. Buenas instrucciones y ejemplos, no magia</p>
-          <p class="pb-practice__desc">El 80 % del resultado depende de instrucciones claras y de 3-4 ejemplos reales de cómo quieres que quede. Ahí se gana o se pierde.</p>
+        <li>
+          <h3>5. Buenas instrucciones y ejemplos, no magia</h3>
+          <p>El 80 % del resultado depende de instrucciones claras y de 3-4 ejemplos reales de cómo quieres que quede. Ahí se gana o se pierde.</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">6. Mínimo privilegio (y RGPD)</p>
-          <p class="pb-practice__desc">El agente accede solo a los datos que necesita para su tarea. Menos acceso es menos riesgo y más fácil de explicar a un cliente.</p>
+        <li>
+          <h3>6. Mínimo privilegio (y RGPD)</h3>
+          <p>El agente accede solo a los datos que necesita para su tarea. Menos acceso es menos riesgo y más fácil de explicar a un cliente.</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">7. Pon barreras y un tope de gasto</p>
-          <p class="pb-practice__desc">Define qué no puede hacer nunca y un límite de coste por uso. Un agente sin tope es una sorpresa esperando a pasar.</p>
+        <li>
+          <h3>7. Pon barreras y un tope de gasto</h3>
+          <p>Define qué no puede hacer nunca y un límite de coste por uso. Un agente sin tope es una sorpresa esperando a pasar.</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">8. Herramientas a tu nombre</p>
-          <p class="pb-practice__desc">Las cuentas y las llaves (Make, n8n, APIs de Claude o GPT) van a nombre de tu empresa. No dependas de que el consultor «tenga la suya».</p>
+        <li>
+          <h3>8. Herramientas a tu nombre</h3>
+          <p>Las cuentas y las llaves (Make, n8n, APIs de Claude o GPT) van a nombre de tu empresa. No dependas de que el consultor «tenga la suya».</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">9. Empieza asistido, automatiza al fiarte</p>
-          <p class="pb-practice__desc">Primero el agente propone y tú apruebas; cuando lleva semanas acertando, le sueltas la correa. La autonomía se gana, no se regala.</p>
+        <li>
+          <h3>9. Empieza asistido, automatiza al fiarte</h3>
+          <p>Primero el agente propone y tú apruebas; cuando lleva semanas acertando, le sueltas la correa. La autonomía se gana, no se regala.</p>
         </li>
-        <li class="pb-practice">
-          <p class="pb-practice__title">10. Ten un plan para cuando se equivoca</p>
-          <p class="pb-practice__desc">Registro de lo que hace, aviso cuando duda y un camino claro para que un humano retome. No es «si» falla, es «cuándo».</p>
+        <li>
+          <h3>10. Ten un plan para cuando se equivoca</h3>
+          <p>Registro de lo que hace, aviso cuando duda y un camino claro para que un humano retome. No es «si» falla, es «cuándo».</p>
         </li>
       </ol>
 
-      <h2 id="humo"><span class="pb-prose__num">06</span>Banderas rojas: cómo detectar el humo</h2>
+      <h2 id="humo"><span class="prose__num">06</span>Banderas rojas: cómo detectar el humo</h2>
       <p>
         El sector está lleno de quien vende IA como si fuera magia. Estas son las señales de que te están
         vendiendo humo. Con una sola que aparezca, pregunta dos veces:
       </p>
-      <ul class="pb-flags">
-        <li class="pb-flag">Te prometen un porcentaje de ahorro («un 80 % menos») antes de mirar tus procesos.</li>
-        <li class="pb-flag">No hay alcance por escrito ni plazo: «lo vamos viendo sobre la marcha».</li>
-        <li class="pb-flag">Hablan de la herramienta de moda, pero no de qué proceso tuyo resuelve.</li>
-        <li class="pb-flag">Las cuentas y las llaves quedan a su nombre, y sin ellos no funciona nada.</li>
-        <li class="pb-flag">No proponen forma de medir si ha funcionado.</li>
-        <li class="pb-flag">Cobran por horas indefinidas en vez de por un resultado cerrado.</li>
+      <ul class="flags">
+        <li>Te prometen un porcentaje de ahorro («un 80 % menos») antes de mirar tus procesos.</li>
+        <li>No hay alcance por escrito ni plazo: «lo vamos viendo sobre la marcha».</li>
+        <li>Hablan de la herramienta de moda, pero no de qué proceso tuyo resuelve.</li>
+        <li>Las cuentas y las llaves quedan a su nombre, y sin ellos no funciona nada.</li>
+        <li>No proponen forma de medir si ha funcionado.</li>
+        <li>Cobran por horas indefinidas en vez de por un resultado cerrado.</li>
       </ul>
       <p>
         Lo contrario del humo es aburrido y tranquilizador: un proceso concreto, un precio cerrado, un
         plazo corto y una forma de medir el resultado.
       </p>
 
-      <h2 id="coste"><span class="pb-prose__num">07</span>Coste real y retorno (sin promesas mágicas)</h2>
+      <h2 id="coste"><span class="prose__num">07</span>Coste real y retorno (sin promesas mágicas)</h2>
       <p>
         Nadie honesto puede prometerte un porcentaje de ahorro sin ver tu negocio. Lo que sí puedes hacer
         es <strong>estimarlo tú mismo</strong> en cinco minutos, con esta cuenta:
@@ -336,7 +329,7 @@ const faqSchema = {
         acordamos según tu caso, sin sorpresas.
       </p>
 
-      <h2 id="rgpd"><span class="pb-prose__num">08</span>RGPD y tus datos: lo mínimo imprescindible</h2>
+      <h2 id="rgpd"><span class="prose__num">08</span>RGPD y tus datos: lo mínimo imprescindible</h2>
       <p>
         Meter IA con datos de clientes es seguro si cumples unas pocas cosas. No es opcional, pero tampoco
         es complicado:
@@ -355,7 +348,7 @@ const faqSchema = {
         misma: control sobre quién accede a qué, y por qué.
       </p>
 
-      <h2 id="plan-30-dias"><span class="pb-prose__num">09</span>Tu primer agente en 30 días</h2>
+      <h2 id="plan-30-dias"><span class="prose__num">09</span>Tu primer agente en 30 días</h2>
       <p>Un plan realista para una empresa que parte de cero, semana a semana:</p>
       <ul>
         <li><strong>Semana 1 — Elegir y medir.</strong> Escoge el proceso (el que más horas repetidas te come),
@@ -372,6 +365,7 @@ const faqSchema = {
         exactamente, cómo trabajamos en Eraldia.
       </p>
     </div>
+    </div>
   </div>
 </section>
 
@@ -379,56 +373,52 @@ const faqSchema = {
 <!-- Captación del kit (gancho de email)                               -->
 <!-- ================================================================ -->
 <section class="section" id="kit">
-  <div class="container container--narrow">
-    <div class="pb-capture reveal">
-      <div class="pb-capture__inner">
+  <div class="container split">
+    <div class="split__text">
+      <h2>Llévate el kit práctico</h2>
+      <p>
+        La teoría ya la tienes arriba, abierta y gratis. El kit es el atajo para aplicarla esta misma
+        semana, sin newsletters: solo el recurso.
+      </p>
+      <ul class="checks">
+        <li>Checklist «¿está mi proceso listo para un agente?»</li>
+        <li>Plantilla de brief para acotar la automatización</li>
+        <li>Plantilla de criterios de éxito y medición</li>
+        <li>Plantilla de barreras y supervisión</li>
+      </ul>
+    </div>
+
+    <div>
+      <form class="form" id="kit-form" action={url('/api/lead/')} method="POST" data-kit={url('/playbook/kit/')}>
+        <input type="hidden" name="source" value="playbook">
         <div>
-          <h2 class="pb-capture__title">Llévate el kit práctico</h2>
-          <p class="pb-capture__desc">
-            La teoría ya la tienes arriba, abierta y gratis. El kit es el atajo para aplicarla esta misma
-            semana, sin newsletters: solo el recurso.
-          </p>
-          <ul class="pb-capture__list">
-            <li>Checklist «¿está mi proceso listo para un agente?»</li>
-            <li>Plantilla de brief para acotar la automatización</li>
-            <li>Plantilla de criterios de éxito y medición</li>
-            <li>Plantilla de barreras y supervisión</li>
-          </ul>
+          <label class="form__label" for="kit-nombre">Nombre</label>
+          <input class="form__input" type="text" id="kit-nombre" name="nombre" required autocomplete="name">
         </div>
-
-        <div class="pb-capture__card">
-          <form class="pb-capture__form" id="kit-form" action={url('/api/lead/')} method="POST" data-kit={url('/playbook/kit/')}>
-            <input type="hidden" name="source" value="playbook">
-            <div class="pb-capture__field">
-              <label class="pb-capture__label" for="kit-nombre">Nombre</label>
-              <input class="pb-capture__input" type="text" id="kit-nombre" name="nombre" required autocomplete="name">
-            </div>
-            <div class="pb-capture__field">
-              <label class="pb-capture__label" for="kit-email">Email</label>
-              <input class="pb-capture__input" type="email" id="kit-email" name="email" required autocomplete="email">
-            </div>
-            <div class="pb-capture__field">
-              <label class="pb-capture__label" for="kit-empresa">Empresa (opcional)</label>
-              <input class="pb-capture__input" type="text" id="kit-empresa" name="negocio" autocomplete="organization">
-            </div>
-            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-            <button type="submit" class="btn btn--primary btn--full btn--lg">Acceder al kit</button>
-            <p class="pb-capture__note">Al enviar aceptas que usemos estos datos solo para responderte. Nada de spam.</p>
-            <p class="pb-capture__feedback" id="kit-feedback" role="status" aria-live="polite" hidden></p>
-          </form>
-
-          <div class="pb-capture__unlock" id="kit-unlock" hidden>
-            <p>¡Listo! Aquí tienes el kit. Ábrelo y guárdalo o imprímelo como PDF.</p>
-            <a class="btn btn--secondary btn--full" id="kit-link" href={url('/playbook/kit/')}>Abrir el kit práctico →</a>
-          </div>
-
-          <noscript>
-            <p class="pb-capture__note" style="margin-top:1rem;">
-              ¿Sin JavaScript? Puedes <a href={url('/playbook/kit/')}>abrir el kit directamente aquí</a>.
-            </p>
-          </noscript>
+        <div>
+          <label class="form__label" for="kit-email">Email</label>
+          <input class="form__input" type="email" id="kit-email" name="email" required autocomplete="email">
         </div>
+        <div>
+          <label class="form__label" for="kit-empresa">Empresa (opcional)</label>
+          <input class="form__input" type="text" id="kit-empresa" name="negocio" autocomplete="organization">
+        </div>
+        <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+        <button type="submit" class="btn">Acceder al kit</button>
+        <p class="nota">Al enviar aceptas que usemos estos datos solo para responderte. Nada de spam.</p>
+        <p class="form__feedback" id="kit-feedback" role="status" aria-live="polite" hidden></p>
+      </form>
+
+      <div class="form" id="kit-unlock" hidden>
+        <p>Listo. Aquí tienes el kit. Ábrelo y guárdalo o imprímelo como PDF.</p>
+        <a class="btn" id="kit-link" href={url('/playbook/kit/')}>Abrir el kit práctico <Arrow /></a>
       </div>
+
+      <noscript>
+        <p class="nota">
+          ¿Sin JavaScript? Puedes <a href={url('/playbook/kit/')}>abrir el kit directamente aquí</a>.
+        </p>
+      </noscript>
     </div>
   </div>
 </section>
@@ -436,12 +426,10 @@ const faqSchema = {
 <!-- ================================================================ -->
 <!-- FAQ                                                               -->
 <!-- ================================================================ -->
-<section class="section section--alt" id="faq">
-  <div class="container container--narrow">
-    <div class="section__header">
-      <h2 class="section__title">Preguntas frecuentes</h2>
-    </div>
-    <div class="faq__list">
+<section class="section claro" id="faq">
+  <div class="container split">
+    <h2>Preguntas frecuentes</h2>
+    <div class="list">
       {faqs.map((f) => (
         <details class="faq__item">
           <summary class="faq__question">{f.q}</summary>
@@ -455,23 +443,13 @@ const faqSchema = {
 <!-- ================================================================ -->
 <!-- CTA final                                                         -->
 <!-- ================================================================ -->
-<section class="section">
-  <div class="container">
-    <div class="cta cta--inline reveal" aria-label="Pide tu diagnóstico gratuito">
-      <div class="cta__inner">
-        <h2 class="cta__title">¿Quieres saber cuál es tu primer agente?</h2>
-        <p class="cta__desc">
-          Te leíste el playbook. El siguiente paso es 30 minutos, gratis: repasamos tu negocio y te diremos
-          con honestidad qué proceso automatizar primero y con qué retorno. Si la IA no te va a ayudar, también te lo diremos.
-        </p>
-        <div class="hero__actions">
-          <a href={url('/#contacto')} class="btn btn--outline-white btn--lg">Reservar mi llamada gratuita</a>
-          <a href={url('/diagnostico-express/')} class="btn btn--outline-white btn--lg">Diagnóstico exprés (1 min)</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+<Cta
+  title="¿Quieres saber cuál es tu primer agente?"
+  text="En 30 minutos, gratis, repasamos tu negocio y te decimos qué proceso automatizar primero. Si la IA no te va a ayudar, también te lo diremos."
+  action="Reserva tu llamada gratuita"
+>
+  <a href={url('/diagnostico-express/')} class="btn btn--second">Haz el diagnóstico exprés</a>
+</Cta>
 
 <script is:inline>
 (function () {
@@ -487,7 +465,7 @@ const faqSchema = {
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
-    if (feedback) { feedback.hidden = true; feedback.className = 'pb-capture__feedback'; }
+    if (feedback) { feedback.hidden = true; feedback.className = 'form__feedback'; }
 
     fetch(form.action, {
       method: 'POST',
@@ -500,7 +478,7 @@ const faqSchema = {
         form.hidden = true;
         if (unlock) unlock.hidden = false;
         if (feedback) {
-          feedback.textContent = '¡Recibido! Te escribiremos en menos de 24 horas laborables.';
+          feedback.textContent = 'Recibido. Te escribiremos en menos de 24 horas laborables.';
           feedback.classList.add('is-success');
           feedback.hidden = false;
         }

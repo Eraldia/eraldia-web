@@ -1,6 +1,7 @@
 ---
 import { url, BASE } from '../../utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
 // import { isAuthorized } from '../../lib/prorrata-auth';
 
 // Herramienta interna: no se prerenderiza (necesita el runtime del Worker) y no
@@ -22,38 +23,34 @@ const loginError = Astro.url.searchParams.get('error');
   noindex={true}
 >
 
+<PageHeader
+  title="Calculadora de prorrata de IVA"
+  description={authed
+    ? 'Sube las facturas (imágenes o PDF), el OCR precarga los importes y la exención, y revisas cada fila para calcular la prorrata general y especial.'
+    : 'Esta herramienta es de uso interno. Introduce la contraseña de acceso.'}
+  long
+/>
+
 {!authed && (
-  <section class="section section--alt">
-    <div class="container container--narrow">
-      <div class="section__header">
-        <span class="hero__badge">Herramienta interna · acceso restringido</span>
-        <h1 class="section__title">Calculadora de prorrata de IVA</h1>
-        <p class="section__subtitle">Esta herramienta es de uso interno. Introduce la contraseña de acceso.</p>
-      </div>
-      <form class="pro-login" method="POST" action={url('/api/prorrata-login/')}>
+  <section class="section claro">
+    <div class="container">
+      <form class="form pro-login" method="POST" action={url('/api/prorrata-login/')}>
         {loginError === 'config'
-          ? <p class="pro-login__error">No hay contraseña configurada en el servidor (PRORRATA_PASS).</p>
-          : loginError && <p class="pro-login__error">Contraseña incorrecta. Inténtalo de nuevo.</p>}
-        <label class="pro-login__label" for="password">Contraseña</label>
-        <input class="pro-login__input" id="password" name="password" type="password" autocomplete="current-password" required autofocus />
-        <button class="btn btn--primary" type="submit">Entrar</button>
+          ? <p class="form__feedback is-error">No hay contraseña configurada en el servidor (PRORRATA_PASS).</p>
+          : loginError && <p class="form__feedback is-error">Contraseña incorrecta. Inténtalo de nuevo.</p>}
+        <div>
+          <label class="form__label" for="password">Contraseña</label>
+          <input class="form__input" id="password" name="password" type="password" autocomplete="current-password" required autofocus />
+        </div>
+        <button class="btn" type="submit">Entrar</button>
       </form>
     </div>
   </section>
 )}
 
 {authed && (
-  <section class="section">
+  <section class="section claro">
     <div class="container">
-      <div class="section__header">
-        <span class="hero__badge">Herramienta interna</span>
-        <h1 class="section__title">Calculadora de prorrata de IVA</h1>
-        <p class="section__subtitle">
-          Sube las facturas (imágenes o PDF), el OCR precarga los importes y la exención,
-          y revisas cada fila para calcular la prorrata general y especial.
-        </p>
-      </div>
-
       <div class="pro" id="pro" data-base={BASE}>
 
         <!-- Zona de subida -->
@@ -85,27 +82,27 @@ const loginError = Astro.url.searchParams.get('error');
             <tbody id="pro-rows"></tbody>
           </table>
           <p class="pro__empty" id="pro-empty">Todavía no hay facturas. Sube alguna o añade una fila a mano.</p>
-          <button type="button" class="btn btn--outline pro__add" id="pro-add">+ Añadir fila a mano</button>
+          <button type="button" class="btn btn--second pro__add" id="pro-add">+ Añadir fila a mano</button>
         </div>
 
         <!-- Resultados -->
         <div class="pro__results" id="pro-results">
-          <h2 class="pro__results-title">Resultado</h2>
+          <h2>Resultado</h2>
           <div class="pro__grid">
             <div class="pro__card">
-              <span class="pro__card-label">Prorrata general</span>
+              <span>Prorrata general</span>
               <span class="pro__card-value" id="pro-pct">—</span>
-              <span class="pro__card-hint" id="pro-pct-hint">Sobre las facturas emitidas</span>
+              <span class="nota" id="pro-pct-hint">Sobre las facturas emitidas</span>
             </div>
             <div class="pro__card">
-              <span class="pro__card-label">Deducible por prorrata general</span>
+              <span>Deducible por prorrata general</span>
               <span class="pro__card-value" id="pro-ded-general">—</span>
-              <span class="pro__card-hint">IVA soportado × %</span>
+              <span class="nota">IVA soportado × %</span>
             </div>
             <div class="pro__card">
-              <span class="pro__card-label">Deducible por prorrata especial</span>
+              <span>Deducible por prorrata especial</span>
               <span class="pro__card-value" id="pro-ded-especial">—</span>
-              <span class="pro__card-hint">Según el uso de cada gasto</span>
+              <span class="nota">Según el uso de cada gasto</span>
             </div>
           </div>
           <p class="pro__reco" id="pro-reco"></p>
@@ -117,7 +114,7 @@ const loginError = Astro.url.searchParams.get('error');
             el % lo de uso común. La especial es obligatoria si su deducción es inferior en más de un 10 % a la
             general.</p>
           </div>
-          <button type="button" class="btn btn--outline" id="pro-csv">Descargar CSV</button>
+          <button type="button" class="btn btn--second" id="pro-csv">Descargar CSV</button>
         </div>
 
       </div>

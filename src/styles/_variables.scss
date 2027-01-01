@@ -1,110 +1,77 @@
 // ==========================================================================
-// Variables — Eraldia Brand System
+// Tokens del manual de marca de Eraldia
 // ==========================================================================
-// --------------------------------------------------------------------------
-// Colors
-// --------------------------------------------------------------------------
-$color-primary:    #006b59;
-$color-accent:     #137563;
-$color-dark:       #0a2026;
-$color-light:      #f2f7f6;
-$color-muted:      #52676a;
-$color-white:      #FFFFFF;
-$color-black:      #000000;
+// Una sola paleta en tres fondos: noche, bosque y claro. Cada fondo redefine los
+// mismos papeles (fondo, texto, filete, acción…) y los componentes solo usan papeles.
+// El manual y su tokens.json viven en el repositorio privado docs, en comercial/brand.
 
-// Tercer color de marca + variantes «bright» para fondos oscuros
-$color-sage:           #388371;
-$color-sage-bright:    #86d5bc;
-$color-primary-bright: #55ddac;
-$color-accent-bright:  #79f5c5;
-$color-surface-dark:   #122d33;
+:root {
+  --noche: #0e231c;
+  --bosque: #173b30;
+  --lima: #c6f16d;   // una acción o un dato por página; nunca sobre claro
+  --hueso: #f4f6ef;
+  --hoja: #26713f;
+  --salvia: #b3c7bc;
+  --piedra: #4c6158;
+  --niebla: #dbe3d8;
+  --linde: #3d5f52;
+  --ambar: #f0b84b;  // avisos
+  --teja: #b8482c;   // errores sobre claro
+  --teja-clara: #f0876a;
 
-// Derived colors
-$color-primary-dark:   darken($color-primary, 8%);
-$color-primary-light:  lighten($color-primary, 40%);
-$color-accent-dark:    darken($color-accent, 10%);
-$color-accent-light:   lighten($color-accent, 38%);
-$color-border:         #dae4e2;
-$color-text:           #11282d;
-$color-text-light:     #52646a;
-$color-bg-alt:         #edf5f2;
+  --font-titulares: 'Space Grotesk Variable', 'Space Grotesk', Inter, sans-serif;
+  --font-textos: 'Inter Variable', Inter, system-ui, sans-serif;
 
-// --------------------------------------------------------------------------
-// Typography
-// --------------------------------------------------------------------------
-$font-heading: 'Manrope Variable', sans-serif;
-$font-body:    'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-$font-logo:    'Manrope Variable', sans-serif;
-$font-code:    'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  --header: 88px;
+  --lado: clamp(1.25rem, 5vw, 5rem);
+  --ancho: 1400px;
+  --seccion: clamp(3.5rem, 8vw, 7.5rem);
+}
 
-$font-size-base:  1rem;
-$font-size-sm:    0.875rem;
-$font-size-xs:    0.75rem;
-$font-size-lg:    1.125rem;
-$font-size-xl:    1.25rem;
+:root, .noche, .bosque {
+  --fondo: var(--noche);
+  --panel: var(--bosque);
+  --texto: var(--hueso);
+  --texto-suave: var(--salvia);
+  --filete: var(--linde);
+  --borde-control: var(--salvia);
+  --accion: var(--lima);
+  --sobre-accion: var(--noche);
+  --enlace: var(--lima);
+  --error: var(--teja-clara);
+  --trama: var(--bosque);
+  --trama-giro: var(--linde);
+  color-scheme: dark;
+}
 
-$font-weight-normal:  400;
-$font-weight-medium:  500;
-$font-weight-semibold: 600;
-$font-weight-bold:    700;
-$font-weight-extrabold: 800;
+.bosque {
+  --fondo: var(--bosque);
+  --panel: var(--noche);
+  --trama: var(--noche);
+}
 
-$line-height-base:    1.6;
-$line-height-heading: 1.2;
-$line-height-tight:   1.3;
+.claro {
+  --fondo: var(--hueso);
+  --panel: var(--niebla);
+  --texto: var(--noche);
+  --texto-suave: var(--piedra);
+  --filete: #c3cfc5;
+  --borde-control: var(--piedra);
+  --accion: var(--noche);
+  --sobre-accion: var(--hueso);
+  --enlace: var(--hoja);
+  --error: var(--teja);
+  --trama: #c3cfc5;
+  --trama-giro: #c3cfc5;
+  color-scheme: light;
+}
 
-// --------------------------------------------------------------------------
-// Spacing Scale (8px base)
-// --------------------------------------------------------------------------
-$space-1:   0.25rem;
-$space-2:   0.5rem;
-$space-3:   0.75rem;
-$space-4:   1rem;
-$space-5:   1.5rem;
-$space-6:   2rem;
-$space-7:   2.5rem;
-$space-8:   3rem;
-$space-9:   4rem;
-$space-10:  5rem;
-$space-11:  6rem;
-$space-12:  8rem;
+.noche, .bosque, .claro {
+  color: var(--texto);
+  background-color: var(--fondo);
+}
 
-// --------------------------------------------------------------------------
-// Breakpoints (mobile-first)
-// --------------------------------------------------------------------------
-$bp-sm:   576px;
-$bp-md:   768px;
-$bp-lg:   992px;
-$bp-xl:   1200px;
-$bp-xxl:  1400px;
-
-// --------------------------------------------------------------------------
-// Layout
-// --------------------------------------------------------------------------
-$container-max:   1200px;
-$container-narrow: 800px;
-$container-wide:  1400px;
-
-$header-height: 72px;
-
-$border-radius-sm:  4px;
-$border-radius:     8px;
-$border-radius-lg:  12px;
-$border-radius-xl:  16px;
-$border-radius-full: 9999px;
-
-// --------------------------------------------------------------------------
-// Shadows
-// --------------------------------------------------------------------------
-$shadow-sm:    0 1px 3px rgba(0, 0, 0, 0.08);
-$shadow:       0 2px 8px rgba(0, 0, 0, 0.1);
-$shadow-md:    0 4px 16px rgba(0, 0, 0, 0.12);
-$shadow-lg:    0 8px 32px rgba(0, 0, 0, 0.14);
-$shadow-xl:    0 16px 48px rgba(0, 0, 0, 0.18);
-
-// --------------------------------------------------------------------------
-// Transitions
-// --------------------------------------------------------------------------
-$transition-fast:   150ms ease;
-$transition-base:   250ms ease;
-$transition-slow:   400ms ease;
+$bp-sm: 576px;
+$bp-md: 768px;
+$bp-nav: 900px;
+$bp-lg: 1040px;

@@ -1,0 +1,10 @@
+---
+// Cada área es una pieza del símbolo.
+import { SERVICE_AREA_IDS } from '../service-areas';
+import { piecesAt } from '../pieces';
+interface Props { area: (typeof SERVICE_AREA_IDS)[number] }
+const index = SERVICE_AREA_IDS.indexOf(Astro.props.area);
+---
+<svg class:list={['area-piece', { 'area-piece--turn': index === 3 }]} viewBox={`${(index % 2) * 52} ${index > 1 ? 52 : 0} 48 48`} aria-hidden="true">
+  <path d={piecesAt(0, 0)[index]}/>
+</svg>

@@ -1,0 +1,44 @@
+---
+import Pattern from './Pattern.astro';
+import { url } from '../utils';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Migas de pan sin la página actual; «Inicio» se añade sola. */
+  crumbs?: { name: string; href: string }[];
+  /** Nombre de la página actual en las migas, si no es el título. */
+  current?: string;
+  /** Títulos largos: bajan de «portada» a «título» en la escala del manual. */
+  long?: boolean;
+  /** Trama sin símbolo a color, cuando el contenido pasa por encima. */
+  plain?: boolean;
+}
+
+const { title, description, crumbs, current = title, long = false, plain = false } = Astro.props;
+const trail = crumbs && [{ name: 'Inicio', href: '/' }, ...crumbs];
+---
+<div class:list={['page-header', { 'page-header--long': long }]}>
+  <Pattern cols={4} rows={4} full={plain ? undefined : 1} />
+  <div class="container">
+    {trail && (
+      <nav class="breadcrumb" aria-label="Migas de pan">
+        <ol class="breadcrumb__list" role="list" itemscope itemtype="https://schema.org/BreadcrumbList">
+          {trail.map(({ name, href }, i) => (
+            <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem">
+              <a href={url(href)} itemprop="item"><span itemprop="name">{name}</span></a>
+              <meta itemprop="position" content={String(i + 1)}>
+            </li>
+          ))}
+          <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem" aria-current="page">
+            <span itemprop="name">{current}</span>
+            <meta itemprop="position" content={String(trail.length + 1)}>
+          </li>
+        </ol>
+      </nav>
+    )}
+    <h1 class="page-header__title">{title}</h1>
+    {description && <p class="page-header__desc">{description}</p>}
+    <slot />
+  </div>
+</div>

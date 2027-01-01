@@ -88,16 +88,23 @@ Detalle en [`docs/PIPELINE-CONTENIDOS.md`](docs/PIPELINE-CONTENIDOS.md).
 
 ## Identidad visual
 
-La portada y los servicios usan la dirección «Servicios a la vista», con fondo
-verde oscuro, acento lima y Space Grotesk en los títulos. Sus estilos viven en
-`src/styles/_consulting.scss`.
+La web aplica el manual de marca 1.0. El manual completo, los logos y los tokens están
+en `comercial/brand/` del repositorio privado de gestión; si algo no cuadra, manda el manual.
 
-En las páginas editoriales se usa la paleta Tierra Nocturna.
-
-Terracota `#B95536` + ámbar `#D69A2C` + salvia `#8FA277` sobre tierra (negro
-cálido `#15120E` en secciones oscuras, crema `#F8F2E5` en claras). Tipografías:
-Fraunces itálica (títulos) + Inter (texto) + JetBrains Mono (código). Los tokens
-viven en `src/styles/_variables.scss`.
+- **Símbolo:** cuatro piezas iguales, una girada. Cada pieza es un área, en el orden de
+  `SERVICE_AREA_IDS`; la cuarta (Strategy) es la que va en color. La geometría está en
+  `src/pieces.ts` y la usan `Symbol`, `Pattern` y `AreaPiece`. El nombre es un dibujo
+  (`Brand.astro`): no se escribe con ninguna tipografía.
+- **Color:** tres fondos (`.noche`, `.bosque`, `.claro`) que redefinen los mismos papeles
+  (`--fondo`, `--texto`, `--filete`, `--accion`, `--enlace`…) en `_variables.scss`. Los
+  componentes usan papeles, no colores. El lima nunca va sobre claro; ahí se usa hoja.
+  Ámbar es para avisos y teja para errores.
+- **Tipografía:** Space Grotesk 600 en títulos e Inter en textos. Sin cursivas. Mínimo 14 px.
+- **Formas:** filetes de 1 px, esquinas de 2 px en botones y campos, flechas de 2 px. Sin
+  sombras, sin emojis y sin iconos de relleno.
+- **Fotos:** gente trabajando con luz natural, con el pie «Imagen de archivo» si lo es.
+- **Estilos:** `_base` (tipografía), `_layout` (cabecera, encabezado, pie), `_components`
+  (botones, listas, formularios, texto largo) y `_pages` (lo propio de cada página).
 
 ## Desarrollo
 

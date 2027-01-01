@@ -23,8 +23,8 @@ npm run preview   # previsualizar el build local
 - `src/content/blog/` — artículos del blog en Markdown (front matter YAML)
 - `src/service-areas.ts` y `src/content/servicios/` — áreas de consultoría y fichas Markdown. Cada ficha declara su `area`.
 - `src/pages/` — páginas Astro (index, servicios, casos, sobre-mi, blog, tags, categorias, 404)
-- `src/layouts/BaseLayout.astro` — layout base con head SEO, header, footer y script reveal
-- `src/styles/` — estilos SCSS. La portada y el catálogo usan `_consulting.scss`.
+- `src/layouts/BaseLayout.astro` — layout base con head SEO, header y footer
+- `src/styles/` — estilos SCSS según el manual de marca (ver «Identidad visual» en `CLAUDE.md`)
 - `public/` — recursos estáticos (imágenes: logo, favicon, og-image, hero, services, use-cases)
 - `src/consts.ts` — constantes globales (título, tagline, email de contacto, LinkedIn)
 - `src/pages/api/lead.ts` — endpoint que guarda los leads del formulario y del diagnóstico exprés en Cloudflare D1

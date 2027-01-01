@@ -1,40 +1,39 @@
 ---
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import Symbol from '../components/Symbol.astro';
 
 const title = 'El equipo de Eraldia';
 const description = 'Somos un equipo de consultoría tecnológica. Ayudamos a empresas a modernizar sus sistemas, mejorar sus procesos, aplicar IA y proteger su actividad.';
 ---
 
 <BaseLayout title={title} description={description}>
-  <section class="consulting-team" aria-labelledby="team-title">
-    <div class="container consulting-team__inner">
-      <div>
-        <h1 class="consulting-title" id="team-title">{title}</h1>
+  <section class="team-hero" aria-labelledby="team-title">
+    <div class="container split">
+      <div class="split__text">
+        <h1 id="team-title">{title}</h1>
         <p>{description}</p>
-        <p>Eraldia viene de <em>eraldatu</em>, «transformar» en euskera, y de la idea de poner tu empresa al día.</p>
-        <a class="consulting-button" href={url('/#contacto')}>Hablemos <span aria-hidden="true">→</span></a>
+        <a class="btn" href={url('/#contacto')}>Cuéntanos tu reto <Arrow /></a>
       </div>
-      <figure class="consulting-photo">
-        <img
-          src={url('/images/editorial/mesa-de-trabajo.webp')}
-          alt="Varias personas revisan gráficos y anotaciones sobre una mesa de trabajo"
-          width="1200"
-          height="675"
-          decoding="async"
-        >
-        <figcaption>Imagen de archivo</figcaption>
+      <figure class="hero__figure">
+        <div class="framed" role="img" aria-label="Varias personas revisan gráficos y anotaciones sobre una mesa de trabajo">
+          {[0, 1, 2].map(() => <span style={`background-image:url(${url('/images/editorial/mesa-de-trabajo.webp')})`}></span>)}
+          <span class="hero__turn"></span>
+        </div>
+        <figcaption class="nota">Imagen de archivo</figcaption>
       </figure>
     </div>
   </section>
-  <section class="consulting-method" aria-labelledby="team-method-title">
-    <div class="container consulting-method__inner">
-      <div>
+
+  <section class="section claro" aria-labelledby="team-method-title">
+    <div class="container split">
+      <div class="split__text">
         <h2 id="team-method-title">Cómo trabajamos</h2>
         <p>Colaboramos con tu equipo desde la primera conversación. Podemos revisar tus sistemas, mejorar un proceso, implantar IA o reforzar la seguridad de tu negocio.</p>
-        <a class="consulting-link" href={url('/servicios/')}>Conoce nuestros servicios <span aria-hidden="true">→</span></a>
+        <a class="link" href={url('/servicios/')}>Conoce nuestros servicios <Arrow /></a>
       </div>
-      <dl>
+      <dl class="list steps steps--plain">
         <div>
           <dt>Alcance acordado por escrito</dt>
           <dd>Antes de empezar tendrás claro qué incluye cada fase y qué vas a recibir.</dd>
@@ -48,6 +47,17 @@ const description = 'Somos un equipo de consultoría tecnológica. Ayudamos a em
           <dd>Las herramientas se contratan a nombre de tu empresa.</dd>
         </div>
       </dl>
+    </div>
+  </section>
+
+  <section class="section origin" aria-labelledby="origin-title">
+    <div class="container split">
+      <Symbol />
+      <div class="split__text">
+        <h2 id="origin-title">Cuatro piezas iguales. Una gira.</h2>
+        <p>Eraldia viene de <em lang="eu">eraldatu</em>, «transformar» en euskera, y de la idea de poner tu empresa al día.</p>
+        <p>Las piezas del símbolo son nuestras cuatro áreas. Todas tienen la misma forma y basta con girar una para que cambie el conjunto.</p>
+      </div>
     </div>
   </section>
 </BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Symbol from '../components/Symbol.astro';
 ---
 
 <BaseLayout
@@ -8,21 +9,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   description="Hemos recibido tu mensaje. Te responderemos en menos de 24 horas laborables."
 >
 
-<section class="section section--alt">
-  <div class="container container--narrow">
-    <div class="cta cta--inline cta--dark reveal" aria-label="Mensaje recibido">
-      <div class="cta__inner">
-        <h1 class="cta__title">¡Recibido! Gracias por escribir.</h1>
-        <p class="cta__desc">
-          Hemos recibido tus datos y te responderemos en menos de 24 horas laborables con los siguientes pasos.
-          Mientras tanto, puedes echar un vistazo a nuestros servicios o a algún artículo del blog.
-        </p>
-        <div class="hero__actions">
-          <a href={url('/servicios/')} class="btn btn--primary btn--lg">Ver servicios</a>
-          <a href={url('/blog/')} class="btn btn--outline-white btn--lg">Leer el blog</a>
-        </div>
+<section class="notice">
+  <div class="container">
+    <div class="notice__text">
+      <h1>Recibido. Gracias por escribir.</h1>
+      <p>
+        Hemos recibido tus datos y te responderemos en menos de 24 horas laborables con los siguientes pasos.
+        Mientras tanto, puedes echar un vistazo a nuestros servicios o a algún artículo del blog.
+      </p>
+      <div class="actions">
+        <a href={url('/servicios/')} class="btn">Ver servicios</a>
+        <a href={url('/blog/')} class="btn btn--second">Leer el blog</a>
       </div>
     </div>
+    <Symbol />
   </div>
 </section>
 

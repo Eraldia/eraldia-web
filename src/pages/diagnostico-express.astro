@@ -1,9 +1,10 @@
 ---
 import { url, BASE } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Symbol from '../components/Symbol.astro';
 
-const checkIcon =
-  '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
 ---
 
 <BaseLayout
@@ -14,137 +15,132 @@ const checkIcon =
 <!-- ================================================================ -->
 <!-- Cabecera                                                          -->
 <!-- ================================================================ -->
-<section class="section section--alt">
-  <div class="container container--narrow">
-    <div class="section__header">
-      <span class="hero__badge">Gratis · 1 minuto · sin registro</span>
-      <h1 class="section__title">Diagnóstico exprés de automatización</h1>
-      <p class="section__subtitle">
-        Cuatro preguntas rápidas sobre tu negocio y te diremos qué proceso conviene automatizar
-        primero y cuál es el siguiente paso más sensato. Sin compromiso y sin jerga.
-      </p>
-    </div>
+<PageHeader
+  title="Diagnóstico exprés de automatización"
+  description="Cuatro preguntas rápidas sobre tu negocio y te decimos qué proceso conviene automatizar primero. Es gratis, dura un minuto y no hace falta registro."
+  long
+/>
+
+<section class="section claro">
+  <div class="container">
 
     <!-- ============================================================ -->
-    <!-- Quiz                                                          -->
+    <!-- Quiz: cada respuesta coloca una pieza del símbolo             -->
     <!-- ============================================================ -->
-    <div class="diag reveal" id="diag" data-base={BASE}>
+    <div class="diag" id="diag" data-base={BASE} data-step="0">
 
       <!-- Progreso -->
-      <div class="diag__progress" id="diag-progress">
-        <div class="diag__progress-track">
-          <span class="diag__progress-bar" id="diag-bar"></span>
-        </div>
-        <span class="diag__progress-label" id="diag-progress-label">Paso 1 de 4</span>
+      <div class="diag__progress">
+        <Symbol />
+        <span class="nota" id="diag-progress-label">Pregunta 1 de 4</span>
       </div>
 
+      <div>
       <!-- Paso 1 — Área de trabajo -->
       <div class="diag__step is-active" data-step="0">
-        <span class="diag__eyebrow">Tu equipo</span>
+        <span class="nota">Tu equipo</span>
         <h2 class="diag__question">¿Qué área quieres mejorar?</h2>
-        <div class="diag__options" data-key="area">
-          <button type="button" class="diag__option" data-value="0" data-label="Administración y finanzas"><span class="diag__option-mark" set:html={checkIcon}></span>Administración y finanzas</button>
-          <button type="button" class="diag__option" data-value="1" data-label="Ventas y marketing"><span class="diag__option-mark" set:html={checkIcon}></span>Ventas y marketing</button>
-          <button type="button" class="diag__option" data-value="2" data-label="Atención al cliente"><span class="diag__option-mark" set:html={checkIcon}></span>Atención al cliente</button>
-          <button type="button" class="diag__option" data-value="3" data-label="Operaciones"><span class="diag__option-mark" set:html={checkIcon}></span>Operaciones</button>
-          <button type="button" class="diag__option" data-value="4" data-label="Otra área o varias a la vez"><span class="diag__option-mark" set:html={checkIcon}></span>Otra área o varias a la vez</button>
-        </div>
+        <ul class="list diag__options" role="list" data-key="area">
+          <li><button type="button" class="list__link diag__option" data-value="0" data-label="Administración y finanzas">Administración y finanzas <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="1" data-label="Ventas y marketing">Ventas y marketing <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="2" data-label="Atención al cliente">Atención al cliente <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="3" data-label="Operaciones">Operaciones <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="4" data-label="Otra área o varias a la vez">Otra área o varias a la vez <Arrow /></button></li>
+        </ul>
       </div>
 
       <!-- Paso 2 — Proceso -->
       <div class="diag__step" data-step="1">
-        <span class="diag__eyebrow">El proceso</span>
+        <span class="nota">El proceso</span>
         <h2 class="diag__question">¿Qué tarea os come más tiempo cada semana?</h2>
-        <div class="diag__options" data-key="proceso">
-          <button type="button" class="diag__option" data-value="atencion" data-label="Responder siempre las mismas preguntas"><span class="diag__option-mark" set:html={checkIcon}></span>Responder siempre las mismas preguntas (teléfono, email, WhatsApp)</button>
-          <button type="button" class="diag__option" data-value="citas" data-label="Gestionar citas o reservas"><span class="diag__option-mark" set:html={checkIcon}></span>Gestionar citas o reservas (y las ausencias)</button>
-          <button type="button" class="diag__option" data-value="presupuestos" data-label="Hacer presupuestos o pasar facturas"><span class="diag__option-mark" set:html={checkIcon}></span>Hacer presupuestos o pasar facturas a mano</button>
-          <button type="button" class="diag__option" data-value="informes" data-label="Preparar informes o mover datos"><span class="diag__option-mark" set:html={checkIcon}></span>Preparar informes o mover datos entre programas</button>
-          <button type="button" class="diag__option" data-value="captacion" data-label="Captar y seguir a clientes nuevos"><span class="diag__option-mark" set:html={checkIcon}></span>Captar y dar seguimiento a clientes nuevos</button>
-        </div>
+        <ul class="list diag__options" role="list" data-key="proceso">
+          <li><button type="button" class="list__link diag__option" data-value="atencion" data-label="Responder siempre las mismas preguntas">Responder siempre las mismas preguntas (teléfono, email, WhatsApp) <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="citas" data-label="Gestionar citas o reservas">Gestionar citas o reservas (y las ausencias) <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="presupuestos" data-label="Hacer presupuestos o pasar facturas">Hacer presupuestos o pasar facturas a mano <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="informes" data-label="Preparar informes o mover datos">Preparar informes o mover datos entre programas <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="captacion" data-label="Captar y seguir a clientes nuevos">Captar y dar seguimiento a clientes nuevos <Arrow /></button></li>
+        </ul>
       </div>
 
       <!-- Paso 3 — Horas -->
       <div class="diag__step" data-step="2">
-        <span class="diag__eyebrow">El volumen</span>
+        <span class="nota">El volumen</span>
         <h2 class="diag__question">¿Cuánto tiempo le dedicáis a la semana?</h2>
-        <div class="diag__options" data-key="horas">
-          <button type="button" class="diag__option" data-value="1" data-label="Menos de 2 horas"><span class="diag__option-mark" set:html={checkIcon}></span>Menos de 2 horas</button>
-          <button type="button" class="diag__option" data-value="3" data-label="Entre 2 y 5 horas"><span class="diag__option-mark" set:html={checkIcon}></span>Entre 2 y 5 horas</button>
-          <button type="button" class="diag__option" data-value="7" data-label="Entre 5 y 10 horas"><span class="diag__option-mark" set:html={checkIcon}></span>Entre 5 y 10 horas</button>
-          <button type="button" class="diag__option" data-value="12" data-label="Más de 10 horas"><span class="diag__option-mark" set:html={checkIcon}></span>Más de 10 horas</button>
-        </div>
+        <ul class="list diag__options" role="list" data-key="horas">
+          <li><button type="button" class="list__link diag__option" data-value="1" data-label="Menos de 2 horas">Menos de 2 horas <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="3" data-label="Entre 2 y 5 horas">Entre 2 y 5 horas <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="7" data-label="Entre 5 y 10 horas">Entre 5 y 10 horas <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="12" data-label="Más de 10 horas">Más de 10 horas <Arrow /></button></li>
+        </ul>
       </div>
 
       <!-- Paso 4 — Método actual -->
       <div class="diag__step" data-step="3">
-        <span class="diag__eyebrow">El punto de partida</span>
+        <span class="nota">El punto de partida</span>
         <h2 class="diag__question">¿Cómo lo hacéis ahora mismo?</h2>
-        <div class="diag__options" data-key="metodo">
-          <button type="button" class="diag__option" data-value="manual" data-label="A mano, sin herramientas"><span class="diag__option-mark" set:html={checkIcon}></span>A mano, sin ninguna herramienta</button>
-          <button type="button" class="diag__option" data-value="sheets" data-label="Con hojas de cálculo"><span class="diag__option-mark" set:html={checkIcon}></span>Con hojas de cálculo (Excel, Sheets)</button>
-          <button type="button" class="diag__option" data-value="software" data-label="Con un programa, metiendo datos a mano"><span class="diag__option-mark" set:html={checkIcon}></span>Con un programa, pero metiendo datos a mano</button>
-          <button type="button" class="diag__option" data-value="auto" data-label="Ya algo automatizado, quiero mejorarlo"><span class="diag__option-mark" set:html={checkIcon}></span>Ya tengo algo automatizado y quiero mejorarlo</button>
-        </div>
+        <ul class="list diag__options" role="list" data-key="metodo">
+          <li><button type="button" class="list__link diag__option" data-value="manual" data-label="A mano, sin herramientas">A mano, sin ninguna herramienta <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="sheets" data-label="Con hojas de cálculo">Con hojas de cálculo (Excel, Sheets) <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="software" data-label="Con un programa, metiendo datos a mano">Con un programa, pero metiendo datos a mano <Arrow /></button></li>
+          <li><button type="button" class="list__link diag__option" data-value="auto" data-label="Ya algo automatizado, quiero mejorarlo">Ya tengo algo automatizado y quiero mejorarlo <Arrow /></button></li>
+        </ul>
       </div>
 
       <!-- Paso 5 — Resultado -->
       <div class="diag__step" data-step="4">
-        <span class="diag__result-level" id="diag-level"></span>
+        <span class="nota" id="diag-level"></span>
         <h2 class="diag__result-title" id="diag-result-title"></h2>
-        <p class="diag__result-body" id="diag-result-body"></p>
+        <p class="diag__body" id="diag-result-body"></p>
 
-        <div class="diag__result-card">
-          <p class="diag__result-card-label">Por dónde empezaría</p>
-          <p class="diag__result-card-text" id="diag-result-action"></p>
+        <div class="diag__card">
+          <p class="nota">Por dónde empezaríamos</p>
+          <p id="diag-result-action"></p>
         </div>
 
-        <a class="btn btn--primary btn--lg btn--full" id="diag-cta" href={url('/#contacto')}>Reservar mi llamada gratuita</a>
+        <a class="btn" id="diag-cta" href={url('/#contacto')}>Reserva tu llamada gratuita</a>
 
         <!-- Captura de lead -->
         <div class="diag__capture">
-          <h3 class="diag__capture-title">¿Te envío el mini-plan por email?</h3>
-          <p class="diag__capture-desc">
+          <h3>¿Te enviamos el mini-plan por correo?</h3>
+          <p>
             Te enviaremos un correo con esta recomendación ampliada y las 2-3 automatizaciones
             concretas para tu caso. Sin newsletters: solo esta respuesta.
           </p>
 
-          <form class="diag__form" id="diag-form" action={url('/api/lead/')} method="POST">
+          <form class="form" id="diag-form" action={url('/api/lead/')} method="POST">
             <input type="hidden" name="source" value="diagnostico">
-            <div class="diag__field">
-              <label class="diag__label" for="diag-nombre">Nombre</label>
-              <input class="diag__input" type="text" id="diag-nombre" name="nombre" required autocomplete="name">
+            <div>
+              <label class="form__label" for="diag-nombre">Nombre</label>
+              <input class="form__input" type="text" id="diag-nombre" name="nombre" required autocomplete="name">
             </div>
-            <div class="diag__field">
-              <label class="diag__label" for="diag-email">Email</label>
-              <input class="diag__input" type="email" id="diag-email" name="email" required autocomplete="email">
+            <div>
+              <label class="form__label" for="diag-email">Email</label>
+              <input class="form__input" type="email" id="diag-email" name="email" required autocomplete="email">
             </div>
             <input type="hidden" name="negocio" id="diag-h-area">
             <input type="hidden" name="proceso" id="diag-h-proceso">
             <input type="hidden" name="horas" id="diag-h-horas">
             <input type="hidden" name="metodo" id="diag-h-metodo">
             <input type="hidden" name="recomendacion" id="diag-h-recom">
-            <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
-            <button type="submit" class="btn btn--outline btn--full">Enviarme el mini-plan</button>
-            <p class="diag__note">Al enviar aceptas que usemos estos datos solo para responderte.</p>
-            <p class="contact-form__feedback" id="diag-feedback" role="status" aria-live="polite" hidden></p>
+            <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+            <button type="submit" class="btn btn--second">Recibir el mini-plan</button>
+            <p class="nota">Al enviar aceptas que usemos estos datos solo para responderte.</p>
+            <p class="form__feedback" id="diag-feedback" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
       </div>
 
       <!-- Navegación -->
-      <div class="diag__nav" id="diag-nav">
-        <button type="button" class="diag__back" id="diag-back" hidden>&larr; Atrás</button>
-        <span></span>
-      </div>
+      <button type="button" class="diag__back" id="diag-back" hidden><Arrow direction="left" /> Pregunta anterior</button>
 
       <noscript>
-        <p class="diag__noscript">
+        <p>
           Esta herramienta necesita JavaScript. Si lo tienes desactivado,
           <a href={url('/#contacto')}>escríbenos dos líneas sobre tu negocio</a> y te responderemos en menos de 24 horas.
         </p>
       </noscript>
 
+      </div>
     </div>
   </div>
 </section>
@@ -160,8 +156,6 @@ const checkIcon =
   var current = 0;
 
   var steps = Array.prototype.slice.call(root.querySelectorAll('.diag__step'));
-  var bar = document.getElementById('diag-bar');
-  var progress = document.getElementById('diag-progress');
   var progressLabel = document.getElementById('diag-progress-label');
   var back = document.getElementById('diag-back');
 
@@ -171,11 +165,8 @@ const checkIcon =
       s.classList.toggle('is-active', Number(s.getAttribute('data-step')) === index);
     });
     var isResult = index >= TOTAL;
-    progress.style.display = isResult ? 'none' : '';
-    if (!isResult) {
-      bar.style.width = ((index + 1) / TOTAL) * 100 + '%';
-      progressLabel.textContent = 'Paso ' + (index + 1) + ' de ' + TOTAL;
-    }
+    root.setAttribute('data-step', index);
+    progressLabel.textContent = isResult ? 'Resultado' : 'Pregunta ' + (index + 1) + ' de ' + TOTAL;
     back.hidden = index === 0 || isResult;
     var focusable = steps[index] && steps[index].querySelector('.diag__option, input, a, button');
     if (focusable && index > 0) { try { focusable.focus({ preventScroll: true }); } catch (e) {} }
@@ -217,12 +208,11 @@ const checkIcon =
     var score = horas * peso;
     var proc = PROCESOS[answers.proceso] || PROCESOS.atencion;
 
-    var level, levelClass, title, body, action, ctaHref, ctaText;
+    var level, title, body, action, ctaHref, ctaText;
     var serviciosBase = '/servicios/';
 
     if (score >= 6) {
       level = 'Potencial alto';
-      levelClass = 'alto';
       title = 'Tienes un caso claro para automatizar.';
       body = 'El tiempo que dedicáis a ' + proc.nombre + ' justifica probar una automatización y medir el ahorro antes de ampliarla.';
       action = 'Una automatización a medida: ' + proc.accion;
@@ -230,7 +220,6 @@ const checkIcon =
       ctaText = 'Ver cómo sería la automatización';
     } else if (score >= 3) {
       level = 'Potencial medio';
-      levelClass = 'medio';
       title = 'Hay margen, y conviene medirlo bien antes de invertir.';
       body = 'Tu equipo invierte tiempo en ' + proc.nombre + ', pero merece la pena cuantificar el ahorro real ' +
         'antes de construir nada. Para eso está el diagnóstico: dos semanas para priorizar qué automatizar y con qué retorno.';
@@ -239,17 +228,15 @@ const checkIcon =
       ctaText = 'Ver el diagnóstico de IA';
     } else {
       level = 'Para explorar';
-      levelClass = 'explorar';
       title = 'Aún no es tu mayor urgencia, pero hay por dónde empezar.';
       body = 'De momento ' + proc.nombre + ' no os quita tantas horas, así que no tiene sentido un proyecto grande. ' +
          'Podemos identificar juntos qué otra tarea os ocupa más tiempo.';
       action = 'Una llamada gratuita de 30 minutos para localizar el proceso con más potencial antes de invertir nada.';
       ctaHref = '/#contacto';
-      ctaText = 'Reservar mi llamada gratuita';
+      ctaText = 'Reserva tu llamada gratuita';
     }
 
     document.getElementById('diag-level').textContent = level;
-    document.getElementById('diag-level').className = 'diag__result-level diag__result-level--' + levelClass;
     document.getElementById('diag-result-title').textContent = title;
     document.getElementById('diag-result-body').textContent = body;
     document.getElementById('diag-result-action').textContent = action;
@@ -281,7 +268,7 @@ const checkIcon =
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Enviando…'; }
-      if (feedback) { feedback.hidden = true; feedback.className = 'contact-form__feedback'; }
+      if (feedback) { feedback.hidden = true; feedback.className = 'form__feedback'; }
       fetch(form.action, {
         method: 'POST',
         headers: { 'Accept': 'application/json' },
@@ -292,11 +279,11 @@ const checkIcon =
           if (!data || !data.ok) throw new Error('Error');
           form.reset();
           if (feedback) {
-            feedback.textContent = '¡Hecho! Te llega el mini-plan a tu correo en menos de 24 horas laborables.';
+            feedback.textContent = 'Hecho. Te llega el mini-plan a tu correo en menos de 24 horas laborables.';
             feedback.classList.add('is-success');
             feedback.hidden = false;
           }
-          if (submitBtn) submitBtn.textContent = 'Enviado ✓';
+          if (submitBtn) submitBtn.textContent = 'Enviado';
         })
         .catch(function () {
           if (feedback) {
@@ -304,7 +291,7 @@ const checkIcon =
             feedback.classList.add('is-error');
             feedback.hidden = false;
           }
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Enviarme el mini-plan'; }
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Recibir el mini-plan'; }
         });
     });
   }

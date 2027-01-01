@@ -1,0 +1,98 @@
+// ==========================================================================
+// Base: reinicio, tipografía y accesibilidad
+// ==========================================================================
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+  scroll-behavior: smooth;
+  background: var(--noche);
+}
+
+body {
+  min-height: 100vh;
+  font: 400 1rem/1.6 var(--font-textos);
+  color: var(--texto);
+  background: var(--fondo);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img, svg, video { display: block; max-width: 100%; height: auto; }
+input, button, textarea, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+table { border-collapse: collapse; }
+ul[role='list'], ol[role='list'] { list-style: none; }
+[hidden] { display: none !important; }
+
+// --- Escala del manual: portada 88, título 44, apartado 24, texto 18, nota 14 ---
+
+h1, h2, h3, h4 {
+  font-family: var(--font-titulares);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+h1, .portada {
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: .96;
+  letter-spacing: -.06em;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+
+h3, h4 {
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+
+strong, b { font-weight: 600; }
+small { font-size: .875rem; }
+em, i { font-style: normal; font-weight: 600; }
+
+.nota {
+  font-size: .875rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+a {
+  color: var(--enlace);
+  text-underline-offset: .22em;
+  text-decoration-thickness: 1px;
+
+  &:hover { text-decoration-thickness: 2px; }
+}
+
+:focus-visible { outline: 2px solid var(--texto); outline-offset: 3px; }
+
+::selection { background: var(--lima); color: var(--noche); }
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 1rem;
+  z-index: 20;
+  padding: .75rem 1.25rem;
+  background: var(--lima);
+  color: var(--noche);
+  font-weight: 600;
+
+  &:focus { top: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

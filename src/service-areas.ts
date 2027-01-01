@@ -1,4 +1,4 @@
-export const SERVICE_AREA_IDS = ['tecnologia', 'transformacion-digital', 'ia', 'ciberseguridad'] as const;
+export const SERVICE_AREA_IDS = ['ciberseguridad', 'transformacion-digital', 'ia', 'strategy'] as const;
 
 interface ServiceArea {
   title: string;
@@ -6,9 +6,9 @@ interface ServiceArea {
 }
 
 export const SERVICE_AREAS: Record<(typeof SERVICE_AREA_IDS)[number], ServiceArea> = {
-  tecnologia: {
-    title: 'Tecnología',
-    description: 'Elegimos y conectamos las herramientas que necesita tu equipo.',
+  ciberseguridad: {
+    title: 'Ciberseguridad',
+    description: 'Protegemos tus datos y preparamos a tu empresa ante incidentes.',
   },
   'transformacion-digital': {
     title: 'Transformación digital',
@@ -18,8 +18,8 @@ export const SERVICE_AREAS: Record<(typeof SERVICE_AREA_IDS)[number], ServiceAre
     title: 'Inteligencia artificial',
     description: 'Aplicamos IA para analizar datos y tomar mejores decisiones.',
   },
-  ciberseguridad: {
-    title: 'Ciberseguridad',
-    description: 'Protegemos tus datos y preparamos a tu empresa ante incidentes.',
+  strategy: {
+    title: 'Strategy',
+    description: 'Decidimos contigo qué mantener, qué conectar y qué modernizar primero.',
   },
 };

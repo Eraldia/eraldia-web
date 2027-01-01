@@ -1,0 +1,18 @@
+---
+import Pattern from './Pattern.astro';
+import Arrow from './Arrow.astro';
+import { url } from '../utils';
+interface Props { title: string; text?: string; action: string }
+const { title, text, action } = Astro.props;
+---
+<section class="cta bosque">
+  <Pattern cols={5} rows={3} />
+  <div class="container">
+    <h2 class="cta__title">{title}</h2>
+    {text && <p class="cta__text">{text}</p>}
+    <div class="actions">
+      <a class="btn" href={url('/#contacto')}>{action} <Arrow /></a>
+      <slot />
+    </div>
+  </div>
+</section>

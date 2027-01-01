@@ -5,7 +5,7 @@ import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
 import Brand from '../components/Brand.astro';
 import Arrow from '../components/Arrow.astro';
 import '@fontsource-variable/inter';
-import '@fontsource-variable/manrope';
+import '@fontsource-variable/space-grotesk';
 import '../styles/style.scss';
 
 interface Props {
@@ -125,37 +125,36 @@ const currentYear = new Date().getFullYear();
   <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
 
   {/* Favicon */}
+  <link rel="icon" href={url('/favicon.ico')} sizes="32x32">
   <link rel="icon" href={url('/images/favicon.svg')} type="image/svg+xml">
+  <link rel="apple-touch-icon" href={url('/images/apple-touch-icon.png')}>
+  <meta name="theme-color" content="#0e231c">
 
   {/* Feed */}
   <link rel="alternate" type="application/atom+xml" title={`${SITE_TITLE} Feed`} href={url('/atom.xml')}>
 
-  {/* Inline IntersectionObserver para scroll-reveal (< 300 bytes, progressive enhancement) */}
-  <script is:inline>
-  document.addEventListener("DOMContentLoaded",function(){if(!("IntersectionObserver"in window))return;document.querySelectorAll(".reveal").forEach(function(e){e.style.willChange="opacity,transform"});var o=new IntersectionObserver(function(e){e.forEach(function(e){e.isIntersecting&&(e.target.classList.add("is-visible"),o.unobserve(e.target))})},{threshold:0.15,rootMargin:"0px 0px -40px 0px"});document.querySelectorAll(".reveal").forEach(function(e){o.observe(e)})});
-  </script>
 </head>
-<body class:list={['consulting-page', { 'is-home': isHome }]}>
+<body>
   <a class="skip-link" href="#main-content">Saltar al contenido</a>
   <div class="page-wrapper">
-    <header class="header header--consulting">
+    <header class="header">
       <div class="container header__inner">
         <a href={url('/')} class="header__logo" aria-label="Eraldia"><Brand /></a>
-        <button type="button" class="consulting-menu" aria-expanded="false" aria-controls="header-navigation" hidden>
-          Menú <svg width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 4h18M1 12h18"/></svg>
+        <button type="button" class="header__menu" aria-expanded="false" aria-controls="header-navigation" hidden>
+          Menú <svg width="20" height="16" viewBox="0 0 20 16" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 4h18M1 12h18"/></svg>
         </button>
         <nav class="header__nav" id="header-navigation" aria-label="Navegación principal">
           {navigation.map(({ href, label, active }) => (
             <a href={url(href)} class="header__nav-link" aria-current={active ? 'page' : undefined}>{label}</a>
           ))}
         </nav>
-        <a href={url('/#contacto')} class="consulting-button">Hablemos <Arrow /></a>
+        <a href={url('/#contacto')} class="btn btn--second">Hablemos <Arrow /></a>
       </div>
     </header>
 
     <script is:inline>
       (() => {
-        const menu = document.querySelector('.consulting-menu');
+        const menu = document.querySelector('.header__menu');
         const nav = document.getElementById('header-navigation');
         const mobile = matchMedia('(max-width: 899px)');
         const setOpen = (open) => {
@@ -174,7 +173,7 @@ const currentYear = new Date().getFullYear();
         nav.addEventListener('click', (event) => {
           if (mobile.matches && event.target.closest('a')) setOpen(false);
         });
-        menu.closest('header').querySelector('.consulting-button').addEventListener('click', () => {
+        menu.closest('header').querySelector('.btn').addEventListener('click', () => {
           if (mobile.matches) setOpen(false);
         });
         menu.closest('header').addEventListener('keydown', (event) => {
@@ -197,26 +196,26 @@ const currentYear = new Date().getFullYear();
     <!-- Footer                                                            -->
     <!-- ================================================================ -->
     <footer class="footer">
-      <div class="container footer__inner">
+      <div class="container">
         <div class="footer__top">
           <div class="footer__brand">
-            <a class="footer__brand-link" href={url('/')} aria-label="Eraldia"><Brand /></a>
+            <a href={url('/')} aria-label="Eraldia"><Brand /></a>
             <p class="footer__tagline">{TAGLINE}</p>
           </div>
 
           <div class="footer__nav">
-            <div class="footer__nav-group">
-              <div class="footer__nav-title">Servicios</div>
-              <ul class="footer__nav-list">
+            <div>
+              <p class="footer__nav-title">Servicios</p>
+              <ul class="footer__nav-list" role="list">
                 {SERVICE_AREA_IDS.map(id => (
                   <li><a href={url(`/servicios/#${id}`)} class="footer__nav-link">{SERVICE_AREAS[id].title}</a></li>
                 ))}
               </ul>
             </div>
 
-            <div class="footer__nav-group">
-              <div class="footer__nav-title">Eraldia</div>
-              <ul class="footer__nav-list">
+            <div>
+              <p class="footer__nav-title">Eraldia</p>
+              <ul class="footer__nav-list" role="list">
                 <li><a href={url('/sobre-mi/')} class="footer__nav-link">Equipo</a></li>
                 <li><a href={url('/playbook/')} class="footer__nav-link">Playbook de IA</a></li>
                 <li><a href={url('/diagnostico-express/')} class="footer__nav-link">Diagnóstico exprés</a></li>
@@ -224,9 +223,9 @@ const currentYear = new Date().getFullYear();
               </ul>
             </div>
 
-            <div class="footer__nav-group">
-              <div class="footer__nav-title">Contacto</div>
-              <ul class="footer__nav-list">
+            <div>
+              <p class="footer__nav-title">Contacto</p>
+              <ul class="footer__nav-list" role="list">
                 <li><a href={url('/#contacto')} class="footer__nav-link">Escríbenos</a></li>
                 <li><a href={`mailto:${CONTACT_EMAIL}`} class="footer__nav-link">{CONTACT_EMAIL}</a></li>
                 {LINKEDIN_URL && (
@@ -239,7 +238,7 @@ const currentYear = new Date().getFullYear();
         </div>
 
         <div class="footer__bottom">
-          <span class="footer__copyright">&copy; {currentYear} {SITE_TITLE}. Todos los derechos reservados.</span>
+          <p class="nota">&copy; {currentYear} {SITE_TITLE}. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>

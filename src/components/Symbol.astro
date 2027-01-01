@@ -1,0 +1,6 @@
+---
+import { piecesAt } from '../pieces';
+---
+<svg class="symbol" viewBox="0 0 100 100" aria-hidden="true">
+  {piecesAt(0, 0).map(d => <path d={d}/>)}
+</svg>

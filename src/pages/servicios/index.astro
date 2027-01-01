@@ -1,6 +1,9 @@
 ---
 import { url } from '../../utils';
-import AreaIcon from '../../components/AreaIcon.astro';
+import AreaPiece from '../../components/AreaPiece.astro';
+import Arrow from '../../components/Arrow.astro';
+import Cta from '../../components/Cta.astro';
+import PageHeader from '../../components/PageHeader.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../../service-areas';
@@ -15,50 +18,43 @@ const areas = SERVICE_AREA_IDS.map(id => ({
 }));
 
 const title = 'Servicios';
-const description = 'Consultoría tecnológica, transformación digital, inteligencia artificial y ciberseguridad para empresas.';
+const description = 'Ciberseguridad, transformación digital, inteligencia artificial y estrategia tecnológica para empresas.';
 ---
 
 <BaseLayout title={title} description={description}>
-  <div class="consulting-catalog-header">
+  <PageHeader title="Nuestros servicios" description={description} plain>
+    <nav class="area-nav list" aria-label="Áreas de consultoría">
+      {areas.map(area => <a href={`#${area.id}`}>{area.title} <Arrow direction="down" /></a>)}
+    </nav>
+  </PageHeader>
+
+  <div class="claro">
     <div class="container">
-      <h1 class="consulting-title">Nuestros servicios</h1>
-      <p>{description}</p>
-      <nav class="consulting-catalog-nav" aria-label="Áreas de consultoría">
-        {areas.map(area => <a href={`#${area.id}`}>{area.title} <span aria-hidden="true">↓</span></a>)}
-      </nav>
+      {areas.map(area => (
+        <section class="area split" id={area.id} aria-labelledby={`titulo-${area.id}`}>
+          <div class="split__text">
+            <AreaPiece area={area.id} />
+            <h2 id={`titulo-${area.id}`}>{area.title}</h2>
+            <p>{area.description}</p>
+          </div>
+
+          <ul class="list" role="list">
+            {area.servicios.map(servicio => (
+              <li>
+                <a class="list__link" href={url(`/servicios/${servicio.slug}/`)}>
+                  <span>
+                    <strong class="list__title">{servicio.data.title}</strong>
+                    {servicio.data.description && <span class="list__text">{servicio.data.description}</span>}
+                  </span>
+                  <Arrow />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </div>
 
-  <div class="container">
-    {areas.map(area => (
-      <section class="consulting-catalog-area" id={area.id} aria-labelledby={`titulo-${area.id}`}>
-        <div>
-          <AreaIcon area={area.id}/>
-          <h2 id={`titulo-${area.id}`}>{area.title}</h2>
-          <p>{area.description}</p>
-        </div>
-
-        <ul role="list">
-          {area.servicios.map(servicio => (
-            <li>
-              <a class="consulting-service" href={url(`/servicios/${servicio.slug}/`)}>
-                <span>
-                  <strong>{servicio.data.title}</strong>
-                  {servicio.data.description && <small>{servicio.data.description}</small>}
-                </span>
-                <span class="consulting-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))}
-  </div>
-
-  <div class="consulting-catalog-cta">
-    <div class="container">
-      <h2>¿Por dónde empezamos?</h2>
-      <a class="consulting-button" href={url('/#contacto')}>Cuéntanos tu proyecto <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
+  <Cta title="¿Por dónde empezamos?" action="Cuéntanos tu proyecto" />
 </BaseLayout>

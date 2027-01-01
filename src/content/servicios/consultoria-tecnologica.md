@@ -1,7 +1,7 @@
 ---
 title: "Consultoría tecnológica"
 description: "Revisa tus herramientas, integraciones y costes para decidir qué mantener, qué conectar y qué modernizar primero."
-area: tecnologia
+area: strategy
 ---
 
 ## Cuándo tiene sentido

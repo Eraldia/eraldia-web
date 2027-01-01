@@ -30,6 +30,15 @@ function rehypeBaseLinks() {
   };
 }
 
+// «3.000 €» no se parte en dos líneas.
+function rehypeEuro() {
+  const walk = (node) => {
+    if (node.type === 'text') node.value = node.value.replace(/(\d) €/g, '$1\u00a0€');
+    (node.children ?? []).forEach(walk);
+  };
+  return walk;
+}
+
 // https://astro.build/config
 export default defineConfig({
   site,
@@ -41,7 +50,7 @@ export default defineConfig({
   ],
 
   markdown: {
-    rehypePlugins: [rehypeBaseLinks],
+    rehypePlugins: [rehypeBaseLinks, rehypeEuro],
   },
 
   output: "hybrid",
