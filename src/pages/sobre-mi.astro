@@ -2,38 +2,52 @@
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const title = 'Sobre mí';
-const description = 'Soy Gorka Alapont, fundador de Eraldia. Ayudo a empresas a modernizar su tecnología, mejorar sus procesos, aplicar IA y proteger su actividad.';
+const title = 'El equipo de Eraldia';
+const description = 'Somos un equipo de consultoría tecnológica. Ayudamos a empresas a modernizar sus sistemas, mejorar sus procesos, aplicar IA y proteger su actividad.';
 ---
 
 <BaseLayout title={title} description={description}>
-
-<div class="page-header">
-  <div class="container">
-    <h1 class="page-header__title">Sobre mí</h1>
-    <p class="page-header__desc">{description}</p>
-  </div>
-</div>
-
-<section class="section">
-  <div class="container container--narrow">
-    <div class="content">
-      <h2>Qué hago en Eraldia</h2>
-      <p>Trabajo directamente contigo desde la primera conversación hasta la ejecución. El nombre Eraldia viene de <em>eraldatu</em>, «transformar» en euskera, y de la idea de poner tu empresa al día.</p>
-
-      <p>La consultoría se organiza en <a href={url('/servicios/')}>cuatro áreas</a>. Podemos revisar tus sistemas, mejorar un proceso, definir cómo implantar IA o reforzar la seguridad de tu negocio. Para <a href={url('/para-pymes/')}>pymes y despachos</a> también ofrezco proyectos concretos de automatización.</p>
-
-      <h2>Cómo trabajo</h2>
-      <ul>
-        <li><strong>Alcance acordado por escrito.</strong> Sabes qué incluye cada fase y qué vas a recibir antes de empezar.</li>
-        <li><strong>Resultados medibles.</strong> Según el proyecto, acordamos cómo medir tiempos, errores, adopción o capacidad de recuperación.</li>
-        <li><strong>Tecnología a tu nombre.</strong> Las herramientas se contratan a nombre de tu empresa.</li>
-      </ul>
-
-      <p>Empezamos con una conversación gratuita de 30 minutos para entender qué quieres mejorar y decidir el primer paso.</p>
-      <p><a href={url('/#contacto')}>Cuéntame qué necesita tu empresa</a>.</p>
+  <section class="consulting-team" aria-labelledby="team-title">
+    <div class="container consulting-team__inner">
+      <div>
+        <h1 class="consulting-title" id="team-title">{title}</h1>
+        <p>{description}</p>
+        <p>Eraldia viene de <em>eraldatu</em>, «transformar» en euskera, y de la idea de poner tu empresa al día.</p>
+        <a class="consulting-button" href={url('/#contacto')}>Hablemos <span aria-hidden="true">→</span></a>
+      </div>
+      <figure class="consulting-photo">
+        <img
+          src={url('/images/editorial/mesa-de-trabajo.webp')}
+          alt="Varias personas revisan gráficos y anotaciones sobre una mesa de trabajo"
+          width="1200"
+          height="675"
+          decoding="async"
+        >
+        <figcaption>Imagen de archivo</figcaption>
+      </figure>
     </div>
-  </div>
-</section>
-
+  </section>
+  <section class="consulting-method" aria-labelledby="team-method-title">
+    <div class="container consulting-method__inner">
+      <div>
+        <h2 id="team-method-title">Cómo trabajamos</h2>
+        <p>Colaboramos con tu equipo desde la primera conversación. Podemos revisar tus sistemas, mejorar un proceso, implantar IA o reforzar la seguridad de tu negocio.</p>
+        <a class="consulting-link" href={url('/servicios/')}>Conoce nuestros servicios <span aria-hidden="true">→</span></a>
+      </div>
+      <dl>
+        <div>
+          <dt>Alcance acordado por escrito</dt>
+          <dd>Antes de empezar tendrás claro qué incluye cada fase y qué vas a recibir.</dd>
+        </div>
+        <div>
+          <dt>Resultados medibles</dt>
+          <dd>Acordamos cómo medir la mejora en tiempos, errores, adopción o capacidad de recuperación.</dd>
+        </div>
+        <div>
+          <dt>Tecnología a tu nombre</dt>
+          <dd>Las herramientas se contratan a nombre de tu empresa.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
 </BaseLayout>

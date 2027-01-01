@@ -14,4 +14,4 @@ Cuando los sistemas se han ido acumulando, los datos se duplican o necesitas ele
 - Opciones para mejorar las integraciones y modernizar los sistemas, con sus costes y riesgos.
 - Hoja de ruta con prioridades, responsables y el primer proyecto que merece la pena abordar.
 
-[Cuéntame qué decisión tecnológica tienes pendiente](/#contacto).
+[Cuéntanos qué decisión tecnológica tienes pendiente](/#contacto).

@@ -34,7 +34,7 @@ Parte del coste puede cubrirse con el **Kit Digital** estatal, los programas del
 
 > Una pyme de Bilbao no necesita un plan de transformación digital: necesita dos o tres automatizaciones bien elegidas, con precio cerrado y medibles.
 
-Trabajo desde Bilbao para pymes de toda Bizkaia y Euskadi. Si quieres, lo vemos en tu negocio: tienes el detalle en [consultor de IA en Bilbao](/consultor-ia-bilbao/) y puedes empezar por un [diagnóstico](/servicios/diagnostico-ia/) o por la [llamada gratuita de 30 minutos](/#contacto).
+Trabajamos desde Bilbao para pymes de toda Bizkaia y Euskadi. Si quieres, lo vemos en tu negocio: tienes el detalle en [consultor de IA en Bilbao](/consultor-ia-bilbao/) y puedes empezar por un [diagnóstico](/servicios/diagnostico-ia/) o por la [llamada gratuita de 30 minutos](/#contacto).
 
 ## Preguntas frecuentes
 

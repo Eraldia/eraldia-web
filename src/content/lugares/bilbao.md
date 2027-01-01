@@ -1,10 +1,10 @@
 ---
-title: "Consultor de IA y automatización para pymes en Bilbao"
+title: "Consultoría de IA y automatización para pymes en Bilbao"
 ciudad: "Bilbao"
 region: "País Vasco"
 weight: 1
-metaDescription: "Consultor de IA y automatización para pymes en Bilbao y Bizkaia. Quito el trabajo repetitivo —facturas, plazos, consultas, expedientes— con automatizaciones a medida, precio cerrado y herramientas a tu nombre. Diagnóstico gratuito."
-intro: "Eraldia es la consultoría de IA y automatización para pymes con base en Bilbao. Ayudo a asesorías, despachos, clínicas y comercios de Bizkaia a quitarse el trabajo repetitivo con automatizaciones a medida: proyectos pequeños y cerrados, con precio cerrado por escrito y las herramientas a tu nombre. Empezamos por una llamada gratuita de 30 minutos."
+metaDescription: "Consultoría de IA y automatización para pymes en Bilbao y Bizkaia. Reducimos el trabajo repetitivo —facturas, plazos, consultas, expedientes— con automatizaciones a medida, precio cerrado y herramientas a tu nombre. Diagnóstico gratuito."
+intro: "Eraldia es la consultoría de IA y automatización para pymes con base en Bilbao. Ayudamos a asesorías, despachos, clínicas y comercios de Bizkaia a quitarse el trabajo repetitivo con automatizaciones a medida: proyectos pequeños y cerrados, con precio cerrado por escrito y las herramientas a tu nombre. Empezamos por una llamada gratuita de 30 minutos."
 geo: { lat: 43.263, lng: -2.935 }
 citable: "En Bilbao la competencia en consultoría de IA para pymes es casi inexistente: no hace falta el último modelo, hace falta elegir bien un proceso y cerrarlo por escrito."
 sectores:
@@ -38,11 +38,11 @@ faqs:
   - q: "¿Trabajas presencialmente en Bilbao?"
     a: "Sí. Con base en Bilbao, el diagnóstico inicial y la formación al equipo pueden ser presenciales en Bilbao y su entorno (Getxo, Barakaldo, Margen Izquierda, Txorierri). El resto del trabajo se hace en remoto, que es lo más ágil."
   - q: "¿Atiendes a toda Bizkaia y al País Vasco?"
-    a: "Sí. Atiendo a pymes de toda Bizkaia y, en remoto, del resto de Euskadi (Donostia-San Sebastián, Vitoria-Gasteiz). Para la zona también tienes la página de IA para pymes en el País Vasco."
+    a: "Sí. Atendemos a pymes de toda Bizkaia y, en remoto, del resto de Euskadi (Donostia-San Sebastián, Vitoria-Gasteiz). Para la zona también tienes la página de IA para pymes en el País Vasco."
   - q: "¿Hay ayudas para cubrir parte del coste en Bilbao?"
     a: "Sí. El Kit Digital estatal y los programas de SPRI (Gobierno Vasco) y de la Diputación de Bizkaia pueden cubrir una parte. Cambian cada año, así que conviene verificar la convocatoria vigente antes de empezar."
   - q: "¿Por dónde se empieza?"
-    a: "Por una llamada gratuita de 30 minutos. Si veo que la IA no te va a aportar, te lo digo. Si encaja, el siguiente paso es un diagnóstico de dos semanas con el coste cerrado de cada automatización."
+    a: "Por una llamada gratuita de 30 minutos. Si vemos que la IA no te va a aportar, te lo diremos. Si encaja, el siguiente paso es un diagnóstico de dos semanas con el coste cerrado de cada automatización."
 ---
 
 El nombre Eraldia viene de *eraldatu* —«transformar» en euskera— y de *IA*; se lee «era / al día». La idea es esa: poner tu pyme al día con la IA sin humo, con un proceso concreto y un precio cerrado.

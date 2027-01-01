@@ -1,10 +1,10 @@
 ---
-title: "Consultor de IA y automatización para pymes en Málaga"
+title: "Consultoría de IA y automatización para pymes en Málaga"
 ciudad: "Málaga"
 region: "Andalucía"
 weight: 5
-metaDescription: "Consultor de IA y automatización para pymes en Málaga y la Costa del Sol. Automatizaciones a medida para asesorías, despachos, comercio, turismo e inmobiliario, con precio cerrado y herramientas a tu nombre. Atención en remoto y diagnóstico gratuito."
-intro: "Eraldia es la consultoría de IA y automatización para pymes que atiende en Málaga y la Costa del Sol, en remoto y con precio cerrado. Ayudo a asesorías, despachos, comercios, hostelería e inmobiliarias a quitarse el trabajo repetitivo con automatizaciones a medida: proyectos cerrados, alcance firmado por escrito y herramientas a tu nombre. Empezamos por una llamada gratuita de 30 minutos."
+metaDescription: "Consultoría de IA y automatización para pymes en Málaga y la Costa del Sol. Automatizaciones a medida para asesorías, despachos, comercio, turismo e inmobiliario, con precio cerrado y herramientas a tu nombre. Atención en remoto y diagnóstico gratuito."
+intro: "Eraldia es la consultoría de IA y automatización para pymes que atiende en Málaga y la Costa del Sol, en remoto y con precio cerrado. Ayudamos a asesorías, despachos, comercios, hostelería e inmobiliarias a quitarse el trabajo repetitivo con automatizaciones a medida: proyectos cerrados, alcance firmado por escrito y herramientas a tu nombre. Empezamos por una llamada gratuita de 30 minutos."
 geo: { lat: 36.721, lng: -4.421 }
 citable: "Málaga es uno de los polos tecnológicos que más crece en España, pero la mayoría de sus pymes sigue ganando más con una automatización sencilla y bien elegida que con la última herramienta de moda."
 sectores:
@@ -32,11 +32,11 @@ cercanas:
   - "Costa del Sol"
 faqs:
   - q: "¿Trabajas en Málaga si tú estás en Bilbao?"
-    a: "Sí. El grueso del trabajo es remoto: diagnóstico por videollamada, implantación en remoto y formación por videoconferencia. Tengo base en Bilbao y actividad regular en Andalucía, con Málaga y la Costa del Sol como una de las zonas de foco."
+    a: "Sí. El grueso del trabajo es remoto: diagnóstico por videollamada, implantación en remoto y formación por videoconferencia. Tenemos base en Bilbao y trabajamos en Andalucía, con Málaga y la Costa del Sol como una de las zonas de foco."
   - q: "¿Hay ayudas en Málaga para automatizar con IA?"
     a: "Sí. El Kit Digital estatal y los programas de digitalización de la Junta de Andalucía y de la Cámara de Comercio pueden cubrir una parte. Cambian cada año: conviene verificar la convocatoria vigente antes de empezar."
   - q: "¿Vale para un negocio de temporada en la costa?"
     a: "Sí, y suele compensar mucho: la automatización absorbe los picos de reservas y consultas de la temporada alta sin contratar más personal, y sigue trabajando cuando el equipo baja."
 ---
 
-Si quieres ver cómo se aplica a tu sector, mira [IA para asesorías y gestorías](/ia-para-asesorias/) o [IA para despachos de abogados](/ia-para-abogados/). ¿Tienes el negocio en otra ciudad andaluza? También atiendo en [Córdoba](/consultor-ia-cordoba/) y [Sevilla](/consultor-ia-sevilla/).
+Si quieres ver cómo se aplica a tu sector, mira [IA para asesorías y gestorías](/ia-para-asesorias/) o [IA para despachos de abogados](/ia-para-abogados/). ¿Tienes el negocio en otra ciudad andaluza? También trabajamos en [Córdoba](/consultor-ia-cordoba/) y [Sevilla](/consultor-ia-sevilla/).

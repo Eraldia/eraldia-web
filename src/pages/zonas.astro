@@ -3,7 +3,7 @@ import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const title = 'Consultor de IA por zonas: Bilbao, País Vasco y Andalucía';
+const title = 'Consultoría de IA por zonas: Bilbao, País Vasco y Andalucía';
 const description =
   'Automatización con IA para pymes por zonas: Bilbao y el País Vasco (Bizkaia, Gipuzkoa, Álava) y Andalucía (Córdoba, Sevilla, Málaga). Atención presencial en Bilbao y en remoto para toda España, con precio cerrado.';
 
@@ -32,7 +32,7 @@ const collectionSchema = {
     itemListElement: lugares.map((l, i) => ({
       '@type': 'ListItem',
       position: i + 1,
-      name: `Consultor de IA en ${l.data.ciudad}`,
+      name: l.data.title,
       url: new URL(url(`/consultor-ia-${l.slug}/`), Astro.url).href,
     })),
   },
@@ -67,9 +67,9 @@ const breadcrumbSchema = {
         </li>
       </ol>
     </nav>
-    <h1 class="page-header__title">Consultor de IA para pymes por zonas</h1>
+    <h1 class="page-header__title">Consultoría de IA para pymes por zonas</h1>
     <p class="page-header__desc">
-      Trabajo desde Bilbao para pymes de todo el País Vasco y, en remoto, para toda España, con foco en
+      Trabajamos desde Bilbao para pymes de todo el País Vasco y, en remoto, para toda España, con foco en
       Andalucía. Elige tu zona para ver los sectores donde más rinde la IA y las ayudas disponibles.
     </p>
   </div>
@@ -89,7 +89,7 @@ const breadcrumbSchema = {
     </div>
 
     <p style="text-align:center; margin-top: 3rem;">
-      ¿No ves tu ciudad? Atiendo en remoto a toda España. Cuéntame tu caso en la
+      ¿No ves tu ciudad? Trabajamos en remoto en toda España. Cuéntanos tu caso en la
       <a href={url('/#contacto')}>llamada gratuita de 30 minutos</a> o haz el
       <a href={url('/diagnostico-express/')}>diagnóstico exprés (1 min)</a>.
     </p>
@@ -103,7 +103,7 @@ const breadcrumbSchema = {
       <div class="cta__inner">
         <h2 class="cta__title">¿Lo vemos en tu negocio?</h2>
         <p class="cta__desc">
-          Cuéntame en dos líneas qué proceso te quita más tiempo y te digo, sin humo, si la IA puede ayudarte y cuánto costaría.
+          Cuéntanos en dos líneas qué proceso te quita más tiempo y te diremos si la IA puede ayudarte y cuánto costaría.
         </p>
         <a href={url('/#contacto')} class="btn btn--primary btn--lg">Hablamos 30 minutos, gratis</a>
       </div>

@@ -37,7 +37,7 @@ Publiqué los rangos completos y de qué depende cada precio en [la guía de pre
 
 ## Cómo trabajo con pymes andaluzas
 
-Soy consultor independiente, con base en Bilbao y trabajo regular con pymes de Andalucía: el 90 % del proyecto es remoto (videollamadas y acceso a vuestras herramientas) y el resto se resuelve con visitas puntuales para el diagnóstico y la formación. Precio cerrado siempre: [así trabajo](/sobre-mi/), y este es el [diagnóstico](/servicios/diagnostico-ia/) con el que suelen empezar mis clientes.
+Nuestro equipo trabaja desde Bilbao con pymes de Andalucía: el 90 % del proyecto es remoto (videollamadas y acceso a vuestras herramientas) y el resto se resuelve con visitas puntuales para el diagnóstico y la formación. Precio cerrado siempre: [así trabajamos](/sobre-mi/), y este es el [diagnóstico](/servicios/diagnostico-ia/) con el que suelen empezar nuestros clientes.
 
 ## Preguntas frecuentes
 

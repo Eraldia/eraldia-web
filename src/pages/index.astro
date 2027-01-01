@@ -10,25 +10,35 @@ import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
     <div class="container consulting-hero__inner">
       <div class="consulting-hero__copy">
         <h1 class="consulting-title" id="home-title">Moderniza tu empresa con criterio</h1>
-        <p>Te ayudo a elegir qué sistemas modernizar, qué procesos mejorar, dónde aplicar IA y cómo proteger tu negocio.</p>
-        <a href="#contacto" class="consulting-button">Cuéntame tu proyecto <span aria-hidden="true">→</span></a>
+        <p>Te ayudamos a elegir qué sistemas modernizar, qué procesos mejorar, dónde aplicar IA y cómo proteger tu negocio.</p>
+        <a href="#contacto" class="consulting-button">Cuéntanos tu proyecto <span aria-hidden="true">→</span></a>
       </div>
 
-      <nav id="areas" aria-label="Áreas de consultoría">
-        <ul class="consulting-areas" role="list">
-          {SERVICE_AREA_IDS.map(id => (
-            <li>
-              <a href={url(`/servicios/#${id}`)}>
-                <span>
-                  <strong>{SERVICE_AREAS[id].title}</strong>
-                  <small>{SERVICE_AREAS[id].summary}</small>
-                </span>
-                <span class="consulting-arrow" aria-hidden="true">→</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <div class="consulting-hero__services">
+        <img
+          class="consulting-hero__photo"
+          src={url('/images/editorial/oficina-compartida.webp')}
+          alt=""
+          width="1200"
+          height="674"
+          decoding="async"
+        >
+        <nav id="areas" aria-label="Áreas de consultoría">
+          <ul class="consulting-areas" role="list">
+            {SERVICE_AREA_IDS.map(id => (
+              <li>
+                <a href={url(`/servicios/#${id}`)}>
+                  <span>
+                    <strong>{SERVICE_AREAS[id].title}</strong>
+                    <small>{SERVICE_AREAS[id].summary}</small>
+                  </span>
+                  <span class="consulting-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
     </div>
 
     <div class="container">
@@ -48,31 +58,42 @@ import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
   <section class="consulting-method" aria-labelledby="method-title">
     <div class="container consulting-method__inner">
       <div>
-        <h2 id="method-title">Cómo trabajo contigo</h2>
-        <p>Soy Gorka Alapont, fundador de Eraldia. Trabajo directamente con tu equipo desde la primera conversación hasta la puesta en marcha.</p>
-        <a class="consulting-link" href={url('/sobre-mi/')}>Sobre mí <span aria-hidden="true">→</span></a>
+        <h2 id="method-title">Cómo trabajamos contigo</h2>
+        <p>Trabajamos directamente con tu equipo desde la primera conversación hasta la puesta en marcha.</p>
+        <dl>
+          <div>
+            <dt>Diagnóstico</dt>
+            <dd>Revisamos tu situación y elegimos qué merece la pena mejorar primero.</dd>
+          </div>
+          <div>
+            <dt>Plan</dt>
+            <dd>Acordamos por escrito el alcance y cómo medir el resultado.</dd>
+          </div>
+          <div>
+            <dt>Implantación</dt>
+            <dd>Ponemos en marcha las mejoras y comprobamos qué ha cambiado.</dd>
+          </div>
+        </dl>
+        <a class="consulting-link" href={url('/sobre-mi/')}>Nuestro equipo <span aria-hidden="true">→</span></a>
       </div>
-      <dl>
-        <div>
-          <dt>Diagnóstico</dt>
-          <dd>Revisamos tu situación y elegimos qué merece la pena mejorar primero.</dd>
-        </div>
-        <div>
-          <dt>Plan</dt>
-          <dd>Acordamos por escrito el alcance y cómo medir el resultado.</dd>
-        </div>
-        <div>
-          <dt>Implantación</dt>
-          <dd>Ponemos en marcha las mejoras y comprobamos qué ha cambiado.</dd>
-        </div>
-      </dl>
+      <figure class="consulting-photo">
+        <img
+          src={url('/images/editorial/reunion-de-trabajo.webp')}
+          alt="Varias personas comparten ideas alrededor de una mesa con portátiles"
+          width="1200"
+          height="800"
+          loading="lazy"
+          decoding="async"
+        >
+        <figcaption>Imagen de archivo</figcaption>
+      </figure>
     </div>
   </section>
 
   <section class="consulting-contact" id="contacto" aria-labelledby="contact-title">
     <div class="container consulting-contact__inner">
       <div>
-        <h2 id="contact-title">Cuéntame tu proyecto</h2>
+        <h2 id="contact-title">Cuéntanos tu proyecto</h2>
         <p>En una primera conversación gratuita de 30 minutos revisamos tu situación y vemos por dónde tiene sentido empezar.</p>
         <a class="consulting-link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </div>
@@ -99,7 +120,7 @@ import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
         </div>
         <input name="_gotcha" hidden tabindex="-1" autocomplete="off">
         <button type="submit" class="consulting-button">Enviar consulta</button>
-        <p class="consulting-form__note">Usaré tus datos para responder a esta consulta.</p>
+        <p class="consulting-form__note">Usaremos tus datos para responder a esta consulta.</p>
         <p class="contact-form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
       </form>
     </div>
@@ -127,7 +148,7 @@ import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
         if (data && data.ok) {
           form.reset();
           if (feedback) {
-            feedback.textContent = '¡Recibido! Te respondo en menos de 24 horas laborables.';
+            feedback.textContent = '¡Recibido! Te responderemos en menos de 24 horas laborables.';
             feedback.classList.add('is-success');
             feedback.hidden = false;
           }
@@ -138,7 +159,7 @@ import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
       })
       .catch(function () {
         if (feedback) {
-          feedback.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbeme a ' + (form.getAttribute('data-email') || '') + '.';
+          feedback.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbenos a ' + (form.getAttribute('data-email') || '') + '.';
           feedback.classList.add('is-error');
           feedback.hidden = false;
         }

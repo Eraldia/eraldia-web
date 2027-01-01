@@ -1,10 +1,10 @@
 ---
-title: "Consultor de IA y automatización para pymes en Córdoba"
+title: "Consultoría de IA y automatización para pymes en Córdoba"
 ciudad: "Córdoba"
 region: "Andalucía"
 weight: 3
-metaDescription: "Consultor de IA y automatización para pymes en Córdoba y provincia. Automatizaciones a medida para asesorías, despachos, comercio y agroalimentario, con precio cerrado y herramientas a tu nombre. Atención en remoto y diagnóstico gratuito."
-intro: "Eraldia es la consultoría de IA y automatización para pymes que atiende en Córdoba y su provincia, en remoto y con precio cerrado. Ayudo a asesorías, despachos, comercios y empresas agroalimentarias a quitarse el trabajo repetitivo con automatizaciones a medida: proyectos pequeños y cerrados, alcance firmado por escrito y herramientas a tu nombre. Empezamos por una llamada gratuita de 30 minutos."
+metaDescription: "Consultoría de IA y automatización para pymes en Córdoba y provincia. Automatizaciones a medida para asesorías, despachos, comercio y agroalimentario, con precio cerrado y herramientas a tu nombre. Atención en remoto y diagnóstico gratuito."
+intro: "Eraldia es la consultoría de IA y automatización para pymes que atiende en Córdoba y su provincia, en remoto y con precio cerrado. Ayudamos a asesorías, despachos, comercios y empresas agroalimentarias a quitarse el trabajo repetitivo con automatizaciones a medida: proyectos pequeños y cerrados, alcance firmado por escrito y herramientas a tu nombre. Empezamos por una llamada gratuita de 30 minutos."
 geo: { lat: 37.888, lng: -4.779 }
 citable: "En Córdoba la mayoría de pymes no necesita «un plan de transformación digital»: necesita dos o tres automatizaciones bien elegidas, con precio cerrado y medibles."
 sectores:
@@ -36,7 +36,7 @@ cercanas:
   - "Subbética"
 faqs:
   - q: "¿Trabajas en Córdoba si tú estás en Bilbao?"
-    a: "Sí. El 90 % del trabajo es remoto y se resuelve sin problema a distancia: diagnóstico por videollamada, implantación en remoto y formación por videoconferencia. Tengo base en Bilbao y actividad regular en Andalucía, con Córdoba como una de las zonas de foco."
+    a: "Sí. El 90 % del trabajo es remoto y se resuelve sin problema a distancia: diagnóstico por videollamada, implantación en remoto y formación por videoconferencia. Tenemos base en Bilbao y trabajamos en Andalucía, con Córdoba como una de las zonas de foco."
   - q: "¿No es mejor un consultor que esté físicamente en Córdoba?"
     a: "La cercanía ayuda en el diagnóstico y la formación, pero hoy se resuelve en remoto con una o dos sesiones de vídeo. Lo que de verdad importa es elegir bien el proceso, cerrar el alcance por escrito y dejarlo documentado, y eso no depende de la distancia."
   - q: "¿Hay ayudas en Córdoba para automatizar con IA?"
@@ -45,4 +45,4 @@ faqs:
     a: "Especialmente. Cuanto más recae el trabajo repetitivo sobre pocas personas, más se nota recuperar horas. Se empieza por un proceso concreto y se crece desde ahí."
 ---
 
-Si quieres ver cómo se aplica a tu sector, mira [IA para asesorías y gestorías](/ia-para-asesorias/) o [IA para despachos de abogados](/ia-para-abogados/). ¿Tienes el negocio en otra ciudad andaluza? También atiendo en [Sevilla](/consultor-ia-sevilla/) y [Málaga](/consultor-ia-malaga/).
+Si quieres ver cómo se aplica a tu sector, mira [IA para asesorías y gestorías](/ia-para-asesorias/) o [IA para despachos de abogados](/ia-para-abogados/). ¿Tienes el negocio en otra ciudad andaluza? También trabajamos en [Sevilla](/consultor-ia-sevilla/) y [Málaga](/consultor-ia-malaga/).

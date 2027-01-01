@@ -36,7 +36,7 @@ En Bizkaia, BEAZ (Diputación Foral) apoya proyectos de innovación y mejora com
 
 > La mejor ayuda pública es la que financia un proyecto que ya tenía sentido sin ella.
 
-Si quieres que miremos juntos qué encaja en tu caso, el [diagnóstico](/servicios/diagnostico-ia/) incluye la identificación de las ayudas aplicables a tu proyecto. Trabajo desde Bilbao para pymes de todo el País Vasco (y en remoto para el resto de España).
+Si quieres que miremos juntos qué encaja en tu caso, el [diagnóstico](/servicios/diagnostico-ia/) incluye la identificación de las ayudas aplicables a tu proyecto. Trabajamos desde Bilbao para pymes de todo el País Vasco (y en remoto para el resto de España).
 
 ## Preguntas frecuentes
 

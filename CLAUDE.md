@@ -5,13 +5,13 @@ Guía para Claude al trabajar en este repositorio. Última revisión: julio 2026
 ## Qué es este proyecto
 
 Web de **Eraldia** (eraldia.com), consultoría tecnológica, de transformación
-digital, inteligencia artificial y ciberseguridad. Gorka Alapont lleva la
-consultoría como autónomo desde Bilbao. La web está construida con Astro.
+digital, inteligencia artificial y ciberseguridad, con un equipo que trabaja
+desde Bilbao. La web está construida con Astro.
 
 - **Tagline:** *Lleva tu empresa al siguiente nivel con tecnología.*
 - **Nombre:** de *eraldatu* («transformar» en euskera) y de poner tu empresa al día.
 - **Posicionamiento:** trato directo, alcance acordado por escrito y resultados
-  medibles.
+  medibles. La voz de Eraldia usa la primera persona del plural.
 
 Las áreas se definen en `src/service-areas.ts`. Las fichas viven en
 `src/content/servicios/` y declaran su `area` en el front matter.

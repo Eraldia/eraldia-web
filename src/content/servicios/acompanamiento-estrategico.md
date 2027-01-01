@@ -13,13 +13,13 @@ El diseño del sistema operativo de IA termina con un plan aprobado. Lo difícil
 ## Qué incluye
 
 - **Comité de seguimiento mensual con dirección:** estado de la hoja de ruta, decisiones pendientes, prioridades del trimestre. Con métricas, no con sensaciones.
-- **Dirección de la ejecución:** trabajo con tus equipos internos y tus proveedores para que lo que se implanta respete la estrategia, el gobierno y la arquitectura acordados.
+- **Dirección de la ejecución:** trabajamos con tus equipos internos y tus proveedores para que lo que se implanta respete la estrategia, el gobierno y la arquitectura acordados.
 - **Formación por rol:** sesiones para dirección, mandos intermedios y equipos, centradas en su trabajo real, no en teoría de IA.
-- **Criterio bajo demanda:** "¿Esta herramienta que nos ofrecen encaja?", "¿este caso de uso merece inversión?" — me escribes y te respondo sin jerga y sin conflicto de interés, porque no vendo licencias de nadie.
+- **Criterio bajo demanda:** "¿Esta herramienta que nos ofrecen encaja?", "¿este caso de uso merece inversión?" — nos escribes y te respondemos con claridad. Las licencias se contratan a nombre de tu empresa.
 
 ## Para quién es
 
-Para empresas que ya tienen su sistema operativo de IA diseñado —conmigo o por su cuenta— y quieren ejecutarlo con dirección experta sin ampliar plantilla directiva. No es un servicio de mantenimiento técnico: es la función de dirección de IA, externalizada.
+Para empresas que ya tienen su sistema operativo de IA diseñado —con Eraldia o por su cuenta— y quieren ejecutarlo con dirección experta sin ampliar plantilla directiva. No es un servicio de mantenimiento técnico: es la función de dirección de IA, externalizada.
 
 ## Condiciones
 

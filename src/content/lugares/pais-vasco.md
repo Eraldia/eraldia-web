@@ -1,10 +1,10 @@
 ---
-title: "Consultor de IA y automatización para pymes en el País Vasco"
+title: "Consultoría de IA y automatización para pymes en el País Vasco"
 ciudad: "el País Vasco"
 region: "Euskadi"
 weight: 2
-metaDescription: "Consultor de IA y automatización para pymes en el País Vasco (Bizkaia, Gipuzkoa y Álava). Automatizaciones a medida para asesorías, despachos, industria y comercio, con precio cerrado y herramientas a tu nombre. Base en Bilbao."
-intro: "Eraldia es la consultoría de IA y automatización para pymes de Euskadi, con base en Bilbao y atención en remoto en Bizkaia, Gipuzkoa y Álava. Ayudo a asesorías, despachos, industria auxiliar y comercio a quitarse el trabajo repetitivo con automatizaciones a medida: proyectos cerrados, precio cerrado por escrito y herramientas a tu nombre."
+metaDescription: "Consultoría de IA y automatización para pymes en el País Vasco (Bizkaia, Gipuzkoa y Álava). Automatizaciones a medida para asesorías, despachos, industria y comercio, con precio cerrado y herramientas a tu nombre. Base en Bilbao."
+intro: "Eraldia es la consultoría de IA y automatización para pymes de Euskadi, con base en Bilbao y atención en remoto en Bizkaia, Gipuzkoa y Álava. Ayudamos a asesorías, despachos, industria auxiliar y comercio a quitarse el trabajo repetitivo con automatizaciones a medida: proyectos cerrados, precio cerrado por escrito y herramientas a tu nombre."
 geo: { lat: 43.263, lng: -2.935 }
 citable: "El País Vasco tiene un tejido de pymes industriales y de servicios profesionales ideal para la automatización: procesos repetitivos, con reglas claras y volumen, que es justo donde la IA paga antes."
 sectores:
@@ -34,7 +34,7 @@ cercanas:
   - "Álava"
 faqs:
   - q: "¿Atiendes a las tres provincias vascas?"
-    a: "Sí. Con base en Bilbao, atiendo a pymes de Bizkaia, Gipuzkoa y Álava. El diagnóstico y la formación pueden ser presenciales en Bizkaia y su entorno; en Donostia y Vitoria-Gasteiz se trabaja sobre todo en remoto, que es lo más ágil."
+    a: "Sí. Con base en Bilbao, atendemos a pymes de Bizkaia, Gipuzkoa y Álava. El diagnóstico y la formación pueden ser presenciales en Bizkaia y su entorno; en Donostia y Vitoria-Gasteiz se trabaja sobre todo en remoto, que es lo más ágil."
   - q: "¿La IA funciona en euskera?"
     a: "Para muchas tareas administrativas sí (clasificar, resumir, extraer datos, redactar borradores), aunque el rendimiento en euskera todavía está por debajo del castellano en algunos casos. En el diagnóstico valoramos qué conviene hacer en cada idioma."
   - q: "¿Qué ayudas hay en Euskadi?"

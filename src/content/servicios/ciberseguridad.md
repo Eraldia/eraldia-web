@@ -14,4 +14,4 @@ Cuando quieres saber quién tiene acceso a tus sistemas, si tus copias de seguri
 - Revisión de las copias de seguridad, los procedimientos de recuperación y la gestión de actualizaciones.
 - Plan de mejora con riesgos priorizados, medidas concretas y responsables.
 
-[Cuéntame qué necesitas proteger](/#contacto).
+[Cuéntanos qué necesitas proteger](/#contacto).

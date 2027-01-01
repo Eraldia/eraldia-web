@@ -1,8 +1,8 @@
 # Eraldia
 
-> Eraldia es una consultoría tecnológica, de transformación digital, inteligencia artificial y ciberseguridad. Gorka Alapont dirige la consultoría desde Bilbao y trabaja directamente con cada cliente.
+> Eraldia es una consultoría tecnológica, de transformación digital, inteligencia artificial y ciberseguridad. El equipo trabaja desde Bilbao y colabora directamente con cada cliente.
 
-## Cómo trabaja
+## Cómo trabajamos
 
 - Conversación inicial gratuita de 30 minutos para entender el problema y acordar el siguiente paso.
 - Alcance, plazo e importe definidos por escrito antes de empezar. Las herramientas se contratan a nombre del cliente.
@@ -36,18 +36,18 @@
 ## Por zona
 
 - [Todas las zonas](https://eraldia.com/zonas/)
-- [Consultor de IA en Bilbao](https://eraldia.com/consultor-ia-bilbao/)
-- [Consultor de IA en el País Vasco](https://eraldia.com/consultor-ia-pais-vasco/)
-- [Consultor de IA en Córdoba](https://eraldia.com/consultor-ia-cordoba/)
-- [Consultor de IA en Sevilla](https://eraldia.com/consultor-ia-sevilla/)
-- [Consultor de IA en Málaga](https://eraldia.com/consultor-ia-malaga/)
+- [Consultoría de IA en Bilbao](https://eraldia.com/consultor-ia-bilbao/)
+- [Consultoría de IA en el País Vasco](https://eraldia.com/consultor-ia-pais-vasco/)
+- [Consultoría de IA en Córdoba](https://eraldia.com/consultor-ia-cordoba/)
+- [Consultoría de IA en Sevilla](https://eraldia.com/consultor-ia-sevilla/)
+- [Consultoría de IA en Málaga](https://eraldia.com/consultor-ia-malaga/)
 
 ## Guías y recursos
 
 - [Playbook de IA agéntica para pymes](https://eraldia.com/playbook/): guía gratuita sobre qué automatizar primero y cómo detectar el humo.
 - [Cuánto cuesta automatizar con IA en una pyme (2026)](https://eraldia.com/blog/cuanto-cuesta-automatizacion-ia-pyme/): rangos orientativos de precios de la línea pyme.
 - [Qué hace un consultor de IA para pymes](https://eraldia.com/blog/que-hace-consultor-ia-pyme/).
-- [Blog](https://eraldia.com/blog/) · [Sobre Gorka Alapont](https://eraldia.com/sobre-mi/)
+- [Blog](https://eraldia.com/blog/) · [Equipo de Eraldia](https://eraldia.com/sobre-mi/)
 
 ## Contacto
 

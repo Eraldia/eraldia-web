@@ -40,8 +40,8 @@ const sameAs = [LINKEDIN_URL, TWITTER_URL].filter(Boolean);
 const pathname = Astro.url.pathname;
 const currentPath = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
 const isServiciosActive = currentPath.startsWith('/servicios');
-const isConsultingPage = isHome || isServiciosActive;
-const isSobreMiActive = currentPath.startsWith('/sobre-mi');
+const isTeamActive = currentPath.startsWith('/sobre-mi');
+const isConsultingPage = isHome || isServiciosActive || isTeamActive;
 const isBlogActive = currentPath.startsWith('/blog');
 const isParaPymesActive =
   currentPath.startsWith('/para-pymes') ||
@@ -181,7 +181,7 @@ const currentYear = new Date().getFullYear();
         <nav class="header__nav" id="header-navigation" aria-label="Navegación principal">
           <a href={url('/servicios/')} class={`header__nav-link${isServiciosActive ? ' header__nav-link--active' : ''}`}>Servicios</a>
           <a href={url('/para-pymes/')} class={`header__nav-link${isParaPymesActive ? ' header__nav-link--active' : ''}`}>Para pymes</a>
-          <a href={url('/sobre-mi/')} class={`header__nav-link${isSobreMiActive ? ' header__nav-link--active' : ''}`}>Sobre mí</a>
+          <a href={url('/sobre-mi/')} class={`header__nav-link${isTeamActive ? ' header__nav-link--active' : ''}`}>Equipo</a>
           <a href={url('/blog/')} class={`header__nav-link${isBlogActive ? ' header__nav-link--active' : ''}`}>Blog</a>
           <a href={url('/#contacto')} class:list={[isConsultingPage ? 'consulting-button' : 'header__nav-link']}>
             Contacto{isConsultingPage && <span aria-hidden="true">→</span>}
@@ -278,7 +278,7 @@ const currentYear = new Date().getFullYear();
             <div class="footer__nav-group">
               <div class="footer__nav-title">Eraldia</div>
               <ul class="footer__nav-list">
-                <li><a href={url('/sobre-mi/')} class="footer__nav-link">Sobre mí</a></li>
+                <li><a href={url('/sobre-mi/')} class="footer__nav-link">Equipo</a></li>
                 <li><a href={url('/playbook/')} class="footer__nav-link">Playbook de IA</a></li>
                 <li><a href={url('/diagnostico-express/')} class="footer__nav-link">Diagnóstico exprés</a></li>
                 <li><a href={url('/blog/')} class="footer__nav-link">Blog</a></li>
@@ -288,7 +288,7 @@ const currentYear = new Date().getFullYear();
             <div class="footer__nav-group">
               <div class="footer__nav-title">Contacto</div>
               <ul class="footer__nav-list">
-                <li><a href={url('/#contacto')} class="footer__nav-link">Escríbeme</a></li>
+                <li><a href={url('/#contacto')} class="footer__nav-link">Escríbenos</a></li>
                 <li><a href={`mailto:${CONTACT_EMAIL}`} class="footer__nav-link">{CONTACT_EMAIL}</a></li>
                 {LINKEDIN_URL && (
                   <li><a href={LINKEDIN_URL} class="footer__nav-link" rel="noopener" target="_blank">LinkedIn</a></li>

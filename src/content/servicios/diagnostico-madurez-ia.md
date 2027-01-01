@@ -14,21 +14,21 @@ Eso es lo que entrega este diagnóstico.
 
 ## Cómo funciona
 
-**1. Sesiones con dirección y con los departamentos clave.** Entiendo el negocio, sus prioridades y dónde duele: qué procesos concentran el trabajo, dónde se pierde margen, qué se ha probado ya con IA y qué ha pasado con ello.
+**1. Sesiones con dirección y con los departamentos clave.** Identificamos las prioridades y dificultades del negocio: qué procesos concentran el trabajo, dónde se pierde margen, qué se ha probado ya con IA y qué ha pasado con ello.
 
-**2. Revisión de sistemas y datos.** Analizo las herramientas que ya usáis, cómo fluye la información entre ellas y en qué estado están los datos que una IA necesitaría para ser útil de verdad.
+**2. Revisión de sistemas y datos.** Analizamos las herramientas que ya usáis, cómo fluye la información entre ellas y en qué estado están los datos que una IA necesitaría para ser útil de verdad.
 
-**3. Evaluación por capas.** Mido la madurez de la empresa en las capas que luego forman el sistema operativo de IA: estrategia y gobierno, datos y conocimiento, procesos y automatización, y personas y adopción.
+**3. Evaluación por capas.** Medimos la madurez de la empresa en las capas que luego forman el sistema operativo de IA: estrategia y gobierno, datos y conocimiento, procesos y automatización, y personas y adopción.
 
 ## Qué te llevas
 
 - **Mapa de madurez** de tu empresa por áreas, en lenguaje de negocio, no de tecnología.
 - **Oportunidades priorizadas** por impacto y esfuerzo, con los riesgos de cada una sobre la mesa.
 - **Los riesgos que ya tienes hoy** (uso de IA sin criterio, datos expuestos, dependencia de herramientas) y cómo atajarlos.
-- **Un plan de primeros 90 días** accionable, que puedes ejecutar conmigo o con quien tú decidas.
+- **Un plan de primeros 90 días** accionable, que puedes ejecutar con Eraldia o con quien tú decidas.
 
 ## Condiciones
 
 **Propuesta cerrada por escrito antes de empezar** —alcance, plazo e importe—, nunca por horas. El diagnóstico es la base natural del [diseño de tu sistema operativo de IA](/servicios/sistema-operativo-ia/), pero tiene valor por sí mismo y no te compromete a nada más.
 
-El primer paso es una [conversación de 30 minutos](/#contacto), gratuita: me cuentas dónde está tu empresa y te digo con honestidad si este diagnóstico te va a aportar o no.
+El primer paso es una [conversación de 30 minutos](/#contacto), gratuita: nos cuentas en qué punto está tu empresa y vemos si el diagnóstico encaja.

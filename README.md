@@ -66,3 +66,11 @@ En `wrangler.jsonc`:
 Mientras no haya dominio propio: GitHub Actions despliega a GitHub Pages en cada push a `main`, en **https://sailwave-ai.github.io/eraldia-web/** (subcarpeta, porque el repo se llama `eraldia-web`). El workflow define `ASTRO_SITE` y `ASTRO_BASE` para que enlaces y assets funcionen en esa subcarpeta; en local y en producción la base es `/`.
 
 El plan de producción es Cloudflare Pages con el dominio `eraldia.com` — pasos en [`docs/PUBLICACION.md`](docs/PUBLICACION.md).
+
+## Fotografías de archivo
+
+Las fotografías editoriales se sirven en WebP desde `public/images/editorial/` y están sujetas a la [licencia de Pexels](https://www.pexels.com/license/).
+
+- `oficina-compartida.webp` — [Marc Mueller](https://www.pexels.com/photo/man-sitting-in-front-of-computer-380769/)
+- `reunion-de-trabajo.webp` — [fauxels](https://www.pexels.com/photo/man-wearing-brown-suit-jacket-3184339/)
+- `mesa-de-trabajo.webp` — [fauxels](https://www.pexels.com/photo/people-discuss-about-graphs-and-rates-3184292/)
