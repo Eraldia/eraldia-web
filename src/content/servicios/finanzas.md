@@ -2,7 +2,7 @@
 title: "Finanzas"
 description: "Facturas, cobros, pagos, bancos y contabilidad conectados con lo que vendes y lo que compras."
 area: transformacion-digital
-weight: 6
+weight: 7
 ---
 
 ## Cuándo tiene sentido

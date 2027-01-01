@@ -2,7 +2,7 @@
 title: "Recursos humanos"
 description: "Jornada, ausencias, gastos, formación, altas y bajas en un mismo sitio, con acceso desde el móvil."
 area: transformacion-digital
-weight: 5
+weight: 6
 ---
 
 ## Cuándo tiene sentido

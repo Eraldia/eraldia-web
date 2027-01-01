@@ -2,7 +2,7 @@
 title: "Supply chain"
 description: "Compras, almacén y entregas con la misma información, desde el pedido al proveedor hasta la mercancía en el cliente."
 area: transformacion-digital
-weight: 3
+weight: 4
 ---
 
 ## Cuándo tiene sentido

@@ -2,7 +2,7 @@
 title: "E-commerce"
 description: "Tu tienda online conectada con clientes, pedidos, facturas y devoluciones, para vender sin copiar datos a mano."
 area: transformacion-digital
-weight: 2
+weight: 3
 ---
 
 ## Cuándo tiene sentido

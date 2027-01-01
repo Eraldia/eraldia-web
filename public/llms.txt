@@ -15,6 +15,7 @@ La estrategia de negocio es el eje transversal: decide qué proyectos se hacen, 
 ### Transformación digital
 
 - [Customer centricity](https://eraldia.com/servicios/customer-centricity/). Ficha única de cliente, ofertas, pedidos e incidencias.
+- [Marketing](https://eraldia.com/servicios/marketing/). Calendario de contenidos, redes, blog, newsletters, workflows de email y anuncios.
 - [E-commerce](https://eraldia.com/servicios/e-commerce/). Tienda online conectada con pedidos, facturas y devoluciones.
 - [Supply chain](https://eraldia.com/servicios/supply-chain/). Compras, almacén, lotes y previsión de faltas.
 - [Calidad y trazabilidad](https://eraldia.com/servicios/calidad-trazabilidad/). Documentos, incidencias, auditorías y retirada de lotes.

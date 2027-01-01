@@ -17,7 +17,7 @@ Cuando ventas, administración y atención al cliente guardan cada uno su propia
 - **Tarifas por segmento y moneda**, con fechas de vigencia.
 - **Equipo comercial en ruta:** visitas, informes y pedidos desde la tableta.
 - **Consultas y reclamaciones** con responsable y plazo de respuesta.
-- **Campañas de correo por segmentos** y encuestas de satisfacción.
+- **Encuestas de satisfacción** y campañas de correo por segmentos, junto con [marketing](/servicios/marketing/).
 
 ## Cómo lo ponemos en marcha
 

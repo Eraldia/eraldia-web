@@ -2,7 +2,7 @@
 title: "Calidad y trazabilidad"
 description: "Documentos vigentes, incidencias con responsable y cada lote localizado, del proveedor al cliente."
 area: transformacion-digital
-weight: 4
+weight: 5
 ---
 
 ## Cuándo tiene sentido

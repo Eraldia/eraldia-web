@@ -14,7 +14,7 @@ export const SERVICE_AREAS: Record<(typeof SERVICE_AREA_IDS)[number], ServiceAre
   },
   'transformacion-digital': {
     title: 'Transformación digital',
-    description: 'Clientes, e-commerce, supply chain, calidad, personas y finanzas con los mismos datos.',
+    description: 'Clientes, marketing, e-commerce, supply chain, calidad, personas y finanzas con los mismos datos.',
   },
   ia: {
     title: 'Inteligencia artificial',
