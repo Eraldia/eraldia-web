@@ -6,9 +6,9 @@ import ContactForm from '../components/ContactForm.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { CONTACT_EMAIL } from '../consts';
 
-const title = 'Consultoría tecnológica para empresas de Córdoba';
+const title = 'Consultoría tecnológica y de IA para empresas de Córdoba';
 const description =
-  'Compras, almacén, trazabilidad, facturas y ciberseguridad para empresas de Córdoba y provincia. La primera conversación es gratuita y dura 30 minutos.';
+  'IA, automatización de procesos, trazabilidad, facturas y ciberseguridad para empresas de Córdoba y provincia. Primera conversación gratuita de 30 minutos.';
 
 const mejoras = [
   {
@@ -33,21 +33,48 @@ const mejoras = [
   },
 ];
 
+const ia = [
+  {
+    href: '/servicios/enjambres-de-agentes/',
+    title: 'Ofertas a partir de un correo',
+    text: 'Un agente lee la petición, otro comprueba tarifa y stock y otro redacta la oferta. Una persona la aprueba y la envía.',
+  },
+  {
+    href: '/servicios/automatizacion/',
+    title: 'Albaranes y facturas sin teclear',
+    text: 'Extraemos los datos de cada documento y los llevamos a tu programa, sin copiar y pegar.',
+  },
+  {
+    href: '/servicios/automatizacion/',
+    title: 'Respuestas a las preguntas repetidas',
+    text: 'Un asistente contesta por web o WhatsApp y te pasa lo que necesita una persona.',
+  },
+  {
+    href: '/servicios/gobernanza-ia/',
+    title: 'Normas para usar la IA',
+    text: 'Qué herramientas puede usar tu equipo, con qué datos y quién responde de cada uso.',
+  },
+];
+
 const facturaUrl = 'https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html';
 
 // También van en el schema FAQPage.
 const faqs = [
   {
-    q: '¿Tenéis oficina en Córdoba?',
-    a: 'No. Nuestro equipo trabaja desde Bilbao y hacemos en remoto el diagnóstico, la implantación y la formación. Si una fase necesita que vayamos a tus instalaciones, lo acordamos antes por escrito, con su coste.',
-  },
-  {
     q: '¿Tengo que cambiar mi programa de gestión?',
     a: 'No siempre. Podemos trabajar con nuestro propio CRM/ERP o conectar las herramientas que ya usas. Lo decidimos contigo en el diagnóstico.',
   },
   {
+    q: '¿Qué proceso conviene automatizar primero con IA?',
+    a: 'Uno repetitivo, con bastante volumen y fácil de medir, como pasar albaranes o preparar ofertas. Empezamos con un piloto y casos reales, y comparamos tiempo y errores con la forma de trabajar actual.',
+  },
+  {
+    q: '¿Qué pasa con los datos de mi empresa si usamos IA?',
+    a: 'Las herramientas se contratan a nombre de tu empresa. Cada agente accede solo a los datos que necesita, queda registrado lo que hace y las acciones delicadas esperan a que una persona las apruebe.',
+  },
+  {
     q: '¿Cuánto se tarda y cuánto cuesta empezar?',
-    a: 'El diagnóstico dura normalmente dos semanas. Acordamos el alcance, el plazo y el importe por escrito antes de empezar. Si después contratas la implantación con Eraldia, el diagnóstico se descuenta del proyecto.',
+    a: 'El diagnóstico dura normalmente dos semanas, y construir una automatización a medida, entre dos y cuatro. Acordamos el alcance, el plazo y el importe por escrito antes de empezar. Si después contratas la implantación con Eraldia, el diagnóstico se descuenta del proyecto.',
   },
   {
     q: '¿Cuándo es obligatoria la factura electrónica entre empresas?',
@@ -88,7 +115,7 @@ const schema = {
 
   <PageHeader
     title={title}
-    description="Ayudamos a empresas de Córdoba y provincia a controlar compras, almacén, lotes y facturas, y a proteger sus sistemas. Trabajamos en remoto desde Bilbao, con el alcance y el importe acordados por escrito."
+    description="Ayudamos a empresas de Córdoba y provincia a automatizar procesos con IA, controlar compras, almacén y facturas, y proteger sus sistemas. Acordamos el alcance y el importe por escrito antes de empezar."
     long
   >
     <div class="actions">
@@ -111,6 +138,29 @@ const schema = {
               <span>
                 <strong class="list__title">{mejora.title}</strong>
                 <span class="list__text">{mejora.text}</span>
+              </span>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="ia" aria-labelledby="ia-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="ia-title">IA y automatización para el trabajo repetitivo</h2>
+        <p>Empezamos con un solo proceso y medimos el resultado antes de ampliarlo. Si te basta con una automatización sencilla, sin IA, te lo diremos.</p>
+        <a class="link" href={url('/diagnostico-express/')}>Descubre qué automatizar primero <Arrow /></a>
+      </div>
+      <ul class="list" role="list">
+        {ia.map(caso => (
+          <li>
+            <a class="list__link" href={url(caso.href)}>
+              <span>
+                <strong class="list__title">{caso.title}</strong>
+                <span class="list__text">{caso.text}</span>
               </span>
               <Arrow />
             </a>
