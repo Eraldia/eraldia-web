@@ -33,7 +33,7 @@ Un consultor de IA para empresas hace tres cosas: **identifica qué procesos de 
 
 Los precios de mercado en 2026 se mueven en rangos amplios según el proyecto: un diagnóstico de entrada cuesta unos cientos de euros y cada automatización implantada, una horquilla de unos pocos miles. Publicamos el desglose completo, con sus rangos orientativos, en [la guía de precios](/blog/cuanto-cuesta-automatizacion-ia-pyme/).
 
-En Eraldia trabajamos directamente con tu equipo. Conoce [cómo trabajamos](/sobre-mi/) o empieza por un [diagnóstico](/servicios/diagnostico-ia/).
+En Eraldia trabajamos directamente con tu equipo. Conoce [cómo trabajamos](/sobre-mi/) o empieza por un [diagnóstico](/servicios/diagnostico-de-negocio/).
 
 ## Preguntas frecuentes
 

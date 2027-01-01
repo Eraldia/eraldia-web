@@ -28,7 +28,12 @@ La estrategia de negocio es el eje transversal: decide qué proyectos se hacen, 
 
 ### Strategy
 
-- [Estrategia de negocio y hoja de ruta](https://eraldia.com/servicios/estrategia-de-negocio/). Qué proyectos merecen la pena, en qué orden y cómo medirlos.
+- [Diagnóstico de negocio](https://eraldia.com/servicios/diagnostico-de-negocio/). Procesos, sistemas, riesgos y uso de la IA, en un solo diagnóstico.
+- [Objetivos y hoja de ruta](https://eraldia.com/servicios/estrategia-de-negocio/). Pocos proyectos, con orden, responsable e indicador.
+- [Producto, mercados y canales](https://eraldia.com/servicios/producto-mercados-canales/). Qué vender, a quién, dónde y con qué margen.
+- [Inversión y proveedores](https://eraldia.com/servicios/inversion-y-proveedores/). Coste completo, comparación de ofertas y condiciones.
+- [Personas y cambio](https://eraldia.com/servicios/personas-y-cambio/). Responsables, formación por puesto y equipo piloto.
+- [Seguimiento con dirección](https://eraldia.com/servicios/acompanamiento-estrategico/). Una reunión al mes con indicadores y decisiones.
 
 ## Cómo trabajamos
 

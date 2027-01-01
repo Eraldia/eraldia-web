@@ -24,6 +24,6 @@ Tu gestoría sigue calculando las nóminas y presentando los seguros sociales.
 
 Empezamos por la jornada y las ausencias, que usa todo el equipo desde el primer día. Después añadimos gastos y formación.
 
-Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/transformacion-digital/).
+Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/diagnostico-de-negocio/).
 
 [Cuéntanos cómo os organizáis](/#contacto).

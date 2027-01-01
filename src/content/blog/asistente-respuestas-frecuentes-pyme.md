@@ -38,7 +38,7 @@ Si tu equipo responde cada día las mismas preguntas por correo o WhatsApp, un *
 
 Tres números, antes y después: **tiempo medio de primera respuesta**, **horas semanales del equipo en consultas repetidas** y **consultas perdidas** (las que nadie llegó a contestar). Si el asistente no mueve esos tres números en un mes, algo está mal planteado.
 
-Para saber si encaja en tu empresa, podemos evaluar tus consultas en un [diagnóstico de dos semanas](/servicios/diagnostico-ia/).
+Para saber si encaja en tu empresa, podemos evaluar tus consultas en un [diagnóstico de dos semanas](/servicios/diagnostico-de-negocio/).
 
 ## Preguntas frecuentes
 

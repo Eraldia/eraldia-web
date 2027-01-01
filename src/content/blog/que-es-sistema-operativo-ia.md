@@ -45,7 +45,7 @@ Cuando una mediana empresa tiene su sistema operativo de IA en marcha, esto es l
 4. **Cada automatización tiene un responsable y una métrica**, no solo un entusiasmo inicial.
 5. **La formación llega por rol**: quien vende, quien produce y quien dirige no reciben la misma sesión genérica sobre IA.
 
-Diseñar esa estructura, capa por capa, es el trabajo del [diseño de tu sistema operativo de IA](/servicios/sistema-operativo-ia/). Y antes de diseñar nada, conviene saber con precisión en qué punto está tu empresa hoy: para eso existe el [diagnóstico de madurez en IA](/servicios/diagnostico-madurez-ia/), que mide exactamente estas cuatro capas.
+Diseñar esa estructura, capa por capa, es el trabajo del [diseño de tu sistema operativo de IA](/servicios/sistema-operativo-ia/). Y antes de diseñar nada, conviene saber con precisión en qué punto está tu empresa hoy: para eso existe el [diagnóstico de madurez en IA](/servicios/diagnostico-de-negocio/), que mide exactamente estas cuatro capas.
 
 ## Preguntas frecuentes
 

@@ -28,7 +28,7 @@ Diseñarlo ayuda a las empresas que ya tienen varias iniciativas de IA y necesit
 
 ## Cómo se trabaja
 
-En sesiones de trabajo con dirección y los responsables de área, sobre el resultado del [diagnóstico de madurez](/servicios/diagnostico-madurez-ia/). Alcance, plazo e importe cerrados por escrito antes de empezar. El equipo que diseña la estrategia también la presenta y la explica a tu comité.
+En sesiones de trabajo con dirección y los responsables de área, sobre el resultado del [diagnóstico de madurez](/servicios/diagnostico-de-negocio/). Alcance, plazo e importe cerrados por escrito antes de empezar. El equipo que diseña la estrategia también la presenta y la explica a tu comité.
 
 ## Condiciones
 

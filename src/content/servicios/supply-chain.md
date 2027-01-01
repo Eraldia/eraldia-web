@@ -23,6 +23,6 @@ Cuando el stock del sistema no coincide con el del almacén, las faltas se descu
 
 Empezamos por las recepciones y un recuento completo. Cuando el stock cuadra, añadimos la previsión y los traspasos.
 
-Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/transformacion-digital/).
+Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/diagnostico-de-negocio/).
 
 [Cuéntanos dónde se atasca la mercancía](/#contacto).

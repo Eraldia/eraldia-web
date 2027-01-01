@@ -52,7 +52,7 @@ No es una plantilla a copiar literalmente: cada empresa tiene su propio punto de
 
 ## De la estrategia al documento que se aprueba
 
-Definir esta hoja de ruta es, junto con el modelo de gobierno y la arquitectura de herramientas, uno de los entregables centrales del [diseño del sistema operativo de IA](/servicios/sistema-operativo-ia/): parte del trabajo previo de [estrategia](/blog/estrategia-ia-mediana-empresa/) y del [diagnóstico de madurez](/servicios/diagnostico-madurez-ia/) que sitúa a la empresa antes de fijar fases y presupuestos. El primer paso, como siempre, es una [conversación gratuita](/#contacto) de 30 minutos.
+Definir esta hoja de ruta es, junto con el modelo de gobierno y la arquitectura de herramientas, uno de los entregables centrales del [diseño del sistema operativo de IA](/servicios/sistema-operativo-ia/): parte del trabajo previo de [estrategia](/blog/estrategia-ia-mediana-empresa/) y del [diagnóstico de madurez](/servicios/diagnostico-de-negocio/) que sitúa a la empresa antes de fijar fases y presupuestos. El primer paso, como siempre, es una [conversación gratuita](/#contacto) de 30 minutos.
 
 ## Preguntas frecuentes
 

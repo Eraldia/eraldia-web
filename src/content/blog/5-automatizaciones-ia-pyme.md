@@ -54,4 +54,4 @@ Para cada una verás qué problema resuelve, qué necesitas y qué puedes espera
 
 No por las cinco a la vez. La secuencia que funciona es: **elige el proceso que más horas te roba, automatiza solo ese, mide el resultado y decide el siguiente paso con datos.**
 
-Si quieres saber cuál de estas (u otras) encaja en tu negocio, eso es exactamente lo que hacemos en el [diagnóstico de IA y automatización](/servicios/diagnostico-ia/): dos semanas, precio cerrado y un plan que puedes ejecutar con quien quieras. Y si prefieres empezar más suave, [escríbenos](/#contacto) y lo vemos en una llamada de 30 minutos, gratis.
+Si quieres saber cuál de estas (u otras) encaja en tu negocio, eso es exactamente lo que hacemos en el [diagnóstico de IA y automatización](/servicios/diagnostico-de-negocio/): dos semanas, precio cerrado y un plan que puedes ejecutar con quien quieras. Y si prefieres empezar más suave, [escríbenos](/#contacto) y lo vemos en una llamada de 30 minutos, gratis.

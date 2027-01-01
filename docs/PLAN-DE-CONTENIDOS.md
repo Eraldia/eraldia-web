@@ -37,7 +37,7 @@ con poca competencia.
    política de uso; hoja de ruta por trimestres; dirección de IA externa.
    Público: dirección general y comités de dirección de empresas de 50–500
    empleados. Todo enlaza a `/servicios/sistema-operativo-ia/` y al
-   [diagnóstico de madurez](/servicios/diagnostico-madurez-ia/).
+   [diagnóstico de madurez](/servicios/diagnostico-de-negocio/).
 2. **Local / geográfico** — Bilbao, Bizkaia, Euskadi, Sevilla, Málaga, Andalucía.
    Convierte por intención ("busco a alguien cerca"). Línea pyme.
 3. **Sectorial (línea pyme)** — asesorías/gestorías y despachos de abogados
@@ -164,7 +164,7 @@ el primer día sin desperdiciar lo ya redactado:
   mantener una proporción de al menos 1:1 a favor del cluster estratégico.
 - Piezas estratégicas: enlazan **al menos a un servicio de la escalera
   estratégica** (`/servicios/sistema-operativo-ia/`,
-  `/servicios/diagnostico-madurez-ia/`, `/servicios/acompanamiento-estrategico/`)
+  `/servicios/diagnostico-de-negocio/`, `/servicios/acompanamiento-estrategico/`)
   y, cuando encaje, entre sí (interlinking del cluster). **Sin precios**: la
   línea estratégica no publica tarifas; los CTA llevan a la conversación
   gratuita (`/#contacto`).

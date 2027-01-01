@@ -53,7 +53,7 @@ Ninguna de estas señales es motivo de alarma; son el punto de partida más habi
 - **En gobierno parcial:** identifica qué capa se ha quedado atrás —normalmente datos o personas— y ciérrala antes de ampliar el alcance.
 - **En sistema:** el trabajo pasa a ser de ejecución sostenida: comité de seguimiento, métricas y formación continuada, no diseño desde cero.
 
-Medir con precisión en qué etapa está cada capa de tu empresa es exactamente lo que entrega el [diagnóstico de madurez en IA](/servicios/diagnostico-madurez-ia/): un mapa honesto, en lenguaje de negocio, con un plan de primeros 90 días. Si el resultado apunta a que hace falta más que ajustes puntuales, el paso siguiente es el [diseño del sistema operativo de IA](/servicios/sistema-operativo-ia/) completo.
+Medir con precisión en qué etapa está cada capa de tu empresa es exactamente lo que entrega el [diagnóstico de madurez en IA](/servicios/diagnostico-de-negocio/): un mapa honesto, en lenguaje de negocio, con un plan de primeros 90 días. Si el resultado apunta a que hace falta más que ajustes puntuales, el paso siguiente es el [diseño del sistema operativo de IA](/servicios/sistema-operativo-ia/) completo.
 
 ## Preguntas frecuentes
 

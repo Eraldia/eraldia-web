@@ -48,7 +48,7 @@ Esto no exige un despliegue masivo previo. Exige que el piloto sea la primera pi
 
 ## Qué hacer si ya tienes pilotos atascados
 
-Si reconoces varios de los patrones anteriores en pilotos que ya llevas meses arrastrando, el orden que funciona no es lanzar un piloto nuevo: es primero entender en qué capa está el problema. Un [diagnóstico de madurez en IA](/servicios/diagnostico-madurez-ia/) sitúa exactamente ahí a tu empresa —estrategia, datos, procesos, personas— y de ahí sale, si toca, el [diseño del sistema operativo de IA](/servicios/sistema-operativo-ia/) que convierte los pilotos sueltos en una hoja de ruta con dueños, métricas y fechas. El primer paso es una [conversación gratuita](/#contacto) de 30 minutos.
+Si reconoces varios de los patrones anteriores en pilotos que ya llevas meses arrastrando, el orden que funciona no es lanzar un piloto nuevo: es primero entender en qué capa está el problema. Un [diagnóstico de madurez en IA](/servicios/diagnostico-de-negocio/) sitúa exactamente ahí a tu empresa —estrategia, datos, procesos, personas— y de ahí sale, si toca, el [diseño del sistema operativo de IA](/servicios/sistema-operativo-ia/) que convierte los pilotos sueltos en una hoja de ruta con dueños, métricas y fechas. El primer paso es una [conversación gratuita](/#contacto) de 30 minutos.
 
 ## Preguntas frecuentes
 

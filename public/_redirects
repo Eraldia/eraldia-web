@@ -121,3 +121,12 @@
 /zonas /servicios/ 301
 /tags/medianas%20empresas/ /tags/empresas/ 301
 /tags/medianas%20empresas /tags/empresas/ 301
+# Servicios reunidos en la estrategia de negocio.
+/servicios/transformacion-digital/ /servicios/diagnostico-de-negocio/ 301
+/servicios/transformacion-digital /servicios/diagnostico-de-negocio/ 301
+/servicios/diagnostico-ia/ /servicios/diagnostico-de-negocio/ 301
+/servicios/diagnostico-ia /servicios/diagnostico-de-negocio/ 301
+/servicios/diagnostico-madurez-ia/ /servicios/diagnostico-de-negocio/ 301
+/servicios/diagnostico-madurez-ia /servicios/diagnostico-de-negocio/ 301
+/servicios/consultoria-tecnologica/ /servicios/inversion-y-proveedores/ 301
+/servicios/consultoria-tecnologica /servicios/inversion-y-proveedores/ 301

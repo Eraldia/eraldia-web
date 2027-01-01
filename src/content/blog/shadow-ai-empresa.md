@@ -52,7 +52,7 @@ La política de uso, por sí sola, no basta si no va acompañada de una herramie
 - **Prioriza una herramienta corporativa para los usos más frecuentes.** Suele bastar con cubrir dos o tres casos de uso reales para que el uso no gobernado baje de forma notable.
 - **Escribe la política de uso y comunícala**, sin dejarla en un documento que nadie lee.
 
-Este es el trabajo de gobierno que se aborda en el [diseño del sistema operativo de IA](/servicios/sistema-operativo-ia/): convertir un riesgo difuso en una política concreta, con herramientas y formación detrás. Y si todavía no sabes hasta qué punto el shadow AI está extendido en tu empresa, el [diagnóstico de madurez en IA](/servicios/diagnostico-madurez-ia/) lo mide como parte de la capa de estrategia y gobierno, junto con lo que ya vimos al hablar de [qué es un sistema operativo de IA](/blog/que-es-sistema-operativo-ia/).
+Este es el trabajo de gobierno que se aborda en el [diseño del sistema operativo de IA](/servicios/sistema-operativo-ia/): convertir un riesgo difuso en una política concreta, con herramientas y formación detrás. Y si todavía no sabes hasta qué punto el shadow AI está extendido en tu empresa, el [diagnóstico de madurez en IA](/servicios/diagnostico-de-negocio/) lo mide como parte de la capa de estrategia y gobierno, junto con lo que ya vimos al hablar de [qué es un sistema operativo de IA](/blog/que-es-sistema-operativo-ia/).
 
 ## Preguntas frecuentes
 

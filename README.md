@@ -1,6 +1,6 @@
 # Eraldia — web
 
-Web de **Eraldia**, consultoría tecnológica, de transformación digital, inteligencia artificial y ciberseguridad.
+Web de **Eraldia**, consultoría tecnológica con tres pilares, ciberseguridad, transformación digital e inteligencia artificial, y la estrategia de negocio como eje.
 
 Construida con [Astro](https://astro.build/), generador de sitios estáticos.
 

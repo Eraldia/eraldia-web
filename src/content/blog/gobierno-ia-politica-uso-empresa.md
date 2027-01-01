@@ -45,7 +45,7 @@ Cualquier política de uso de IA en una empresa española convive con las obliga
 
 ## Cómo se construye sin frenar el negocio
 
-La política de uso no debería redactarla una sola persona en un despacho: sale de sesiones cortas con los responsables de cada área, sobre los casos de uso reales que ya existen o están a punto de aparecer. Es exactamente el trabajo que se hace al diseñar el [sistema operativo de IA](/servicios/sistema-operativo-ia/) de una empresa, donde la capa de estrategia y gobierno incluye esta política como entregable, no como anexo. Si primero quieres saber en qué punto está tu empresa, el [diagnóstico de madurez en IA](/servicios/diagnostico-madurez-ia/) también evalúa el estado del gobierno actual. El primer paso es una [conversación gratuita](/#contacto) de 30 minutos.
+La política de uso no debería redactarla una sola persona en un despacho: sale de sesiones cortas con los responsables de cada área, sobre los casos de uso reales que ya existen o están a punto de aparecer. Es exactamente el trabajo que se hace al diseñar el [sistema operativo de IA](/servicios/sistema-operativo-ia/) de una empresa, donde la capa de estrategia y gobierno incluye esta política como entregable, no como anexo. Si primero quieres saber en qué punto está tu empresa, el [diagnóstico de madurez en IA](/servicios/diagnostico-de-negocio/) también evalúa el estado del gobierno actual. El primer paso es una [conversación gratuita](/#contacto) de 30 minutos.
 
 ## Preguntas frecuentes
 

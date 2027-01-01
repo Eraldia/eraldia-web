@@ -24,6 +24,6 @@ Nuestro CRM/ERP se conecta hoy con Shopify. Si tu tienda funciona con otra plata
 
 Conectamos primero los pedidos y los clientes, y comprobamos que cuadran. Después añadimos facturas, descuentos y devoluciones.
 
-Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/transformacion-digital/).
+Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/diagnostico-de-negocio/).
 
 [Cuéntanos cómo vendes hoy](/#contacto).

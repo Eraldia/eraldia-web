@@ -25,6 +25,6 @@ Adaptamos los criterios a las normas que aplica tu empresa. La certificación la
 
 Empezamos por los documentos vigentes y las incidencias abiertas. Cerramos la fase con un simulacro de retirada hecho con datos reales.
 
-Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/transformacion-digital/).
+Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/diagnostico-de-negocio/).
 
 [Cuéntanos qué normas aplicas](/#contacto).

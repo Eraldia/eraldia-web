@@ -25,6 +25,6 @@ La presentación de impuestos sigue en manos de tu asesoría.
 
 Trabajamos un mes en paralelo con tu contabilidad actual. Solo cambiamos cuando los dos cierres cuadran y al empezar un ejercicio.
 
-Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/transformacion-digital/).
+Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/diagnostico-de-negocio/).
 
 [Cuéntanos cómo cierras el mes](/#contacto).

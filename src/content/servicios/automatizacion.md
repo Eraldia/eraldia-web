@@ -28,6 +28,6 @@ Aquí es donde el plan se convierte en realidad. Tomamos una de las automatizaci
 
 ## Precio y condiciones
 
-**Precio cerrado por proyecto (IVA aparte), acordado por escrito antes de empezar.** El importe depende del alcance y de cuántos sistemas haya que conectar; el plazo habitual es de 2 a 4 semanas según la complejidad. Si vienes del [diagnóstico](/servicios/diagnostico-ia/), su importe se descuenta.
+**Precio cerrado por proyecto (IVA aparte), acordado por escrito antes de empezar.** El importe depende del alcance y de cuántos sistemas haya que conectar; el plazo habitual es de 2 a 4 semanas según la complejidad. Si vienes del [diagnóstico](/servicios/diagnostico-de-negocio/), su importe se descuenta.
 
 Las herramientas que se usen (suscripciones de Make, APIs de IA, etc.) se contratan **a tu nombre**: el sistema es tuyo, tu equipo puede mantenerlo.

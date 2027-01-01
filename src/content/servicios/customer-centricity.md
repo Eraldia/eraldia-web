@@ -23,6 +23,6 @@ Cuando ventas, administración y atención al cliente guardan cada uno su propia
 
 Empezamos con un equipo de ventas pequeño y sus clientes reales. Cuando registra ahí todas sus ofertas y pedidos, ampliamos al resto.
 
-Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/transformacion-digital/).
+Podemos ponerlo en marcha con nuestro propio CRM/ERP o conectando las herramientas que ya usas. Lo decidimos contigo en el [diagnóstico](/servicios/diagnostico-de-negocio/).
 
 [Cuéntanos cómo trabajáis con vuestros clientes](/#contacto).
