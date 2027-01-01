@@ -27,12 +27,12 @@ export const TWITTER_HANDLE = '@alapontg';
 export const TWITTER_URL = 'https://twitter.com/alapontg';
 
 // Titular de la web, para el aviso legal y la política de privacidad.
-// PENDIENTE: rellenar antes de publicar. Si es una sociedad, añadir también en
-// src/pages/aviso-legal.astro los datos de inscripción en el Registro Mercantil.
-export const LEGAL_OWNER = '[PENDIENTE: titular]';
-export const LEGAL_NIF = '[PENDIENTE: NIF]';
-export const LEGAL_ADDRESS = '[PENDIENTE: domicilio]';
+// Son datos personales y este repositorio es público: no escribirlos aquí. Se leen al
+// compilar de las variables de Cloudflare (ver docs/PUBLICACION.md).
+export const LEGAL_OWNER = import.meta.env.LEGAL_OWNER ?? '[PENDIENTE: titular]';
+export const LEGAL_NIF = import.meta.env.LEGAL_NIF ?? '[PENDIENTE: NIF]';
+export const LEGAL_ADDRESS = import.meta.env.LEGAL_ADDRESS ?? '[PENDIENTE: domicilio]';
 
 // Clave pública del widget antispam (Cloudflare Turnstile). Vacía, el filtro está apagado.
-// El secreto va aparte: npx wrangler secret put TURNSTILE_SECRET
+// El secreto va aparte: npx wrangler versions secret put TURNSTILE_SECRET
 export const TURNSTILE_SITE_KEY = '';

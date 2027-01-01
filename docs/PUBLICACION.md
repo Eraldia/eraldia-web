@@ -88,7 +88,9 @@ Cloudflare → **Web Analytics** (gratis, sin cookies, no requiere banner RGPD):
 ## Paso 5 — Checklist legal mínimo (España)
 
 Antes de captar leads en serio:
-- [ ] Rellenar `LEGAL_OWNER`, `LEGAL_NIF` y `LEGAL_ADDRESS` en `src/consts.ts`: salen en `/aviso-legal/` y en `/privacidad/`.
+- [ ] Poner `LEGAL_OWNER`, `LEGAL_NIF` y `LEGAL_ADDRESS` en Cloudflare → Worker `eraldia-web` → **Settings → Build →
+      Build variables and secrets**: salen en `/aviso-legal/` y en `/privacidad/`. No van en el repositorio, que es
+      público. Se leen al compilar: tras cambiarlas hay que volver a desplegar.
 - [ ] Revisar los dos textos con quien lleve la parte legal.
 - [ ] Borrar los leads con más de un año sin contacto, que es el plazo que promete la política.
 
