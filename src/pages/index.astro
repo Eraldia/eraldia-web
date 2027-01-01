@@ -11,7 +11,6 @@ import Pattern from '../components/Pattern.astro';
 // foto en la pieza que le toca. La cuarta pieza, la lima, es la estrategia.
 const slides = [
   {
-    label: 'Consultoría tecnológica',
     first: 'Tecnología que', second: 'impulsa tu empresa',
     text: 'Ciberseguridad, transformación digital e inteligencia artificial, con la estrategia de tu negocio como eje.',
     href: '#contacto', action: 'Cuéntanos tu reto',
@@ -49,7 +48,7 @@ const axis = SERVICE_AREAS.strategy;
             const Heading = index === 0 ? 'h1' : 'h2';
             return (
               <div class="hero__slide" hidden={index !== 0}>
-                <p class="nota">{label}</p>
+                {label && <p class="nota">{label}</p>}
                 <Heading class="hero__title">{first}<br/>{second}</Heading>
                 <p>{text}</p>
                 <div class="actions">
