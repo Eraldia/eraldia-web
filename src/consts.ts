@@ -4,7 +4,7 @@
 
 export const SITE_TITLE = 'Eraldia';
 export const SITE_DESCRIPTION =
-  'Consultoría tecnológica, transformación digital, inteligencia artificial y ciberseguridad. En Eraldia te ayudamos a modernizar sistemas, mejorar procesos y proteger tu negocio.';
+  'Consultoría tecnológica en ciberseguridad, transformación digital e inteligencia artificial, con la estrategia de tu negocio como eje. Auditorías, CRM/ERP, e-commerce y agentes de IA.';
 export const TAGLINE = 'Tecnología que impulsa tu empresa';
 export const AUTHOR = 'Gorka Alapont';
 

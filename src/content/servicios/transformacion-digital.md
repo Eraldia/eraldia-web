@@ -1,8 +1,8 @@
 ---
 title: "Diagnóstico de transformación digital"
 description: "Identifica qué procesos conviene simplificar, digitalizar o automatizar para que el equipo pueda trabajar mejor."
-area: transformacion-digital
-weight: 1
+area: strategy
+weight: 3
 ---
 
 ## Cuándo tiene sentido

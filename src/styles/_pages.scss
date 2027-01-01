@@ -66,7 +66,7 @@
   height: 2px;
   background: var(--filete);
 
-  div { width: var(--progress, 33.333%); height: 100%; background: var(--texto); transition: width .25s; }
+  div { width: var(--progress); height: 100%; background: var(--texto); transition: width .25s; }
 }
 
 .hero__figure {
@@ -103,9 +103,10 @@
   display: grid;
   border: 1px solid var(--filete);
 
-  @media (min-width: $bp-sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  @media (min-width: $bp-lg) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (min-width: $bp-nav) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+.areas__title { max-width: 18ch; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 
 .areas__item {
   display: grid;
@@ -129,6 +130,17 @@
   .area-piece { margin-bottom: clamp(1.5rem, 5vw, 5rem); }
   .arrow { color: var(--enlace); }
   .list__title, .list__text { grid-column: 1 / -1; margin-top: 0; }
+}
+
+// El eje cruza los tres pilares
+.areas__item--axis {
+  grid-column: 1 / -1;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1.25rem clamp(1.25rem, 3vw, 2.5rem);
+
+  .area-piece { margin: 0; }
+  .list__text { margin-top: .4rem; }
 }
 
 // --- Método ---------------------------------------------------------------------------
@@ -248,7 +260,14 @@ dl.list { > div + div { border-top: 1px solid var(--filete); } }
 .area {
   padding-block: clamp(2.5rem, 6vw, 5.5rem);
 
-  & + & { border-top: 1px solid var(--filete); }
+  // Filete entre pilares, al ancho del contenido
+  &.claro + &.claro::before {
+    content: '';
+    display: block;
+    width: calc(min(100%, var(--ancho)) - 2 * var(--lado));
+    margin: calc(-1 * clamp(2.5rem, 6vw, 5.5rem)) auto clamp(2.5rem, 6vw, 5.5rem);
+    border-top: 1px solid var(--filete);
+  }
   .area-piece { width: clamp(64px, 8vw, 104px); margin-bottom: 1rem; }
   .list { align-self: start; }
 }

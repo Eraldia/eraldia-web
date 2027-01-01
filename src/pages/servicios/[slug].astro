@@ -1,9 +1,11 @@
 ---
 import { url } from '../../utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Arrow from '../../components/Arrow.astro';
 import Cta from '../../components/Cta.astro';
 import PageHeader from '../../components/PageHeader.astro';
 import { getCollection, render } from 'astro:content';
+import { SERVICE_AREAS } from '../../service-areas';
 
 export async function getStaticPaths() {
   const servicios = await getCollection('servicios');
@@ -16,8 +18,9 @@ export async function getStaticPaths() {
 const { servicio } = Astro.props;
 const { Content } = await render(servicio);
 
-const allServicios = await getCollection('servicios');
-allServicios.sort((a, b) => (a.data.weight ?? 99) - (b.data.weight ?? 99));
+const area = SERVICE_AREAS[servicio.data.area];
+const related = await getCollection('servicios', ({ data }) => data.area === servicio.data.area);
+related.sort((a, b) => a.data.weight - b.data.weight);
 ---
 
 <BaseLayout title={servicio.data.title} description={servicio.data.description}>
@@ -25,7 +28,7 @@ allServicios.sort((a, b) => (a.data.weight ?? 99) - (b.data.weight ?? 99));
 <PageHeader
   title={servicio.data.title}
   description={servicio.data.description}
-  crumbs={[{ name: 'Servicios', href: '/servicios/' }]}
+  crumbs={[{ name: 'Servicios', href: '/servicios/' }, { name: area.title, href: `/servicios/#${servicio.data.area}` }]}
   long
 />
 
@@ -33,15 +36,16 @@ allServicios.sort((a, b) => (a.data.weight ?? 99) - (b.data.weight ?? 99));
   <div class="container reading">
     <aside class="reading__aside">
       <nav aria-labelledby="side-title">
-        <p class="aside__title" id="side-title">Servicios</p>
+        <p class="aside__title" id="side-title">{area.title}</p>
         <ul class="list side-nav" role="list">
-          {allServicios.map(s => (
+          {related.map(s => (
             <li>
               <a href={url(`/servicios/${s.slug}/`)} aria-current={s.slug === servicio.slug ? 'page' : undefined}>{s.data.title}</a>
             </li>
           ))}
         </ul>
       </nav>
+      <a class="link" href={url('/servicios/')}>Todos los servicios <Arrow /></a>
     </aside>
 
     <div class="prose">

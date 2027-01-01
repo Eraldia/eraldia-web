@@ -1,8 +1,8 @@
 ---
 title: "Diagnóstico de IA y Automatización"
 description: "En dos semanas te explicamos qué procesos de tu negocio merece la pena automatizar, cuánto cuesta hacerlo y qué ahorro puedes esperar. Con un presupuesto cerrado, sin sorpresas."
-area: transformacion-digital
-weight: 11
+area: strategy
+weight: 4
 icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
 ---
 

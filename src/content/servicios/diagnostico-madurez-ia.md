@@ -1,8 +1,8 @@
 ---
 title: "Diagnóstico de madurez en IA"
 description: "Una radiografía honesta de dónde está tu empresa frente a la IA: estrategia, datos, procesos, personas y gobierno. En pocas semanas sabes qué tienes, qué te falta y por dónde empezar."
-area: ia
-weight: 1
+area: strategy
+weight: 5
 icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
 ---
 

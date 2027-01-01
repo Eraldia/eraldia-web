@@ -18,7 +18,7 @@ const areas = SERVICE_AREA_IDS.map(id => ({
 }));
 
 const title = 'Servicios';
-const description = 'Ciberseguridad, transformación digital, inteligencia artificial y estrategia tecnológica para empresas.';
+const description = 'Tres pilares: ciberseguridad, transformación digital e inteligencia artificial. La estrategia de tu negocio es el eje que los une.';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -28,33 +28,31 @@ const description = 'Ciberseguridad, transformación digital, inteligencia artif
     </nav>
   </PageHeader>
 
-  <div class="claro">
-    <div class="container">
-      {areas.map(area => (
-        <section class="area split" id={area.id} aria-labelledby={`titulo-${area.id}`}>
-          <div class="split__text">
-            <AreaPiece area={area.id} />
-            <h2 id={`titulo-${area.id}`}>{area.title}</h2>
-            <p>{area.description}</p>
-          </div>
+  {areas.map(area => (
+    <section class:list={['area', area.id === 'strategy' ? 'noche' : 'claro']} id={area.id} aria-labelledby={`titulo-${area.id}`}>
+      <div class="container split">
+        <div class="split__text">
+          <AreaPiece area={area.id} />
+          <h2 id={`titulo-${area.id}`}>{area.title}</h2>
+          <p>{area.description}</p>
+        </div>
 
-          <ul class="list" role="list">
-            {area.servicios.map(servicio => (
-              <li>
-                <a class="list__link" href={url(`/servicios/${servicio.slug}/`)}>
-                  <span>
-                    <strong class="list__title">{servicio.data.title}</strong>
-                    {servicio.data.description && <span class="list__text">{servicio.data.description}</span>}
-                  </span>
-                  <Arrow />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
-    </div>
-  </div>
+        <ul class="list" role="list">
+          {area.servicios.map(servicio => (
+            <li>
+              <a class="list__link" href={url(`/servicios/${servicio.slug}/`)}>
+                <span>
+                  <strong class="list__title">{servicio.data.title}</strong>
+                  {servicio.data.description && <span class="list__text">{servicio.data.description}</span>}
+                </span>
+                <Arrow />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  ))}
 
   <Cta title="¿Por dónde empezamos?" action="Cuéntanos tu proyecto" />
 </BaseLayout>

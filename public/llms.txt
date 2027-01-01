@@ -2,12 +2,33 @@
 
 > Somos un equipo de consultoría tecnológica. Trabajamos con empresas de cualquier tamaño y sector para modernizar sus sistemas, simplificar procesos y proteger su actividad.
 
-## Áreas de consultoría
+## Tres pilares y un eje
 
-- [Ciberseguridad](https://eraldia.com/servicios/ciberseguridad/). Revisamos accesos, copias de seguridad y planes de recuperación.
-- [Transformación digital](https://eraldia.com/servicios/transformacion-digital/). Identificamos tareas repetitivas y automatizamos procesos.
-- [Inteligencia artificial](https://eraldia.com/servicios/#ia). Definimos una estrategia, probamos casos de uso y formamos al equipo.
-- [Strategy](https://eraldia.com/servicios/consultoria-tecnologica/). Seleccionamos herramientas, conectamos aplicaciones y revisamos costes.
+La estrategia de negocio es el eje transversal: decide qué proyectos se hacen, en qué orden y cómo se miden.
+
+### Ciberseguridad
+
+- [Auditoría de vulnerabilidades críticas](https://eraldia.com/servicios/auditoria-vulnerabilidades/). Fallos ordenados por gravedad, con una segunda comprobación.
+- [Seguridad de sistemas](https://eraldia.com/servicios/ciberseguridad/). Accesos, equipos, red y copias de seguridad.
+- [Plan preventivo y respuesta a incidentes](https://eraldia.com/servicios/plan-preventivo-ciberseguridad/). Calendario, formación y simulacro.
+
+### Transformación digital
+
+- [Customer centricity](https://eraldia.com/servicios/customer-centricity/). Ficha única de cliente, ofertas, pedidos e incidencias.
+- [E-commerce](https://eraldia.com/servicios/e-commerce/). Tienda online conectada con pedidos, facturas y devoluciones.
+- [Supply chain](https://eraldia.com/servicios/supply-chain/). Compras, almacén, lotes y previsión de faltas.
+- [Calidad y trazabilidad](https://eraldia.com/servicios/calidad-trazabilidad/). Documentos, incidencias, auditorías y retirada de lotes.
+- [Recursos humanos](https://eraldia.com/servicios/recursos-humanos/). Jornada, ausencias, gastos y formación.
+- [Finanzas](https://eraldia.com/servicios/finanzas/). Facturas, cobros, bancos, contabilidad y margen.
+
+### Inteligencia artificial
+
+- [Enjambres de agentes](https://eraldia.com/servicios/enjambres-de-agentes/). Varios agentes se reparten un proceso y una persona aprueba lo importante.
+- [Gobernanza de IA](https://eraldia.com/servicios/gobernanza-ia/). Normas, responsables y controles para usar la IA en la empresa.
+
+### Strategy
+
+- [Estrategia de negocio y hoja de ruta](https://eraldia.com/servicios/estrategia-de-negocio/). Qué proyectos merecen la pena, en qué orden y cómo medirlos.
 
 ## Cómo trabajamos
 

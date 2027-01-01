@@ -1,8 +1,8 @@
 ---
 title: "Diseño de tu sistema operativo de IA"
-description: "El servicio central del área de IA: diseñamos el AI OS de tu empresa —estrategia, gobierno, datos, procesos y personas— con una hoja de ruta por trimestres que dirección puede aprobar y el equipo puede ejecutar."
+description: "Estrategia, gobierno, datos, procesos y personas: la IA de tu empresa en una hoja de ruta por trimestres que dirección puede aprobar y el equipo puede ejecutar."
 area: ia
-weight: 2
+weight: 3
 icon: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>'
 ---
 

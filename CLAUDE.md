@@ -13,6 +13,10 @@ desde Bilbao. La web está construida con Astro.
 - **Posicionamiento:** trato directo, alcance acordado por escrito y resultados
   medibles. La voz de Eraldia usa la primera persona del plural.
 
+**Oferta:** tres pilares, ciberseguridad, transformación digital e IA, con la estrategia
+de negocio (Strategy) como eje transversal. La transformación digital se apoya en el
+CRM/ERP de Eraldia: no anunciar en una ficha funciones que el sistema no tenga.
+
 Las áreas se definen en `src/service-areas.ts`. Las fichas viven en
 `src/content/servicios/` y declaran su `area` en el front matter.
 
@@ -91,10 +95,10 @@ Detalle en [`docs/PIPELINE-CONTENIDOS.md`](docs/PIPELINE-CONTENIDOS.md).
 La web aplica el manual de marca 1.0. El manual completo, los logos y los tokens están
 en `comercial/brand/` del repositorio privado de gestión; si algo no cuadra, manda el manual.
 
-- **Símbolo:** cuatro piezas iguales, una girada. Cada pieza es un área, en el orden de
-  `SERVICE_AREA_IDS`; la cuarta (Strategy) es la que va en color. La geometría está en
-  `src/pieces.ts` y la usan `Symbol`, `Pattern` y `AreaPiece`. El nombre es un dibujo
-  (`Brand.astro`): no se escribe con ninguna tipografía.
+- **Símbolo:** cuatro piezas iguales, una girada. Tres son los pilares, en el orden de
+  `SERVICE_AREA_IDS`; la cuarta, la que gira y va en color, es la estrategia de negocio.
+  La geometría está en `src/pieces.ts` y la usan `Symbol`, `Pattern` y `AreaPiece`. El
+  nombre es un dibujo (`Brand.astro`): no se escribe con ninguna tipografía.
 - **Color:** tres fondos (`.noche`, `.bosque`, `.claro`) que redefinen los mismos papeles
   (`--fondo`, `--texto`, `--filete`, `--accion`, `--enlace`…) en `_variables.scss`. Los
   componentes usan papeles, no colores. El lima nunca va sobre claro; ahí se usa hoja.

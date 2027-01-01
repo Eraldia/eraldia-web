@@ -7,26 +7,37 @@ import AreaPiece from '../components/AreaPiece.astro';
 import Arrow from '../components/Arrow.astro';
 import Pattern from '../components/Pattern.astro';
 
+// El primer mensaje es general; los otros tres son los pilares, y cada uno tiene su
+// foto en la pieza que le toca. La cuarta pieza, la lima, es la estrategia.
 const slides = [
   {
-    image: 'consultoria', label: 'Consultoría tecnológica',
+    label: 'Consultoría tecnológica',
     first: 'Tecnología que', second: 'impulsa tu empresa',
-    text: 'Trabajamos contigo para modernizar tus sistemas, simplificar procesos y proteger tu negocio.',
+    text: 'Ciberseguridad, transformación digital e inteligencia artificial, con la estrategia de tu negocio como eje.',
     href: '#contacto', action: 'Cuéntanos tu reto',
   },
   {
-    image: 'planificacion', label: 'Transformación digital',
-    first: 'Menos tareas', second: 'repetitivas',
-    text: 'Conectamos tus aplicaciones para que los datos circulen entre equipos sin tener que copiarlos a mano.',
-    href: '/servicios/automatizacion/', action: 'Ver automatización',
+    label: 'Ciberseguridad',
+    first: 'Tu negocio,', second: 'mejor protegido',
+    text: 'Buscamos las vulnerabilidades críticas, aseguramos tus sistemas y preparamos un plan preventivo.',
+    href: '/servicios/auditoria-vulnerabilidades/', action: 'Ver la auditoría',
   },
   {
-    image: 'oficina-compartida', label: 'Ciberseguridad',
-    first: 'Tu negocio,', second: 'mejor protegido',
-    text: 'Revisamos accesos, copias de seguridad y planes de recuperación para reducir el impacto de un incidente.',
-    href: '/servicios/ciberseguridad/', action: 'Revisar los riesgos',
+    label: 'Transformación digital',
+    first: 'Un solo sistema', second: 'para toda la empresa',
+    text: 'Clientes, e-commerce, supply chain, calidad, personas y finanzas trabajan con los mismos datos.',
+    href: '/servicios/#transformacion-digital', action: 'Ver las seis áreas',
+  },
+  {
+    label: 'Inteligencia artificial',
+    first: 'Agentes de IA,', second: 'bajo control',
+    text: 'Varios agentes se reparten el trabajo repetitivo y una persona aprueba lo importante.',
+    href: '/servicios/enjambres-de-agentes/', action: 'Ver los agentes',
   },
 ];
+const photos = ['oficina-compartida', 'planificacion', 'consultoria'];
+const pillars = SERVICE_AREA_IDS.slice(0, 3);
+const axis = SERVICE_AREAS.strategy;
 ---
 
 <BaseLayout description={SITE_DESCRIPTION} isHome={true}>
@@ -49,7 +60,7 @@ const slides = [
             );
           })}
         </div>
-        <div class="hero__pager" hidden>
+        <div class="hero__pager" style={`--progress:${100 / slides.length}%`} hidden>
           <div class="hero__count" aria-hidden="true">
             <span id="slide-number">1</span>
             <div class="hero__track"><div></div></div>
@@ -61,9 +72,9 @@ const slides = [
       </div>
       <figure class="hero__figure">
         <div class="hero__symbol">
-          {slides.map(({ image }, index) => (
+          {photos.map((image, index) => (
             <img
-              class:list={{ 'is-active': index === 0 }}
+              class="is-active"
               src={url(`/images/editorial/${image}.webp`)}
               alt=""
               fetchpriority={index === 0 ? 'high' : 'auto'}
@@ -86,7 +97,7 @@ const slides = [
     function move(step: number) {
       index = (index + step + slides.length) % slides.length;
       slides.forEach((slide, i) => { slide.hidden = i !== index; });
-      photos.forEach((photo, i) => photo.classList.toggle('is-active', i === index));
+      photos.forEach((photo, i) => photo.classList.toggle('is-active', index === 0 || i === index - 1));
       // La cuarta pieza da una vuelta con cada mensaje y vuelve a su sitio.
       turns += step;
       piece.style.rotate = `${turns * 360}deg`;
@@ -100,14 +111,23 @@ const slides = [
 
   <section class="section claro" id="areas" aria-label="Áreas de consultoría">
     <div class="container">
+      <h2 class="areas__title">Tres pilares y una estrategia que los une</h2>
       <nav class="areas" aria-label="Áreas de consultoría">
-        {SERVICE_AREA_IDS.map(id => (
+        {pillars.map(id => (
           <a class="areas__item" href={url(`/servicios/#${id}`)}>
             <AreaPiece area={id} /><Arrow />
             <strong class="list__title">{SERVICE_AREAS[id].title}</strong>
             <span class="list__text">{SERVICE_AREAS[id].description}</span>
           </a>
         ))}
+        <a class="areas__item areas__item--axis bosque" href={url('/servicios/#strategy')}>
+          <AreaPiece area="strategy" />
+          <span>
+            <strong class="list__title">{axis.title}</strong>
+            <span class="list__text">{axis.description}</span>
+          </span>
+          <Arrow />
+        </a>
       </nav>
 
       <div class="method" id="metodo">

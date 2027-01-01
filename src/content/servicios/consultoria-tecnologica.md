@@ -2,6 +2,7 @@
 title: "Consultoría tecnológica"
 description: "Revisa tus herramientas, integraciones y costes para decidir qué mantener, qué conectar y qué modernizar primero."
 area: strategy
+weight: 2
 ---
 
 ## Cuándo tiene sentido
