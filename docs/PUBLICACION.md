@@ -64,7 +64,8 @@ El filtro está apagado mientras falte la clave pública o el secreto.
 
 1. Cloudflare → **Turnstile → Add widget**, modo *Managed*, dominio `eraldia.com`.
 2. Pega la clave pública en `TURNSTILE_SITE_KEY` (`src/consts.ts`).
-3. Sube el secreto: `npx wrangler secret put TURNSTILE_SECRET`.
+3. Sube el secreto: `npx wrangler versions secret put TURNSTILE_SECRET`. No uses
+   `wrangler secret put`: despliega al momento, y la última versión puede ser la de una rama.
 
 ### Campañas
 
