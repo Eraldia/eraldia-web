@@ -16,6 +16,6 @@ __pycache__/
 .env*
 !.env.example
 
-# Nota: los registros de envío (tools/.outreach-*-sent.json) y los logs A/B
-# (tools/.outreach-*-log.csv) SÍ se versionan a propósito, para que el loop
-# diario deduplique y conserve los resultados aunque el contenedor se recicle.
+# Los datos locales de prospección se conservan en el repositorio privado.
+tools/outreach-*.csv
+tools/.outreach-*

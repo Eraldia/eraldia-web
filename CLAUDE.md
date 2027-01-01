@@ -16,40 +16,9 @@ objetivo.
   alcance cerrado por escrito, resultados medibles, lenguaje llano. La persona
   que vende es la que ejecuta.
 
-## Modelo de negocio (resumen)
+## Documentación de empresa
 
-Detalle completo en [`docs/MODELO-DE-NEGOCIO.md`](docs/MODELO-DE-NEGOCIO.md)
-(pivote estratégico de julio 2026 descrito en su §0).
-
-- **Cliente objetivo principal (desde julio 2026):** mediana empresa española
-  de **50–500 empleados** con presión por adoptar IA pero sin estrategia ni
-  gobierno (pilotos sueltos, *shadow AI*, herramientas dispersas). España
-  primero.
-- **Concepto bandera:** el **sistema operativo de IA (AI OS)** — el conjunto de
-  estrategia y gobierno, datos y conocimiento, procesos y automatización, y
-  personas y adopción que hace que la IA funcione en toda la empresa. Toda la
-  web cuelga de esta idea.
-- **Escalera de servicios principal (sin precios públicos; propuesta cerrada
-  por escrito, nunca por horas):**
-  1. Conversación estratégica — gratis, 30 min (cualifica).
-  2. Diagnóstico de madurez en IA (`/servicios/diagnostico-madurez-ia/`).
-  3. Diseño del sistema operativo de IA (`/servicios/sistema-operativo-ia/`) —
-     el servicio central.
-  4. Acompañamiento estratégico (`/servicios/acompanamiento-estrategico/`) —
-     dirección de IA externa, mensual, sin permanencia (la meta: recurrente).
-- **Línea secundaria (pymes y despachos):** la oferta original sigue viva en
-  `/para-pymes/` — landings de asesorías/abogados/climatización, casos de
-  `/casos/`, y la escalera de automatización con precios 2026 (diagnóstico
-  desde 490 €, proyectos 1.900–4.500 €, acompañamiento 390–900 €/mes).
-- **Principios:** herramientas a nombre del cliente; alcance firmado por
-  escrito; fases con final definido (nada de transformaciones eternas); sin
-  SaaS hasta tener ~10 clientes de servicios.
-- **Embudo:** LinkedIn + boca a boca + blog SEO → web (formulario "¿Dónde está
-  tu empresa?") → conversación gratuita → diagnóstico → diseño del AI OS →
-  acompañamiento. Respuesta a todo lead en <24 h laborables (la web lo promete).
-- Al crear contenido nuevo, **prioriza el ángulo estratégico para medianas
-  empresas** (madurez, gobierno, adopción, AI OS); el contenido pyme sigue
-  siendo válido como capa secundaria.
+La estrategia, los precios internos y los procesos comerciales se mantienen en el [repositorio privado de gestión](https://github.com/Eraldia/docs).
 
 ## Estrategia web (SEO + GEO)
 
@@ -144,7 +113,7 @@ npm run preview   # previsualizar el build
 - `src/styles/` — SCSS (identidad visual en `_variables.scss`)
 - `content-queue/posts/` — cola editorial pendiente de publicar
 - `tools/publish-next.mjs` — script de publicación (Node sin dependencias)
-- `docs/` — modelo de negocio, plan y pipeline de contenidos, guía de publicación
+- `docs/` — plan y pipeline de contenidos, guía de publicación
 
 ### Despliegue
 

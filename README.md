@@ -6,7 +6,7 @@ Construida con [Astro](https://astro.build/), generador de sitios estáticos.
 
 ## Documentación
 
-- [`docs/MODELO-DE-NEGOCIO.md`](docs/MODELO-DE-NEGOCIO.md) — posicionamiento, servicios, precios, embudo de captación y plan de 90 días.
+- [Gestión de Eraldia](https://github.com/Eraldia/docs) — estrategia, documentación de consultoría, ventas y presentaciones (repositorio privado).
 - [`docs/PUBLICACION.md`](docs/PUBLICACION.md) — cómo comprar el dominio, desplegar en Cloudflare Pages, activar el correo y el formulario de leads.
 
 ## Desarrollo en local
