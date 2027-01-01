@@ -3,6 +3,7 @@ import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
 import Cta from '../components/Cta.astro';
+import LeadFields from '../components/LeadFields.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { CONTACT_EMAIL } from '../consts';
 
@@ -390,7 +391,6 @@ const faqSchema = {
 
     <div>
       <form class="form" id="kit-form" action={url('/api/lead/')} method="POST" data-kit={url('/playbook/kit/')}>
-        <input type="hidden" name="source" value="playbook">
         <div>
           <label class="form__label" for="kit-nombre">Nombre</label>
           <input class="form__input" type="text" id="kit-nombre" name="nombre" required autocomplete="name">
@@ -403,9 +403,9 @@ const faqSchema = {
           <label class="form__label" for="kit-empresa">Empresa (opcional)</label>
           <input class="form__input" type="text" id="kit-empresa" name="negocio" autocomplete="organization">
         </div>
-        <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+        <LeadFields source="playbook" />
         <button type="submit" class="btn">Acceder al kit</button>
-        <p class="nota">Al enviar aceptas que usemos estos datos solo para responderte. Nada de spam.</p>
+        <p class="nota">Al enviar aceptas que usemos estos datos solo para responderte. Nada de spam. <a href={url('/privacidad/')}>Política de privacidad</a>.</p>
         <p class="form__feedback" id="kit-feedback" role="status" aria-live="polite" hidden></p>
       </form>
 
@@ -490,6 +490,7 @@ const faqSchema = {
           feedback.hidden = false;
         }
         if (btn) { btn.disabled = false; btn.textContent = 'Acceder al kit'; }
+        if (window.turnstile) turnstile.reset();
       });
   });
 })();

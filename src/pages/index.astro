@@ -5,6 +5,7 @@ import { SITE_DESCRIPTION, CONTACT_EMAIL } from '../consts';
 import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
 import AreaPiece from '../components/AreaPiece.astro';
 import Arrow from '../components/Arrow.astro';
+import ContactForm from '../components/ContactForm.astro';
 import Pattern from '../components/Pattern.astro';
 
 // El primer mensaje es general; los otros tres son los pilares, y cada uno tiene su
@@ -180,74 +181,7 @@ const axis = SERVICE_AREAS.strategy;
         <a class="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
       </div>
 
-      <form class="form" id="contact-form" action={url('/api/lead/')} method="POST" data-email={CONTACT_EMAIL}>
-        <input type="hidden" name="source" value="contacto">
-        <div class="form__row">
-          <div>
-            <label class="form__label" for="cf-nombre">Nombre</label>
-            <input class="form__input" id="cf-nombre" name="nombre" required autocomplete="name">
-          </div>
-          <div>
-            <label class="form__label" for="cf-email">Correo electrónico</label>
-            <input class="form__input" type="email" id="cf-email" name="email" required autocomplete="email">
-          </div>
-        </div>
-        <div>
-          <label class="form__label" for="cf-negocio">Empresa (opcional)</label>
-          <input class="form__input" id="cf-negocio" name="negocio" autocomplete="organization">
-        </div>
-        <div>
-          <label class="form__label" for="cf-mensaje">¿Qué te gustaría mejorar?</label>
-          <textarea class="form__input" id="cf-mensaje" name="mensaje" rows="4" required></textarea>
-        </div>
-        <input name="_gotcha" hidden tabindex="-1" autocomplete="off">
-        <button type="submit" class="btn">Enviar consulta</button>
-        <p class="nota">Usaremos tus datos para responder a esta consulta.</p>
-        <p class="form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
-      </form>
+      <ContactForm source="contacto" />
     </div>
   </section>
-
-  <script is:inline>
-(function () {
-  var form = document.getElementById('contact-form');
-  if (!form) return;
-  var feedback = document.getElementById('contact-feedback');
-  var btn = form.querySelector('button[type="submit"]');
-
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (btn) { btn.disabled = true; btn.textContent = 'Enviando…'; }
-    if (feedback) { feedback.hidden = true; feedback.className = 'form__feedback'; }
-
-    fetch(form.action, {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    })
-      .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
-      .then(function (data) {
-        if (data && data.ok) {
-          form.reset();
-          if (feedback) {
-            feedback.textContent = 'Recibido. Te responderemos en menos de 24 horas laborables.';
-            feedback.classList.add('is-success');
-            feedback.hidden = false;
-          }
-          if (btn) btn.textContent = 'Enviado';
-        } else {
-          throw new Error((data && data.error) || 'Error');
-        }
-      })
-      .catch(function () {
-        if (feedback) {
-          feedback.textContent = 'No se pudo enviar. Inténtalo de nuevo o escríbenos a ' + (form.getAttribute('data-email') || '') + '.';
-          feedback.classList.add('is-error');
-          feedback.hidden = false;
-        }
-        if (btn) { btn.disabled = false; btn.textContent = 'Enviar consulta'; }
-      });
-  });
-})();
-</script>
 </BaseLayout>

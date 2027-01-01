@@ -143,4 +143,8 @@ Pages con `eraldia.com` — pasos en [`docs/PUBLICACION.md`](docs/PUBLICACION.md
 - `FORMSPREE_ID` — vacío; el formulario de leads no está activo aún.
 - `CONTACT_EMAIL` — cambiar a `hola@eraldia.com` cuando el correo del dominio
   esté activo.
+- `LEGAL_OWNER`, `LEGAL_NIF`, `LEGAL_ADDRESS` — pendientes; salen en el aviso legal y en
+  la política de privacidad. Rellenar antes de publicar.
+- `TURNSTILE_SITE_KEY` — vacío; el antispam está apagado hasta ponerlo (ver
+  [`docs/PUBLICACION.md`](docs/PUBLICACION.md)).
 - `LINKEDIN_URL` — vacío; necesario para el footer y para el NAP consistente.

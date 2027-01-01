@@ -25,3 +25,14 @@ export const LINKEDIN_URL = '';
 // Perfil de Twitter/X (handle y URL): Twitter Cards y sameAs del schema.
 export const TWITTER_HANDLE = '@alapontg';
 export const TWITTER_URL = 'https://twitter.com/alapontg';
+
+// Titular de la web, para el aviso legal y la política de privacidad.
+// PENDIENTE: rellenar antes de publicar. Si es una sociedad, añadir también en
+// src/pages/aviso-legal.astro los datos de inscripción en el Registro Mercantil.
+export const LEGAL_OWNER = '[PENDIENTE: titular]';
+export const LEGAL_NIF = '[PENDIENTE: NIF]';
+export const LEGAL_ADDRESS = '[PENDIENTE: domicilio]';
+
+// Clave pública del widget antispam (Cloudflare Turnstile). Vacía, el filtro está apagado.
+// El secreto va aparte: npx wrangler secret put TURNSTILE_SECRET
+export const TURNSTILE_SITE_KEY = '';

@@ -11,3 +11,7 @@ RESEND_API_KEY=re_xxxxxxxxxxxxxxxxxxxxxxxx
 # (/herramientas/prorrata-iva/). En dev, si se deja sin definir, el acceso queda
 # abierto para poder probar el flujo. En producción es obligatoria.
 PRORRATA_PASS=cambia-esta-contrasena
+
+# Secreto de Cloudflare Turnstile (antispam). Este valor de prueba de Cloudflare
+# acepta siempre; la clave pública está en src/consts.ts (TURNSTILE_SITE_KEY).
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

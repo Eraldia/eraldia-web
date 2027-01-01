@@ -1,0 +1,191 @@
+---
+import { url } from '../utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import ContactForm from '../components/ContactForm.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { CONTACT_EMAIL } from '../consts';
+
+const title = 'Consultoría tecnológica para empresas de Córdoba';
+const description =
+  'Compras, almacén, trazabilidad, facturas y ciberseguridad para empresas de Córdoba y provincia. La primera conversación es gratuita y dura 30 minutos.';
+
+const mejoras = [
+  {
+    href: '/servicios/supply-chain/',
+    title: 'Un stock que cuadra',
+    text: 'Recepciones, ubicaciones y previsión de faltas, para saber qué pedidos puedes servir y cuáles no.',
+  },
+  {
+    href: '/servicios/calidad-trazabilidad/',
+    title: 'Cada lote, localizado',
+    text: 'Qué proveedor lo envió, qué clientes lo recibieron y cuándo, sin revisar papeles.',
+  },
+  {
+    href: '/servicios/finanzas/',
+    title: 'Facturas y cobros conectados',
+    text: 'Facturas de proveedor comparadas con el pedido y la recepción, deuda por antigüedad y margen por cliente.',
+  },
+  {
+    href: '/servicios/auditoria-vulnerabilidades/',
+    title: 'Sistemas revisados',
+    text: 'Buscamos los fallos que podrían parar tu empresa y te decimos cuáles corregir primero.',
+  },
+];
+
+const facturaUrl = 'https://sede.agenciatributaria.gob.es/Sede/iva/factura-electronica/calendario-implantacion.html';
+
+// También van en el schema FAQPage.
+const faqs = [
+  {
+    q: '¿Tenéis oficina en Córdoba?',
+    a: 'No. Nuestro equipo trabaja desde Bilbao y hacemos en remoto el diagnóstico, la implantación y la formación. Si una fase necesita que vayamos a tus instalaciones, lo acordamos antes por escrito, con su coste.',
+  },
+  {
+    q: '¿Tengo que cambiar mi programa de gestión?',
+    a: 'No siempre. Podemos trabajar con nuestro propio CRM/ERP o conectar las herramientas que ya usas. Lo decidimos contigo en el diagnóstico.',
+  },
+  {
+    q: '¿Cuánto se tarda y cuánto cuesta empezar?',
+    a: 'El diagnóstico dura normalmente dos semanas. Acordamos el alcance, el plazo y el importe por escrito antes de empezar. Si después contratas la implantación con Eraldia, el diagnóstico se descuenta del proyecto.',
+  },
+  {
+    q: '¿Cuándo es obligatoria la factura electrónica entre empresas?',
+    a: 'Desde el 6 de octubre de 2027 para quien supere los 8 millones de euros de volumen de operaciones, y desde el 6 de octubre de 2028 para el resto de empresas y autónomos, según el calendario de la Agencia Tributaria a 1 de enero de 2027.',
+  },
+  {
+    q: '¿Y VeriFactu?',
+    a: 'Es otra obligación: afecta a los programas de facturación, no al envío de facturas entre empresas. Hay que tenerlos adaptados antes del 6 de octubre de 2028.',
+  },
+];
+
+const siteUrl = new URL(url('/'), Astro.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: title,
+      description,
+      url: Astro.url.href,
+      provider: { '@id': `${siteUrl}#eraldia` },
+      areaServed: { '@type': 'AdministrativeArea', name: 'Provincia de Córdoba, España' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map(({ q, a }) => ({
+        '@type': 'Question',
+        name: q,
+        acceptedAnswer: { '@type': 'Answer', text: a },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title={title} description={description}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
+  <PageHeader
+    title={title}
+    description="Ayudamos a empresas de Córdoba y provincia a controlar compras, almacén, lotes y facturas, y a proteger sus sistemas. Trabajamos en remoto desde Bilbao, con el alcance y el importe acordados por escrito."
+    long
+  >
+    <div class="actions">
+      <a class="btn" href="#contacto">Cuéntanos tu caso <Arrow direction="down" /></a>
+      <a class="btn btn--second" href="#mejoras">Ver qué podemos mejorar <Arrow direction="down" /></a>
+    </div>
+  </PageHeader>
+
+  <section class="section claro" id="mejoras" aria-labelledby="mejoras-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="mejoras-title">Empieza por lo que más te frena</h2>
+        <p>No hace falta cambiarlo todo a la vez. Elegimos un problema, lo resolvemos y medimos el efecto antes de seguir.</p>
+        <a class="link" href={url('/servicios/')}>Todos los servicios <Arrow /></a>
+      </div>
+      <ul class="list" role="list">
+        {mejoras.map(mejora => (
+          <li>
+            <a class="list__link" href={url(mejora.href)}>
+              <span>
+                <strong class="list__title">{mejora.title}</strong>
+                <span class="list__text">{mejora.text}</span>
+              </span>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bosque" aria-labelledby="sectores-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="sectores-title">Para empresas que fabrican, envasan y distribuyen</h2>
+        <p>Damos servicio en la capital y en toda la provincia, también en Lucena, Montilla, Puente Genil o Baena.</p>
+      </div>
+      <dl class="list steps steps--plain">
+        <div>
+          <dt>Frío industrial y climatización</dt>
+          <dd>Pedidos de compra enlazados con lo que se recibe y se factura. Cada línea de pedido aparece cubierta, en camino o sin cubrir.</dd>
+        </div>
+        <div>
+          <dt>Aceite, vino y alimentación</dt>
+          <dd>Recepción con lote y caducidad, mercancía retenida hasta que alguien la acepta y un simulacro de retirada hecho con datos reales.</dd>
+        </div>
+        <div>
+          <dt>Proveedores de grandes empresas</dt>
+          <dd>Si un cliente te pide explicar cómo proteges sus datos, la auditoría ordena los fallos por gravedad y deja un resumen para dirección.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section claro" aria-labelledby="factura-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="factura-title">Factura electrónica: cuándo te toca</h2>
+        <p>Será obligatoria entre empresas y autónomos. En el diagnóstico revisamos si tu programa actual está preparado y qué tendrías que cambiar.</p>
+      </div>
+      <div class="prose">
+        <table>
+          <thead>
+            <tr><th>Volumen de operaciones al año</th><th>Obligatoria desde</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Más de 8 millones de euros</td><td>6 de octubre de 2027</td></tr>
+            <tr><td>Resto de empresas y autónomos</td><td>6 de octubre de 2028</td></tr>
+          </tbody>
+        </table>
+        <p class="nota">Fechas a 1 de enero de 2027, según el <a href={facturaUrl} rel="noopener">calendario de la Agencia Tributaria</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section claro" aria-labelledby="faq-title">
+    <div class="container split">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <div class="list">
+        {faqs.map(({ q, a }) => (
+          <details class="faq__item">
+            <summary class="faq__question">{q}</summary>
+            <p class="faq__answer">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contacto" aria-labelledby="contact-title">
+    <div class="container split">
+      <div class="split__text">
+        <h2 id="contact-title">Cuéntanos tu caso</h2>
+        <p>En una primera conversación gratuita de 30 minutos revisamos tu situación y vemos por dónde tiene sentido empezar.</p>
+        <a class="link" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+      </div>
+      <ContactForm source="cordoba" />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+// Campos comunes de los formularios que envían a /api/lead: origen, campaña y antispam.
+// La campaña se lee de la dirección (utm_…) al abrir la página, sin guardar nada en el
+// navegador: por eso no hace falta pedir consentimiento de cookies.
+import { TURNSTILE_SITE_KEY } from '../consts';
+interface Props { source: string }
+const { source } = Astro.props;
+---
+<input type="hidden" name="source" value={source}>
+<input type="hidden" name="campana">
+<input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+{TURNSTILE_SITE_KEY && (
+  <>
+    <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-language="es"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}
+<script>
+  const campana = [...new URLSearchParams(location.search)]
+    .filter(([name]) => name.startsWith('utm_'))
+    .map(([name, value]) => `${name}=${value}`)
+    .join(', ');
+  document.querySelectorAll<HTMLInputElement>('input[name="campana"]').forEach(input => {
+    input.value = campana;
+  });
+</script>

@@ -54,6 +54,28 @@ Los leads del formulario de contacto y del diagnóstico exprés se guardan en un
      --command "SELECT created_at, source, nombre, email FROM leads ORDER BY created_at DESC LIMIT 20"
    ```
 
+> **Cambios en la tabla:** cada fichero nuevo de `migrations/` se aplica con el comando del
+> punto 3 **antes** de fusionar en `main`. Cloudflare despliega `main` solo y no aplica
+> migraciones: si falta una columna, el formulario da error y el lead se pierde.
+
+### Antispam (Cloudflare Turnstile)
+
+El filtro está apagado mientras falte la clave pública o el secreto.
+
+1. Cloudflare → **Turnstile → Add widget**, modo *Managed*, dominio `eraldia.com`.
+2. Pega la clave pública en `TURNSTILE_SITE_KEY` (`src/consts.ts`).
+3. Sube el secreto: `npx wrangler secret put TURNSTILE_SECRET`.
+
+### Campañas
+
+Los formularios guardan en la columna `campana` los parámetros `utm_` de la dirección con la
+que se abre la página del formulario. No usan cookies, así que si la persona cambia de página
+antes de escribir se pierde la campaña. En Google Ads, sufijo de URL final:
+
+```
+utm_source=google&utm_medium=cpc&utm_campaign=cordoba-erp&utm_term={keyword}
+```
+
 > Aviso por email opcional: si quieres recibir un correo por cada lead, añade un envío con
 > [MailChannels/Resend](https://developers.cloudflare.com/workers/) dentro de `src/pages/api/lead.ts`
 > tras el `INSERT`. De momento los leads quedan guardados en D1 y se consultan con el comando de arriba.
@@ -65,9 +87,9 @@ Cloudflare → **Web Analytics** (gratis, sin cookies, no requiere banner RGPD):
 ## Paso 5 — Checklist legal mínimo (España)
 
 Antes de captar leads en serio:
-- [ ] Página de **aviso legal** (datos de autónomo: nombre, NIF, dirección).
-- [ ] Página de **política de privacidad** (qué haces con los datos del formulario: responder, base legal, derechos ARCO).
-- [ ] El formulario ya avisa del uso de los datos; enlázalo a la política cuando exista.
+- [ ] Rellenar `LEGAL_OWNER`, `LEGAL_NIF` y `LEGAL_ADDRESS` en `src/consts.ts`: salen en `/aviso-legal/` y en `/privacidad/`.
+- [ ] Revisar los dos textos con quien lleve la parte legal.
+- [ ] Borrar los leads con más de un año sin contacto, que es el plazo que promete la política.
 
 ## Alternativa: Hostinger
 

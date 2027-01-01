@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { url } from '../utils';
+import { CONTACT_EMAIL, LEGAL_ADDRESS, LEGAL_NIF, LEGAL_OWNER } from '../consts';
+
+const title = 'Aviso legal';
+const description = 'Quién es el titular de eraldia.com y en qué condiciones se usa esta web.';
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHeader title={title} description={description} long />
+
+  <section class="section claro">
+    <div class="container">
+      <div class="prose">
+        <h2>Titular de la web</h2>
+        <ul>
+          <li><strong>Titular:</strong> {LEGAL_OWNER}</li>
+          <li><strong>Nombre comercial:</strong> Eraldia</li>
+          <li><strong>NIF:</strong> {LEGAL_NIF}</li>
+          <li><strong>Domicilio:</strong> {LEGAL_ADDRESS}</li>
+          <li><strong>Correo electrónico:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+        </ul>
+
+        <h2>Para qué sirve esta web</h2>
+        <p>Informa de los servicios de Eraldia y permite ponerse en contacto con nosotros. Las condiciones de cada proyecto se acuerdan por escrito con el cliente: lo que se publica aquí no es una oferta contractual.</p>
+
+        <h2>Contenidos</h2>
+        <p>Los textos, el diseño y la marca son de Eraldia o se usan con licencia. Puedes citar nuestros artículos si indicas la fuente y enlazas al original.</p>
+        <p>Los artículos y las guías son orientativos y llevan fecha. Antes de tomar una decisión legal, fiscal o de seguridad, pide consejo para tu caso.</p>
+
+        <h2>Enlaces a otras webs</h2>
+        <p>Enlazamos a páginas de terceros como referencia. No controlamos sus contenidos ni respondemos de ellos.</p>
+
+        <h2>Datos personales</h2>
+        <p>Explicamos qué hacemos con tus datos en la <a href={url('/privacidad/')}>política de privacidad</a>.</p>
+
+        <h2>Ley aplicable</h2>
+        <p>Se aplica la legislación española. Si eres consumidor, puedes acudir a los juzgados de tu domicilio.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

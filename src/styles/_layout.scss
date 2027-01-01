@@ -216,6 +216,12 @@
 }
 
 .footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
   padding-block: 1.25rem;
   border-top: 1px solid var(--filete);
+
+  a + a { margin-left: 1.25rem; }
 }

@@ -220,6 +220,7 @@ const currentYear = new Date().getFullYear();
                 <li><a href={url('/playbook/')} class="footer__nav-link">Playbook de IA</a></li>
                 <li><a href={url('/diagnostico-express/')} class="footer__nav-link">Diagnóstico exprés</a></li>
                 <li><a href={url('/blog/')} class="footer__nav-link">Blog</a></li>
+                <li><a href={url('/cordoba/')} class="footer__nav-link">Empresas de Córdoba</a></li>
               </ul>
             </div>
 
@@ -239,6 +240,10 @@ const currentYear = new Date().getFullYear();
 
         <div class="footer__bottom">
           <p class="nota">&copy; {currentYear} {SITE_TITLE}. Todos los derechos reservados.</p>
+          <p class="nota">
+            <a href={url('/aviso-legal/')} class="footer__nav-link">Aviso legal</a>
+            <a href={url('/privacidad/')} class="footer__nav-link">Privacidad</a>
+          </p>
         </div>
       </div>
     </footer>

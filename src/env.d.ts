@@ -19,6 +19,8 @@ interface CloudflareEnv {
   // Es un secreto del Worker: `npx wrangler secret put RESEND_API_KEY`
   // (en local, en .dev.vars). Puede faltar: el lead se guarda igualmente.
   RESEND_API_KEY?: string;
+  // Secreto del widget antispam (Turnstile). Sin él no se filtran los envíos.
+  TURNSTILE_SECRET?: string;
 }
 
 declare namespace App {

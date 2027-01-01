@@ -2,6 +2,7 @@
 import { url, BASE } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import LeadFields from '../components/LeadFields.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Symbol from '../components/Symbol.astro';
 
@@ -108,7 +109,6 @@ import Symbol from '../components/Symbol.astro';
           </p>
 
           <form class="form" id="diag-form" action={url('/api/lead/')} method="POST">
-            <input type="hidden" name="source" value="diagnostico">
             <div>
               <label class="form__label" for="diag-nombre">Nombre</label>
               <input class="form__input" type="text" id="diag-nombre" name="nombre" required autocomplete="name">
@@ -122,9 +122,9 @@ import Symbol from '../components/Symbol.astro';
             <input type="hidden" name="horas" id="diag-h-horas">
             <input type="hidden" name="metodo" id="diag-h-metodo">
             <input type="hidden" name="recomendacion" id="diag-h-recom">
-            <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+            <LeadFields source="diagnostico" />
             <button type="submit" class="btn btn--second">Recibir el mini-plan</button>
-            <p class="nota">Al enviar aceptas que usemos estos datos solo para responderte.</p>
+            <p class="nota">Al enviar aceptas que usemos estos datos solo para responderte. <a href={url('/privacidad/')}>Política de privacidad</a>.</p>
             <p class="form__feedback" id="diag-feedback" role="status" aria-live="polite" hidden></p>
           </form>
         </div>
@@ -292,6 +292,7 @@ import Symbol from '../components/Symbol.astro';
             feedback.hidden = false;
           }
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Recibir el mini-plan'; }
+          if (window.turnstile) turnstile.reset();
         });
     });
   }

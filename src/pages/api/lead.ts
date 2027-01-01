@@ -1,12 +1,13 @@
 import type { APIRoute } from 'astro';
 import { url } from '../../utils';
-import { LEAD_NOTIFY_TO, LEAD_NOTIFY_FROM } from '../../consts';
+import { LEAD_NOTIFY_TO, LEAD_NOTIFY_FROM, TURNSTILE_SITE_KEY } from '../../consts';
 
 // Endpoint dinámico: no se prerenderiza, se ejecuta en el Worker de Cloudflare.
 export const prerender = false;
 
 const FIELDS = [
   'source',
+  'campana',
   'nombre',
   'email',
   'negocio',
@@ -19,7 +20,7 @@ const FIELDS = [
 ] as const;
 
 type Field = (typeof FIELDS)[number];
-type LeadData = Partial<Record<Field, string>> & { _gotcha?: string };
+type LeadData = Partial<Record<Field, string>> & { _gotcha?: string; 'cf-turnstile-response'?: string };
 type Lead = Record<Field, string | null>;
 
 function clean(value: unknown): string | null {
@@ -57,9 +58,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return reply(wantsJson, 400, { ok: false, error: 'Hace falta un email válido.' });
   }
 
+  // Antispam: solo se exige cuando están puestos la clave pública y el secreto.
+  const turnstileSecret = locals.runtime?.env?.TURNSTILE_SECRET;
+  if (TURNSTILE_SITE_KEY && turnstileSecret && !(await isHuman(turnstileSecret, data['cf-turnstile-response']))) {
+    return reply(wantsJson, 403, { ok: false, error: 'No hemos podido comprobar que no eres un robot.' });
+  }
+
   // Campos saneados una sola vez: se usan para guardar y para el aviso por email.
   const lead: Lead = {
     source: clean(data.source) ?? 'contacto',
+    campana: clean(data.campana),
     nombre: clean(data.nombre),
     email,
     negocio: clean(data.negocio),
@@ -86,11 +94,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
     await db
       .prepare(
         `INSERT INTO leads
-           (source, nombre, email, negocio, mensaje, sector, proceso, horas, metodo, recomendacion, user_agent)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+           (source, campana, nombre, email, negocio, mensaje, sector, proceso, horas, metodo, recomendacion, user_agent)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       )
       .bind(
         lead.source,
+        lead.campana,
         lead.nombre,
         lead.email,
         lead.negocio,
@@ -136,6 +145,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
 // Etiquetas legibles para el correo de aviso.
 const LABELS: Record<Field, string> = {
   source: 'Origen',
+  campana: 'Campaña',
   nombre: 'Nombre',
   email: 'Email',
   negocio: 'Negocio',
@@ -146,6 +156,17 @@ const LABELS: Record<Field, string> = {
   metodo: 'Cómo lo hace ahora',
   recomendacion: 'Recomendación mostrada',
 };
+
+// Comprueba con Cloudflare el código que genera el widget Turnstile.
+async function isHuman(secret: string, token: string | undefined): Promise<boolean> {
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ secret, response: token ?? '' }),
+  });
+  const result = (await res.json()) as { success: boolean };
+  return result.success;
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -160,6 +181,7 @@ async function notifyByEmail(apiKey: string, lead: Lead): Promise<void> {
   const ORIGENES: Record<string, string> = {
     diagnostico: 'diagnóstico exprés',
     playbook: 'playbook IA',
+    cordoba: 'página de Córdoba',
     contacto: 'contacto',
   };
   const origen = ORIGENES[lead.source ?? 'contacto'] ?? 'contacto';
