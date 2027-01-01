@@ -20,7 +20,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const QUEUE_DIR = join(ROOT, 'content-queue', 'posts');
 const BLOG_DIR = join(ROOT, 'src', 'content', 'blog');
 const CADENCE_DAYS = Number(process.env.CADENCE_DAYS || 3);
-const SITE_URL = (process.env.SITE_URL || 'https://sailwave-ai.github.io/eraldia-web').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://eraldia.com').replace(/\/$/, '');
 
 function setOutput(key, value) {
   if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);
