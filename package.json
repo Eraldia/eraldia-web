@@ -14,7 +14,6 @@
     "@astrojs/rss": "^4.0.11",
     "@astrojs/sitemap": "^3.2.1",
     "@fontsource-variable/inter": "^6.0.3",
-    "@fontsource-variable/space-grotesk": "^6.0.2",
     "astro": "^4.16.18",
     "motion": "^12.42.2",
     "pdfjs-dist": "^4.10.38",

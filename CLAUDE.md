@@ -103,7 +103,8 @@ en `comercial/brand/` del repositorio privado de gestión; si algo no cuadra, ma
   (`--fondo`, `--texto`, `--filete`, `--accion`, `--enlace`…) en `_variables.scss`. Los
   componentes usan papeles, no colores. El lima nunca va sobre claro; ahí se usa hoja.
   Ámbar es para avisos y teja para errores.
-- **Tipografía:** Space Grotesk 600 en títulos e Inter en textos. Sin cursivas. Mínimo 14 px.
+- **Tipografía:** Corduba Sans 600 en títulos (letra propia, en `src/fonts/`; sustituye a la
+  Space Grotesk del manual 1.0) e Inter en textos. Sin cursivas. Mínimo 14 px.
 - **Formas:** filetes de 1 px, esquinas de 2 px en botones y campos, flechas de 2 px. Sin
   sombras, sin emojis y sin iconos de relleno.
 - **Fotos:** gente trabajando con luz natural, con el pie «Imagen de archivo» si lo es.

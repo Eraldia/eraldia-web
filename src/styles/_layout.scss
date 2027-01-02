@@ -109,7 +109,7 @@
   .header__menu:not([hidden]) + .header__nav .header__nav-link {
     padding: 1rem var(--lado);
     font: 600 1.25rem/1.2 var(--font-titulares);
-    letter-spacing: -.02em;
+    letter-spacing: -.01em;
     border: 0;
 
     & + & { border-top: 1px solid var(--filete); }
@@ -149,10 +149,10 @@
 .page-header__title { max-width: 14ch; }
 
 .page-header--long .page-header__title {
-  max-width: 24ch;
+  max-width: 28ch;
   font-size: clamp(2.1rem, 4.4vw, 3.5rem);
   line-height: 1.04;
-  letter-spacing: -.045em;
+  letter-spacing: -.02em;
 }
 
 .page-header__desc {

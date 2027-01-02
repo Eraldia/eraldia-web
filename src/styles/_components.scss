@@ -115,7 +115,7 @@
 .list__title {
   display: block;
   font: 600 clamp(1.25rem, 1.8vw, 1.5rem)/1.2 var(--font-titulares);
-  letter-spacing: -.02em;
+  letter-spacing: -.01em;
 }
 
 .list__text { display: block; margin-top: .4rem; max-width: 62ch; color: var(--texto-suave); }
@@ -144,7 +144,7 @@
 .statement__text {
   max-width: 15ch;
   font: 600 clamp(2.25rem, 5vw, 4.5rem)/1 var(--font-titulares);
-  letter-spacing: -.05em;
+  letter-spacing: -.025em;
   text-wrap: balance;
 }
 
@@ -170,7 +170,7 @@
   @media (max-width: $bp-nav - 1) { .pattern { display: none; } }
 }
 
-.cta__title { max-width: 18ch; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.02; letter-spacing: -.045em; }
+.cta__title { max-width: 18ch; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.02; letter-spacing: -.02em; }
 .cta__text { max-width: 46ch; font-size: 1.125rem; color: var(--texto-suave); }
 
 // --- Formularios ------------------------------------------------------------------
@@ -288,7 +288,7 @@ textarea.form__input { min-height: 8rem; resize: vertical; }
     padding-block: 1.75rem;
     border-block: 1px solid var(--texto);
     font: 600 clamp(1.5rem, 2.4vw, 1.875rem)/1.2 var(--font-titulares);
-    letter-spacing: -.03em;
+    letter-spacing: -.015em;
   }
 
   table {
