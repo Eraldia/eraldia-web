@@ -58,6 +58,19 @@ Los leads del formulario de contacto y del diagnóstico exprés se guardan en un
 > [MailChannels/Resend](https://developers.cloudflare.com/workers/) dentro de `src/pages/api/lead.ts`
 > tras el `INSERT`. De momento los leads quedan guardados en D1 y se consultan con el comando de arriba.
 
+### Captcha de los formularios (Cloudflare Turnstile)
+
+Los tres formularios que escriben en `/api/lead` (contacto, diagnóstico exprés y kit del playbook)
+llevan Turnstile (`src/components/Captcha.astro`). Está apagado hasta que tenga sus dos claves:
+
+1. Cloudflare → **Turnstile → Add widget**: dominio `eraldia.com`, modo **Managed**.
+2. Pega la *Site Key* en `TURNSTILE_SITE_KEY` (`src/consts.ts`) y despliega.
+3. Después, sube la *Secret Key*. En este orden: con la secreta puesta y sin la pública en la web,
+   se rechazarían todos los envíos.
+   ```bash
+   npx wrangler secret put TURNSTILE_SECRET_KEY
+   ```
+
 ## Paso 4 — Analítica (sin cookies, sin banner)
 
 Cloudflare → **Web Analytics** (gratis, sin cookies, no requiere banner RGPD): crea el sitio, copia el snippet JS y pégalo en `src/layouts/BaseLayout.astro` antes de `</head>`. Alternativa de pago: Plausible (9 €/mes).

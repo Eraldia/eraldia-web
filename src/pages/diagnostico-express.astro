@@ -2,6 +2,7 @@
 import { url, BASE } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import Captcha from '../components/Captcha.astro';
 import PageHeader from '../components/PageHeader.astro';
 import Symbol from '../components/Symbol.astro';
 
@@ -123,6 +124,7 @@ import Symbol from '../components/Symbol.astro';
             <input type="hidden" name="metodo" id="diag-h-metodo">
             <input type="hidden" name="recomendacion" id="diag-h-recom">
             <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+            <Captcha />
             <button type="submit" class="btn btn--second">Recibir el mini-plan</button>
             <p class="nota">Al enviar aceptas que usemos estos datos solo para responderte.</p>
             <p class="form__feedback" id="diag-feedback" role="status" aria-live="polite" hidden></p>
@@ -292,6 +294,7 @@ import Symbol from '../components/Symbol.astro';
             feedback.hidden = false;
           }
           if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Recibir el mini-plan'; }
+          if (window.turnstile) window.turnstile.reset(); // cada token vale para un solo envío
         });
     });
   }

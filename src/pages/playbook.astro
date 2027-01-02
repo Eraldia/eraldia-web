@@ -2,6 +2,7 @@
 import { url } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Arrow from '../components/Arrow.astro';
+import Captcha from '../components/Captcha.astro';
 import Cta from '../components/Cta.astro';
 import PageHeader from '../components/PageHeader.astro';
 import { CONTACT_EMAIL } from '../consts';
@@ -404,6 +405,7 @@ const faqSchema = {
           <input class="form__input" type="text" id="kit-empresa" name="negocio" autocomplete="organization">
         </div>
         <input type="text" name="_gotcha" hidden tabindex="-1" autocomplete="off">
+        <Captcha />
         <button type="submit" class="btn">Acceder al kit</button>
         <p class="nota">Al enviar aceptas que usemos estos datos solo para responderte. Nada de spam.</p>
         <p class="form__feedback" id="kit-feedback" role="status" aria-live="polite" hidden></p>
@@ -490,6 +492,7 @@ const faqSchema = {
           feedback.hidden = false;
         }
         if (btn) { btn.disabled = false; btn.textContent = 'Acceder al kit'; }
+        if (window.turnstile) window.turnstile.reset(); // cada token vale para un solo envío
       });
   });
 })();

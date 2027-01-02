@@ -5,6 +5,7 @@ import { SITE_DESCRIPTION, CONTACT_EMAIL } from '../consts';
 import { SERVICE_AREAS, SERVICE_AREA_IDS } from '../service-areas';
 import AreaPiece from '../components/AreaPiece.astro';
 import Arrow from '../components/Arrow.astro';
+import Captcha from '../components/Captcha.astro';
 import Pattern from '../components/Pattern.astro';
 
 // El primer mensaje es general; los otros tres son los pilares, y cada uno tiene su
@@ -201,6 +202,7 @@ const axis = SERVICE_AREAS.strategy;
           <textarea class="form__input" id="cf-mensaje" name="mensaje" rows="4" required></textarea>
         </div>
         <input name="_gotcha" hidden tabindex="-1" autocomplete="off">
+        <Captcha />
         <button type="submit" class="btn">Enviar consulta</button>
         <p class="nota">Usaremos tus datos para responder a esta consulta.</p>
         <p class="form__feedback" id="contact-feedback" role="status" aria-live="polite" hidden></p>
@@ -246,6 +248,7 @@ const axis = SERVICE_AREAS.strategy;
           feedback.hidden = false;
         }
         if (btn) { btn.disabled = false; btn.textContent = 'Enviar consulta'; }
+        if (window.turnstile) window.turnstile.reset(); // cada token vale para un solo envío
       });
   });
 })();

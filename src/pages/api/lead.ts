@@ -19,7 +19,7 @@ const FIELDS = [
 ] as const;
 
 type Field = (typeof FIELDS)[number];
-type LeadData = Partial<Record<Field, string>> & { _gotcha?: string };
+type LeadData = Partial<Record<Field, string>> & { _gotcha?: string; 'cf-turnstile-response'?: string };
 type Lead = Record<Field, string | null>;
 
 function clean(value: unknown): string | null {
@@ -55,6 +55,16 @@ export const POST: APIRoute = async ({ request, locals }) => {
   const email = clean(data.email);
   if (!email || !email.includes('@')) {
     return reply(wantsJson, 400, { ok: false, error: 'Hace falta un email válido.' });
+  }
+
+  // Captcha. Sin la clave configurada se acepta el envío: mejor spam que perder un lead.
+  const captchaSecret = locals.runtime?.env?.TURNSTILE_SECRET_KEY;
+  if (captchaSecret) {
+    if (!(await passesCaptcha(captchaSecret, data['cf-turnstile-response']))) {
+      return reply(wantsJson, 403, { ok: false, error: 'No se ha superado el captcha.' });
+    }
+  } else if (!import.meta.env.DEV) {
+    console.warn('[api/lead] TURNSTILE_SECRET_KEY no configurado: lead aceptado sin captcha.');
   }
 
   // Campos saneados una sola vez: se usan para guardar y para el aviso por email.
@@ -132,6 +142,17 @@ export const POST: APIRoute = async ({ request, locals }) => {
     headers: { Location: url('/gracias/') },
   });
 };
+
+// Valida en Cloudflare el token que Turnstile añade al formulario.
+async function passesCaptcha(secret: string, token: unknown): Promise<boolean> {
+  if (typeof token !== 'string' || !token) return false;
+  const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'POST',
+    body: new URLSearchParams({ secret, response: token }),
+  });
+  const result = (await res.json()) as { success: boolean };
+  return result.success;
+}
 
 // Etiquetas legibles para el correo de aviso.
 const LABELS: Record<Field, string> = {

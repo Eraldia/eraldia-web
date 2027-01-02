@@ -1,0 +1,11 @@
+---
+import { TURNSTILE_SITE_KEY } from '../consts';
+
+// Captcha de Cloudflare Turnstile. Va dentro del <form>: añade el token al envío y
+// /api/lead lo valida. Solo se muestra si Cloudflare necesita que la visita interactúe.
+---
+
+{TURNSTILE_SITE_KEY && (
+  <div class="cf-turnstile" data-sitekey={TURNSTILE_SITE_KEY} data-appearance="interaction-only" data-size="flexible" data-language="es"></div>
+  <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+)}
