@@ -22,7 +22,7 @@ export const LEAD_NOTIFY_FROM = 'Eraldia <hola@eraldia.com>';
 
 // Clave pública del captcha de los formularios (Cloudflare Turnstile). Vacía, el
 // captcha no se carga. La secreta es TURNSTILE_SECRET_KEY, un secreto del Worker.
-export const TURNSTILE_SITE_KEY = '';
+export const TURNSTILE_SITE_KEY = '0x4AAAAAAHNv46wk50nmGzmu';
 
 export const LINKEDIN_URL = '';
 

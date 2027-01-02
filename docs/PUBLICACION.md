@@ -61,7 +61,7 @@ Los leads del formulario de contacto y del diagnóstico exprés se guardan en un
 ### Captcha de los formularios (Cloudflare Turnstile)
 
 Los tres formularios que escriben en `/api/lead` (contacto, diagnóstico exprés y kit del playbook)
-llevan Turnstile (`src/components/Captcha.astro`). Está apagado hasta que tenga sus dos claves:
+llevan Turnstile (`src/components/Captcha.astro`). Solo filtra si tiene sus dos claves:
 
 1. Cloudflare → **Turnstile → Add widget**: dominio `eraldia.com`, modo **Managed**.
 2. Pega la *Site Key* en `TURNSTILE_SITE_KEY` (`src/consts.ts`) y despliega.
